@@ -1,14 +1,12 @@
-import { SiApple } from "react-icons/si"
 import { GooglePlayIcon } from "@/components/google-play-icon"
 import { siteConfig, isReleased, isOnStore, releaseLabel } from "@/lib/site-config"
 import { Reveal } from "@/components/reveal"
 import { PhoneMockup } from "@/components/phone-mockup"
 
 // ストアのURLが未定（"#"）の間は、ボタンをLINE事前登録に誘導し、ラベルに「（準備中）」を付ける。
-// 配信が始まったら、siteConfig.playUrl / appStoreUrl にURLを入れるだけで、そのストアのボタンが切り替わる。
+// 配信が始まったら、siteConfig.playUrl にURLを入れるだけで、そのストアのボタンが切り替わる。
 const stores = [
   { name: "Google Play", url: siteConfig.playUrl, icon: <GooglePlayIcon className="h-4 w-4" /> },
-  { name: "App Store", url: siteConfig.appStoreUrl, icon: <SiApple className="h-4 w-4" aria-hidden="true" /> },
 ]
 
 export function GetApp() {
@@ -28,7 +26,7 @@ export function GetApp() {
             <h3 className="font-heading text-xl font-bold text-foreground">{releaseLabel}</h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/70">
               {isReleased
-                ? "お使いのスマホのストアから、無料でインストールできます。"
+                ? "Google Playから、無料でインストールできます。"
                 : "公開まではLINE公式アカウントや各種SNSでお知らせします。"}
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">

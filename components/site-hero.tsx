@@ -32,7 +32,7 @@ export function SiteHero() {
             className="hero-fade mt-8 text-base font-bold tracking-wide text-white"
             style={{ animationDelay: "0.1s" }}
           >
-            {siteConfig.appName} {isReleased ? "配信中" : "事前登録受付中"}
+            {siteConfig.appName} {isReleased ? "Androidで配信中" : "事前登録受付中"}
           </p>
 
           {/* 文節（inline-block）単位で改行させ、「しあわせ」「決められる」が途中で割れないようにする。
@@ -63,7 +63,7 @@ export function SiteHero() {
             </CampaignButton>
             <p className="text-sm font-medium text-white">
               {siteConfig.releaseTiming}
-              {isReleased ? "に検証版を公開" : "に検証版を公開予定"}
+              {isReleased ? "にAndroid版の検証版を公開" : "にAndroid版の検証版を公開予定"}
             </p>
           </div>
           <p

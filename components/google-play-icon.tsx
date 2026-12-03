@@ -1,4 +1,4 @@
-// Google Playの三角マーク（4色のフラット版）。単色アイコンだとApp Storeのボタンと見分けにくいため、ブランドの4色で塗る。
+// Google Playの三角マーク（4色のフラット版）。ボタンの中でGoogle Playと分かるよう、ブランドの4色で塗る。
 export function GooglePlayIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">

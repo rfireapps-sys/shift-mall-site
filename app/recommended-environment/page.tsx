@@ -8,10 +8,9 @@ export const metadata: Metadata = {
 }
 
 // 対応OSの値は、アプリ側リポジトリ(work_simulator)の設定から確認したもの（2026/10/7時点）。
-//   iOS: IPHONEOS_DEPLOYMENT_TARGET = 15.0 / Android: minSdk 24 (= Android 7.0)
+//   Android: minSdk 24 (= Android 7.0)
 // アプリのリリースや、Flutterのバージョンを上げたときは、値が変わっていないか確認して更新すること。
 const supportedOs = [
-  { os: "iOS（iPhone）", version: "iOS 15.0 以上", recommended: "最新のiOS" },
   { os: "Android", version: "Android 7.0 以上", recommended: "最新のAndroid" },
 ]
 
@@ -26,13 +25,13 @@ const faqs = [
   },
   {
     q: "Q3. OSのバージョンはどこで確認できますか？",
-    a: "iPhoneは「設定」→「一般」→「情報」の「iOSバージョン」、Androidは「設定」→「デバイス情報（または端末情報）」の「Androidバージョン」から確認できます。機種によって表示場所や名称が異なる場合があります。",
+    a: "Androidは「設定」→「デバイス情報（または端末情報）」の「Androidバージョン」から確認できます。機種によって表示場所や名称が異なる場合があります。",
   },
 ]
 
 export default function RecommendedEnvironmentPage() {
   return (
-    <LegalLayout title="推奨環境について" updatedAt="2026年11月3日">
+    <LegalLayout title="推奨環境について" updatedAt="2026年12月3日">
       <p className="text-muted-foreground">
         {siteConfig.appName}をより快適にご利用いただくために、以下の環境でのご利用を推奨しております。推奨環境以外でのご利用の場合、一部の機能が正常に動作しない可能性がありますので、あらかじめご了承ください。
       </p>
@@ -59,7 +58,7 @@ export default function RecommendedEnvironmentPage() {
           </table>
         </div>
         <p>
-          {siteConfig.appName}は、App Store（iPhone）またはGoogle Play（Android）からインストールするアプリです。
+          {siteConfig.appName}は、Google Play（Android）からインストールするアプリです。
         </p>
       </LegalSection>
 

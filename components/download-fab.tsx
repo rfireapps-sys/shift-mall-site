@@ -13,7 +13,6 @@ const hideTargets = [`#top a[href="${target}"]`, target, "footer"]
 // 配信開始後のPCのカードに並べるストアのQRコード（URLが入っていないストアは「準備中」）。
 const stores = [
   { name: "Google Play", url: siteConfig.playUrl },
-  { name: "App Store", url: siteConfig.appStoreUrl },
 ]
 
 // base: トップページでは ""、規約などの別ページでは "/"（トップの飛び先のセクションへ）。
@@ -61,7 +60,7 @@ export function DownloadFab({ base = "" }: { base?: string }) {
             <p className="mt-0.5 font-heading text-2xl font-bold leading-tight text-[#B90101]">アプリを入手</p>
           </div>
           <p className="text-pretty text-sm font-bold leading-relaxed">
-            スマホでQRコードを読み込むと、アプリの入手先が開きます。
+            AndroidのスマホでQRコードを読み込むと、アプリの入手先が開きます。
           </p>
           <p className="text-sm font-bold leading-relaxed">QRコードを読み込んで入手する</p>
           <div className="mt-1 flex gap-3">
