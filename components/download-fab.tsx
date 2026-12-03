@@ -13,7 +13,6 @@ const hideTargets = [`#top a[href="${target}"]`, target, "footer"]
 // 配信開始後のPCのカードに並べるストアのQRコード（URLが入っていないストアは「準備中」）。
 const stores = [
   { name: "Google Play", url: siteConfig.playUrl },
-  { name: "App Store", url: siteConfig.appStoreUrl },
 ]
 
 // base: トップページでは ""、規約などの別ページでは "/"（トップの飛び先のセクションへ）。

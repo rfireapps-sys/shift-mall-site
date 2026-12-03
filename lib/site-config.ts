@@ -35,7 +35,6 @@ export const siteConfig = {
   supportEmail: "support@shift-mall.com",
   // ストアのURL（未定なら "#"）。URLを入れると、アプリ入手のボタンがLINEからそのストアに切り替わる。
   playUrl: "#",
-  appStoreUrl: "#",
   // LINE公式アカウント 友だち追加URL
   lineUrl: "https://line.me/R/ti/p/@589mmvmv",
   // X（旧Twitter）公式アカウント
@@ -78,7 +77,8 @@ export const siteConfig = {
   releasedNewsItem: { date: "2026.12", tag: "お知らせ", body: "検証版の配信を開始しました。" },
   // お知らせ欄（新しい情報が増えたら先頭に追加する）
   newsItems: [
-    { date: "2026.12", tag: "予定", body: "iOS/Android版の検証版を公開する予定です。" },
+    { date: "2026.12", tag: "お知らせ", body: "iPhone版（App Store）の公開は、当面見合わせます。まずはAndroid版の公開を進めます。楽しみにしてくださっていた方には、申し訳ありません。" },
+    { date: "2026.12", tag: "予定", body: "Android版の検証版を公開する予定です。" },
     { date: "2026.10", tag: "お知らせ", body: "公式LINEアカウントで事前登録の受付を開始しました。" },
     { date: "2026.10", tag: "お知らせ", body: "X（旧Twitter）で発信を始めました。" },
   ],
@@ -94,19 +94,9 @@ export const siteConfig = {
 // ストアのURLが入っていれば、そのストアで配信中とみなす（未定は "#"）。
 export const isOnStore = (url: string) => url !== "#"
 
-// どちらかのストアのURLが入ったら、配信中とみなす。
+// ストアのURLが入ったら、配信中とみなす（iPhone版は当面見合わせのため、Google Playだけ。2026/12/3）。
 // Hero・ヘッダー・FAB・事前登録セクション・アプリ入手・お知らせ・検索の説明文・OGP画像が、配信開始後の表示に切り替わる。
-export const isReleased = isOnStore(siteConfig.playUrl) || isOnStore(siteConfig.appStoreUrl)
+export const isReleased = isOnStore(siteConfig.playUrl)
 
-// 配信中のストアに合わせた一言（アプリ入手の見出しと、PCのFABのカードで使う）。
-// 片方のストアだけ先に公開されたときも、事実と食い違わないようにする。
-const playReleased = isOnStore(siteConfig.playUrl)
-const appStoreReleased = isOnStore(siteConfig.appStoreUrl)
-export const releaseLabel =
-  playReleased && appStoreReleased
-    ? "iOS/Androidで配信中"
-    : playReleased
-      ? "Androidで配信中（iOSは準備中）"
-      : appStoreReleased
-        ? "iOSで配信中（Androidは準備中）"
-        : "iOS/Androidで配信予定"
+// 配信状況の一言（アプリ入手の見出しと、PCのFABのカードで使う）。
+export const releaseLabel = isReleased ? "Androidで配信中" : "Androidで配信予定"
