@@ -1,4 +1,8 @@
 // 差し替え用のプレースホルダー。ここを書き換えるだけで全ページに反映されます。
+
+// リリース予定時期（siteConfig.releaseTiming と、検索の説明文で使う）
+const releaseTiming = "2026年12月"
+
 export const siteConfig = {
   // 屋号
   tradeName: "プロメテウスドライバー",
@@ -13,10 +17,10 @@ export const siteConfig = {
   // 検索結果・SNSに出るトップページのtitle / description
   seoTitle: "シフトモール | 総収入の見込みと空想通販のアプリ",
   seoDescription:
-    "複数の仕事を合わせた収入の見込みと、空想の買い物体験ができるアプリ「シフトモール」の公式サイト。2026年11月に検証版を公開予定。事前登録はLINEで受け付けています。",
+    `複数の仕事を合わせた収入の見込みと、空想の買い物体験ができるアプリ「シフトモール」の公式サイト。${releaseTiming}にAndroid版の検証版を公開予定。事前登録はLINEで受け付けています。`,
   // 配信開始後の検索の説明文（isReleased のときに使う）
   seoDescriptionReleased:
-    "複数の仕事を合わせた収入の見込みと、空想の買い物体験ができるアプリ「シフトモール」の公式サイト。2026年11月に検証版を公開しました。",
+    `複数の仕事を合わせた収入の見込みと、空想の買い物体験ができるアプリ「シフトモール」の公式サイト。${releaseTiming}にAndroid版の検証版を公開しました。`,
   // 世界観セクション（理念の背景にある問題意識）
   philosophyBody:
     "他人に流されず、自分だけの幸せを、自分で見つけられるように。",
@@ -40,7 +44,7 @@ export const siteConfig = {
   // X（旧Twitter）公式アカウント
   xUrl: "https://x.com/shiftmall_jp",
   // リリース予定時期
-  releaseTiming: "2026年12月",
+  releaseTiming,
   // 無料・登録不要・データの保存先（Hero・使い方の注記で使う。v2でクラウドバックアップ等を入れるときは見直す）
   freeNote: "無料で使えます（広告が表示されます）",
   noSignupNote: "アカウント登録は不要です",
@@ -74,7 +78,7 @@ export const siteConfig = {
     { label: "アプリ入手", href: "#preregister" },
   ],
   // 配信開始後に、お知らせ欄の「予定」の項目と置き換えるお知らせ（isReleased のときに使う）
-  releasedNewsItem: { date: "2026.12", tag: "お知らせ", body: "検証版の配信を開始しました。" },
+  releasedNewsItem: { date: "2026.12", tag: "お知らせ", body: "Android版の検証版の配信を開始しました。" },
   // お知らせ欄（新しい情報が増えたら先頭に追加する）
   newsItems: [
     { date: "2026.12", tag: "お知らせ", body: "iPhone版（App Store）の公開は、当面見合わせます。まずはAndroid版の公開を進めます。楽しみにしてくださっていた方には、申し訳ありません。" },

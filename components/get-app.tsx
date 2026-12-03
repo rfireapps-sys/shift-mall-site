@@ -26,7 +26,7 @@ export function GetApp() {
             <h3 className="font-heading text-xl font-bold text-foreground">{releaseLabel}</h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/70">
               {isReleased
-                ? "お使いのスマホのストアから、無料でインストールできます。"
+                ? "Google Playから、無料でインストールできます。"
                 : "公開まではLINE公式アカウントや各種SNSでお知らせします。"}
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
