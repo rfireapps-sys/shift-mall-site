@@ -10,7 +10,16 @@ export type Column = {
   publishedAt: string
 }
 
-export const columns: Column[] = []
+export const columns: Column[] = [
+  {
+    slug: "kakemochi-nenmatsu-chosei",
+    title: "掛け持ちバイトの年末調整はどっちで受ける？ 少ない方の扱いと確定申告が必要になる場合",
+    description:
+      "掛け持ちで働く人の年末調整は、扶養控除等申告書を出した1か所だけで受けます。どちらに出すかの考え方、少ない方の勤め先での扱い、確定申告や住民税の申告が必要になる場合を、国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2026-12-05",
+  },
+]
 
 export function findColumn(slug: string): Column {
   const column = columns.find((c) => c.slug === slug)
