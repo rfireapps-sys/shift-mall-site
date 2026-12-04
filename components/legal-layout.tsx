@@ -10,6 +10,8 @@ export function LegalLayout({
   updatedAt,
   showFab = false,
   brandHeader = false,
+  beforeTitle,
+  afterTitle,
   children,
 }: {
   title: string
@@ -18,6 +20,9 @@ export function LegalLayout({
   showFab?: boolean
   // ヘッダーにサイトのロゴ（うさぎ＋「シフトモール」の文字）を出すか。検索から来た人にサイト名を見せるため、年収の壁のページだけで出す（規約・ポリシーには出さない。ユーザー判断、2026/11/19）。
   brandHeader?: boolean
+  // タイトルの上と下に出すもの。コラムで、パンくずとカテゴリ（上）、公開日（下）を出すため（2026/12/4）
+  beforeTitle?: ReactNode
+  afterTitle?: ReactNode
   children: ReactNode
 }) {
   return (
@@ -43,10 +48,12 @@ export function LegalLayout({
       </header>
 
       <main className="mx-auto max-w-3xl px-6 py-16 md:py-20">
+        {beforeTitle}
         <h1 className="font-heading text-3xl font-bold text-foreground md:text-4xl">
           {title}
         </h1>
         {updatedAt && <p className="mt-3 text-sm text-muted-foreground">最終更新日: {updatedAt}</p>}
+        {afterTitle && <div className="mt-3">{afterTitle}</div>}
 
         <article className="mt-12 space-y-10 leading-relaxed text-foreground">
           {children}
