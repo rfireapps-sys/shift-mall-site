@@ -1,4 +1,4 @@
-// コラム1本目（2026/12/4）。制度の中身は、社労士の立場のレビュー（Sonnet）と反証（Opus）を通した。
+// コラム1本目（2026/12/4、12/5に読みやすさを改訂）。制度の中身は、社労士の立場のレビュー（Sonnet）と反証（Opus）を通した。
 // 基準は2026年分（令和8年分）。毎年の税制改正と、確定申告の期間が変わるたびに見直す。
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -16,6 +16,7 @@ import {
 import { SourceList } from "@/app/income-walls/parts"
 import { findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
+import { FlowFigure, KakuteiChart, KouOtsuFigure } from "./figures"
 
 const SLUG = "kakemochi-nenmatsu-chosei"
 
@@ -40,16 +41,30 @@ const sources = [
 const list = "list-disc space-y-2 pl-5"
 const link = "underline decoration-border underline-offset-4 hover:text-red"
 
+// 用語の説明。正式名称を残し、すぐあとにふつうの言葉で意味を書く（文化庁「公用文作成の考え方」、2026/12/5の書き方の方針）
+function Terms({ items }: { items: { term: string; desc: string }[] }) {
+  return (
+    <dl className="space-y-3 rounded-lg bg-white p-4 md:p-5">
+      {items.map((t) => (
+        <div key={t.term}>
+          <dt className="font-bold text-foreground">{t.term}</dt>
+          <dd>{t.desc}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "answer", label: "先に答え：年末調整は1か所だけで受ける" },
+    { id: "answer", label: "先に答え：年末調整は1か所だけ" },
     { id: "which", label: "どっちで受ける？" },
-    { id: "smaller", label: "少ない方の勤め先では、何を出す？" },
-    { id: "kakutei", label: "確定申告が必要になるのはどんなとき？" },
-    { id: "juminzei", label: "住民税の申告が必要になることがある" },
+    { id: "smaller", label: "少ない方の勤め先では、何をする？" },
+    { id: "kakutei", label: "確定申告はいる？" },
+    { id: "juminzei", label: "住民税の申告がいることもある" },
     { id: "quit", label: "年の途中で片方をやめたときは？" },
-    { id: "summary", label: "まとめ" },
+    { id: "next", label: "次にやること" },
   ]
   return (
     <LegalLayout
@@ -58,120 +73,99 @@ export default function ColumnArticle() {
       beforeTitle={
         <>
           {columnBreadcrumb(c)}
+          {/* サムネ（cordy.jp の記事ページと同じく、パンくずの下・タイトルの上に置く。2026/12/5、ユーザー指示） */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/column/${SLUG}/opengraph-image`}
+            width={1200}
+            height={630}
+            alt=""
+            className="mb-5 h-auto w-full rounded-lg border-2 border-ink"
+          />
           <CategoryBadge>{c.category}</CategoryBadge>
           <div className="h-3" />
         </>
       }
       afterTitle={<PublishedAt iso={c.publishedAt} />}
     >
-      <p>
-        バイトを掛け持ちしていると、年末調整の書類を2か所から渡されて、どちらに出せばいいのか迷います。先に答えを書くと、年末調整を受けられるのは「扶養控除等申告書」を出した1か所だけです。もう1か所の給与は年末調整されないので、金額によっては自分で確定申告をします。
-      </p>
+      <p>バイトを2つ掛け持ちしていると、年末調整の書類を2か所から渡されることがあります。どちらに出せばいいのか、迷いますよね。</p>
+      <p className="text-lg font-bold text-foreground">答えは1つです。年末調整を受けるのは、1か所だけです。</p>
+      <FlowFigure />
       <Toc items={toc} />
 
       <section className="space-y-4">
-        <ColumnH2 id="answer">先に答え：年末調整は1か所だけで受ける</ColumnH2>
+        <ColumnH2 id="answer">先に答え：年末調整は1か所だけ</ColumnH2>
+        <p className="font-bold text-foreground">年末調整を受けるのは、「扶養控除等申告書」を出した勤め先だけです。</p>
         <ul className={list}>
-          <li>「給与所得者の扶養控除等（異動）申告書」は、2か所以上から給与をもらっていても、どれか1か所にしか出せません。</li>
-          <li>年末調整を受けられるのは、この申告書を出した勤め先だけです。申告書を出した勤め先の給与を「主たる給与」、もう1か所の給与を「従たる給与」と呼びます。</li>
-          <li>従たる給与は原則として年末調整ができません。税金の過不足は自分で確定申告をして精算します。</li>
-          <li>従たる給与とほかの所得の合計が年20万円以下なら、所得税の確定申告は原則として要りません。</li>
+          <li>扶養控除等申告書は2か所以上で働いていても、1か所にしか出せません。</li>
+          <li>申告書を出さなかった方の給与は、原則として年末調整されません。</li>
+          <li>その給与とほかの所得の合計が年20万円を超えると、確定申告がいることがあります（図3）。</li>
         </ul>
+        <ColumnH3>3つの言葉</ColumnH3>
+        <Terms
+          items={[
+            { term: "年末調整", desc: "1年分の所得税を、勤め先が計算し直して精算することです。" },
+            { term: "扶養控除等申告書", desc: "年末調整を受けるために、勤め先に出す書類です。扶養する家族がいなくても、1か所に出します。正式な名前は「給与所得者の扶養控除等（異動）申告書」です。" },
+            { term: "確定申告", desc: "1年分の所得税を自分で計算して、税務署に出すことです。" },
+          ]}
+        />
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="which">どっちで受ける？ まず、今年どちらに出したかを確かめる</ColumnH2>
-        <p>
-          扶養控除等申告書はふつう、その年の最初の給与をもらう前に出します。働き始めたときに勤め先で書いた人は、その勤め先がすでに年末調整を受ける側です。年末に渡された申告書は用紙の上の「令和○年分」を見て、今年の分か来年の分かを確かめます。
-        </p>
-        <p>
-          出せるのは1か所だけですが、どちらに出すかは自分で選べます。まだどちらにも出していない人や、来年の分を出す人は、次の考え方が参考になります。
-        </p>
+        <ColumnH2 id="which">どっちで受ける？</ColumnH2>
+        <p className="font-bold text-foreground">まず、今年どちらに出したかを確かめます。</p>
+        <p>申告書はふつう、その年の最初の給与をもらう前に出します。働き始めたときに勤め先で書いた人は、その勤め先で年末調整を受けます。</p>
+        <p>年末に渡された申告書は用紙の上の「令和○年分」を見ます。今年の分か、来年の分かを確かめます。</p>
+
+        <ColumnH3>まだ出していないときの選び方</ColumnH3>
+        <p>まだ出していない人や、来年の分を出す人は、どちらに出すかを自分で選べます。ただし、出せるのは1か所だけです。</p>
         <ol className="list-decimal space-y-2 pl-5">
           <li>12月まで働く方に出します。年の途中でやめた勤め先では、原則として年末調整を受けられません。</li>
-          <li>
-            迷ったら、年間の収入が多い方に出します。申告書を出していない勤め先では、税額表の「乙欄」で税金を計算します。乙欄は基礎控除や扶養控除などを差し引く前提になっていないので、毎月の所得税が多めに引かれます。収入が多い方が乙欄になると、引かれすぎる金額も大きくなります。
-          </li>
-          <li>
-            少ない方の収入が年20万円以下に収まれば、所得税の確定申告が要らない場合があります（くわしくは下の「
-            <a href="#kakutei" className={link}>
-              確定申告が必要になるのはどんなとき？
-            </a>
-            」）。
-          </li>
+          <li>迷ったら、年間の収入が多い方に出します。申告書を出していない方は、所得税が多めに引かれるからです（下の図2）。</li>
         </ol>
-        <p>
-          これは国税庁の仕組みから考えたひとつの目安で、決まりではありません。日払いで「丙欄」が使われる勤め先では、申告書そのものを出す必要がありません。
-        </p>
+        <p>これは国税庁の仕組みから考えた目安です。決まりではありません。</p>
+        <p>日雇いや2か月以内の契約で「丙欄」が使われる勤め先では、申告書を出す必要がありません。</p>
 
-        <ColumnH3>乙欄だと、少ない給与からも所得税が引かれる</ColumnH3>
-        <p>令和8年分（2026年分）の月額表で、社会保険料などを引いたあとの月の給与が10万円のときを比べます。</p>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm md:text-base">
-            <thead>
-              <tr className="border-b-2 border-ink text-foreground">
-                <th scope="col" className="py-2 pr-4 font-bold">申告書</th>
-                <th scope="col" className="py-2 pr-4 font-bold">使う欄</th>
-                <th scope="col" className="py-2 font-bold">月10万円のときの所得税</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-border">
-                <td className="py-2 pr-4">出している勤め先</td>
-                <td className="py-2 pr-4">甲欄（扶養親族等0人）</td>
-                <td className="py-2 font-bold text-foreground">0円</td>
-              </tr>
-              <tr className="border-b border-border">
-                <td className="py-2 pr-4">出していない勤め先</td>
-                <td className="py-2 pr-4">乙欄</td>
-                <td className="py-2 font-bold text-red">3,063円</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          乙欄では、甲欄なら0円になる10万5,000円未満の給与でも、その3.063%が引かれます（月払いの場合。日払いなどは日額表を使います）。引かれすぎた所得税は確定申告（還付申告）をすると戻ることがあります。
-        </p>
+        <ColumnH3>申告書を出さない方は、所得税が多めに引かれる</ColumnH3>
+        <p>申告書を出した勤め先では「甲欄」、出していない勤め先では「乙欄」という表で所得税を計算します。乙欄は基礎控除や扶養控除などを差し引く前提になっていません。</p>
+        <KouOtsuFigure />
+        <p>収入が多い方が乙欄になると、引かれすぎる金額も大きくなります。引かれすぎた所得税は確定申告をすると戻ることがあります。</p>
+        <p className="text-sm">※月払いの場合です。日払いは日額表を使います。</p>
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="smaller">少ない方の勤め先では、何を出す？</ColumnH2>
+        <ColumnH2 id="smaller">少ない方の勤め先では、何をする？</ColumnH2>
+        <p className="font-bold text-foreground">年末調整の書類は出しません。</p>
         <ul className={list}>
-          <li>扶養控除等申告書は出しません。もう一方に出しているなら、「ほかの勤め先で年末調整を受けます」と伝えます。</li>
-          <li>保険料控除申告書など、年末調整のための書類も年末調整を受けない勤め先には出しません。</li>
-          <li>間違えて両方に出してしまったときは、どちらで年末調整を受けるかを両方の勤め先に伝えて、相談します。</li>
-          <li>年が明けると、それぞれの勤め先から「源泉徴収票」を受け取ります。確定申告で2か所分とも使うので、取っておきます。</li>
+          <li>扶養控除等申告書は出しません。「ほかの勤め先で年末調整を受けます」と伝えます。</li>
+          <li>保険料控除申告書など、年末調整のための書類も出しません。</li>
+          <li>間違えて両方に出したときは、両方の勤め先に伝えて相談します。</li>
+          <li>年明けに「源泉徴収票」をもらいます。2か所分とも取っておきます。</li>
         </ul>
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="kakutei">確定申告が必要になるのはどんなとき？</ColumnH2>
-        <p>2か所から給与をもらっていて、次の合計が年20万円を超えると、原則として確定申告が必要です。</p>
-        <ul className={list}>
-          <li>年末調整を受けなかった給与の収入金額</li>
-          <li>給与と退職金以外の所得（副業の雑所得など）</li>
-        </ul>
-        <p>給与の収入金額は源泉徴収票の「支払金額」です。非課税の通勤手当は入りません。</p>
-        <p>
-          ただし例外があります。2か所の給与の収入金額の合計から、一部の所得控除（雑損控除・医療費控除・寄附金控除・基礎控除を除く）を引いた金額が150万円以下で、給与以外の所得が20万円以下なら、確定申告は要りません。
-        </p>
+        <ColumnH2 id="kakutei">確定申告はいる？</ColumnH2>
+        <p className="font-bold text-foreground">年末調整を受けなかった給与とほかの所得の合計が、年20万円を超えるかが目安です。例外もあるので、下の図で確かめます。</p>
+        <KakuteiChart />
+        <ColumnH3>チャートの言葉</ColumnH3>
+        <Terms
+          items={[
+            { term: "年末調整を受けなかった給与", desc: "申告書を出していない方の給与です。源泉徴収票の「支払金額」で見ます。非課税の通勤手当は入りません。" },
+            { term: "給与以外の所得", desc: "副業の雑所得などです。退職金は入りません。" },
+            { term: "2か所とも申告書を出していないとき", desc: "どちらの給与も年末調整されません。2か所の給与を合わせて見ます。" },
+          ]}
+        />
 
-        <ColumnH3>確定申告が要らなくても、すると戻ることがある</ColumnH3>
-        <p>
-          確定申告が要らない人でも、乙欄で引かれすぎた所得税は確定申告（還付申告）をすると戻ることがあります。還付申告は翌年の1月1日から5年間出せます。
-        </p>
-        <p>
-          確定申告をするときは、20万円以下の給与やほかの所得も含めて、すべて申告します。2026年分の確定申告の期間は2027年2月16日から3月15日までです。
-        </p>
+        <ColumnH3>確定申告がいらなくても、すると戻ることがある</ColumnH3>
+        <p>乙欄で引かれすぎた所得税は確定申告をすると戻ることがあります。この申告を「還付申告」といい、翌年の1月1日から5年間出せます。</p>
+        <p>確定申告をするときは、20万円以下の給与やほかの所得も含めます。すべての所得を申告します。</p>
+        <p>2026年分の確定申告の期間は2027年2月16日から3月15日までです。</p>
 
-        <ColumnH3>2か所とも申告書を出していないとき</ColumnH3>
+        <ColumnH3>20万円は、確定申告の線だけ</ColumnH3>
+        <p>年20万円は、確定申告がいるかどうかの線です。</p>
         <p>
-          どちらにも申告書を出していないと、どちらの給与も年末調整を受けません。この場合は、2か所の給与の収入金額を合わせて、20万円を超えるかで考えます。
-        </p>
-
-        <ColumnH3>20万円は、確定申告の要・不要だけの線</ColumnH3>
-        <p>
-          年20万円は、確定申告が必要かどうかを見るための線です。親の扶養に入れるかや、社会保険の扶養に入れるかなどは、2か所の収入を合わせて見ます。くわしくは「
+          親の扶養や社会保険の扶養に入れるかは、2か所の収入を合わせて見ます。くわしくは「
           <Link href="/income-walls" className={link}>
             年収の壁の早見ガイド
           </Link>
@@ -180,20 +174,23 @@ export default function ColumnArticle() {
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="juminzei">住民税の申告が必要になることがある</ColumnH2>
+        <ColumnH2 id="juminzei">住民税の申告がいることもある</ColumnH2>
+        <p className="font-bold text-foreground">所得税の確定申告がいらなくても、住民税の申告は別です。</p>
         <p>
-          所得税の確定申告が要らない場合でも、住民税の申告は別です。横浜市などの自治体では、2か所以上から給与をもらっていて、年末調整されなかった給与とほかの所得の合計が20万円以下の人にも、住民税の申告を求めています。確定申告をした人は住民税の申告をしたものとして扱われます。
+          横浜市などの自治体では、2か所以上から給与をもらっていて、年末調整されなかった給与などが20万円以下の人にも、住民税の申告を求めています。確定申告をした人は住民税の申告をしたものとして扱われます。
         </p>
         <p>扱いは自治体によって違います。2027年1月1日に住んでいる市区町村の案内で確かめてください。</p>
       </section>
 
       <section className="space-y-4">
         <ColumnH2 id="quit">年の途中で片方をやめたときは？</ColumnH2>
-        <ul className={list}>
-          <li>年末調整を受ける方（申告書を出した方）を、12月に支払われる給与を受け取る前にやめると、そこでは原則として年末調整を受けられません。</li>
-          <li>残る勤め先に新しく申告書を出して年末調整を受けられるかは、勤め先に確かめます。受けられない場合は、確定申告で精算します。</li>
-          <li>少ない方をやめた場合も、やめた勤め先から源泉徴収票を受け取っておきます。確定申告が必要かどうかを判断するときに使います。</li>
-        </ul>
+        <Terms
+          items={[
+            { term: "年末調整を受ける方をやめたとき", desc: "12月に支払われる給与を受け取る前にやめると、そこでは原則として年末調整を受けられません。" },
+            { term: "残る勤め先で受けられるか", desc: "新しく申告書を出して年末調整を受けられるかは、勤め先に確かめます。受けられないときは、確定申告で精算します。" },
+            { term: "少ない方をやめたとき", desc: "やめた勤め先から源泉徴収票をもらっておきます。確定申告がいるかを見るときに使います。" },
+          ]}
+        />
       </section>
 
       <MidCta>
@@ -203,15 +200,16 @@ export default function ColumnArticle() {
       </MidCta>
 
       <section className="space-y-4">
-        <ColumnH2 id="summary">まとめ</ColumnH2>
-        <ul className={list}>
-          <li>年末調整は扶養控除等申告書を出した1か所だけで受けます。</li>
-          <li>まだ出していないなら、12月まで働く方、迷ったら収入が多い方に出します。</li>
-          <li>少ない方の給与とほかの所得が年20万円を超えると、原則として確定申告が必要です。</li>
-          <li>確定申告が要らなくても、引かれすぎた所得税は還付申告で戻ることがあります。</li>
-          <li>住民税の申告は市区町村の案内で確かめます。</li>
-          <li>自分の場合に迷うときは、税務署や市区町村の窓口で相談します。</li>
-        </ul>
+        <ColumnH2 id="next">次にやること</ColumnH2>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>今年、扶養控除等申告書をどちらに出したか思い出します。分からなければ、勤め先に聞きます。</li>
+          <li>年明けに、2か所の源泉徴収票をもらいます。</li>
+          <li>図3のチャートで、確定申告がいるかを確かめます。</li>
+          <li>いるときは、2027年2月16日から3月15日までに確定申告をします。</li>
+          <li>いらないときも、申告すると引かれた所得税が戻ることがあります。</li>
+          <li>住民税の申告がいるかを、市区町村の案内で確かめます。</li>
+        </ol>
+        <p>自分の場合に迷うときは、税務署や市区町村の窓口で相談できます。</p>
         <SourceList items={sources} />
       </section>
 
