@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
+import { ArrowDown, ChevronRight } from "lucide-react"
 import { CampaignButton } from "@/components/campaign-button"
 import { siteConfig } from "@/lib/site-config"
 import { type Column, formatDate } from "@/lib/columns"
@@ -13,15 +13,17 @@ export function Breadcrumb({ items }: { items: { href?: string; label: string }[
     <nav aria-label="パンくずリスト" className="mb-6 text-sm text-muted-foreground">
       <ol className="flex flex-wrap items-center gap-x-1">
         {items.map((item, i) => (
-          <li key={item.label} className="flex items-center gap-x-1">
-            {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
+          <li key={item.label} className="flex min-w-0 max-w-full items-center gap-x-1">
+            {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
             {item.href ? (
               // 押せる高さを44pxに近づけるため、上下に余白を持たせる（実装チェックリスト①）
               <Link href={item.href} className="inline-block py-2 underline decoration-border underline-offset-4 hover:text-foreground">
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="py-2">
+              // 記事名はスマホでは1行で切る。本文の前にタイトルが何度も並び、書き出しが下へ押し下げられるため（2026/12/5、ユーザー判断）。
+              // 切れても読み上げでは全文を読む
+              <span aria-current="page" className="min-w-0 truncate py-2 md:whitespace-normal">
                 {item.label}
               </span>
             )}
@@ -41,6 +43,31 @@ export function columnBreadcrumb(column: Column) {
         { label: column.title },
       ]}
     />
+  )
+}
+
+// 記事のサムネの場所。各記事の opengraph-image.tsx が作る画像（lib/column-thumbnail.tsx の型で描く）
+export function columnThumbnailSrc(slug: string) {
+  return `/column/${slug}/opengraph-image`
+}
+
+// 記事の頭（タイトルの上）：パンくず → サムネ → カテゴリ。
+// サムネをパンくずの下・タイトルの上に置くのは、cordy.jp の記事ページの置き方（2026/12/5、ユーザー指示）
+export function columnBeforeTitle(column: Column) {
+  return (
+    <>
+      {columnBreadcrumb(column)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={columnThumbnailSrc(column.slug)}
+        width={1200}
+        height={630}
+        alt=""
+        className="mb-5 h-auto w-full rounded-lg border-2 border-ink"
+      />
+      <CategoryBadge>{column.category}</CategoryBadge>
+      <div className="h-3" />
+    </>
   )
 }
 
@@ -120,5 +147,112 @@ export function EndCta() {
         </Link>
       </p>
     </section>
+  )
+}
+
+// ── 記事の図の部品（2026/12/5に1本目の figures.tsx から移した。ユーザー判断）──
+// 画像にせずHTMLで描くのは、読み上げで中身を読めて、文言を直しやすくするため。
+// 図は飾りにせず、文章だけでは追いにくい「流れ」「金額の差」「判断の順番」を見せる所にだけ使う
+// （書き方の方針、Buljan 2018。見本帖 web-mihoncho-3 PART5-09 インフォグラフィック）。
+// 部品の形を記事どうしでそろえる（見本帖 web-mihoncho-3 PART4 COLUMN p.136「反復」）。
+
+// 図の枠。caption は「図1　〜」の形で、図が言いたいことを一文で書く
+export function Figure({ caption, children }: { caption: string; children: ReactNode }) {
+  return (
+    <figure className="rounded-lg border-2 border-ink bg-white p-4 shadow-flat md:p-6">
+      <figcaption className="mb-4 font-heading text-sm font-bold text-foreground md:text-base">{caption}</figcaption>
+      {children}
+    </figure>
+  )
+}
+
+// 図の下の注記（条件・出典）
+export function FigureNote({ children }: { children: ReactNode }) {
+  return <p className="mt-4 text-xs text-muted-foreground md:text-sm">{children}</p>
+}
+
+// 流れ図：上から下へ箱を並べる。並べた列を FlowColumns で横に並べると、2つの流れを比べられる
+export function FlowColumns({ children }: { children: ReactNode }) {
+  return <div className="grid grid-cols-2 gap-3 md:gap-6">{children}</div>
+}
+
+// tone: plain＝ふつうの段階、red＝読み手に一番関係する結論、muted＝起きない・対象外の段階
+export function FlowStep({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "red" | "muted" }) {
+  const toneClass =
+    tone === "red"
+      ? "border-red bg-red text-white"
+      : tone === "muted"
+        ? "border-border bg-background text-foreground"
+        : "border-ink bg-white text-foreground"
+  return <div className={`rounded-lg border-2 px-2 py-2 text-center text-sm font-bold leading-snug text-balance [word-break:auto-phrase] md:text-base ${toneClass}`}>{children}</div>
+}
+
+export function FlowArrow() {
+  return <ArrowDown className="mx-auto my-1 h-5 w-5 text-foreground/70" aria-hidden="true" />
+}
+
+// 比較カード：金額などの差を2つ並べて見せる。highlight＝差が出る（読み手が気をつける）方
+export function CompareCards({ children }: { children: ReactNode }) {
+  return <div className="grid grid-cols-2 gap-3 md:gap-6">{children}</div>
+}
+
+export function CompareCard({
+  label,
+  sub,
+  value,
+  highlight = false,
+}: {
+  label: string
+  sub?: string
+  value: string
+  highlight?: boolean
+}) {
+  return (
+    <div className={`rounded-lg border-2 p-3 md:p-4 ${highlight ? "border-red" : "border-ink"}`}>
+      <p className="text-sm font-bold text-foreground">{label}</p>
+      {sub && <p className="text-xs text-muted-foreground md:text-sm">{sub}</p>}
+      <p className={`mt-3 whitespace-nowrap font-heading text-2xl font-bold md:text-4xl ${highlight ? "text-red" : "text-foreground"}`}>{value}</p>
+    </div>
+  )
+}
+
+// はい／いいえのチャート：ChartQuestion → ChartBranch（はい・いいえ）→ ChartResult か次の ChartQuestion
+export function ChartQuestion({ children }: { children: ReactNode }) {
+  return <div className="rounded-lg border-2 border-ink bg-white p-3 text-sm font-bold leading-relaxed text-foreground md:text-base">{children}</div>
+}
+
+export function ChartBranch({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-3">
+      <span className="mt-1 inline-flex h-7 min-w-12 shrink-0 items-center justify-center rounded-md bg-yellow px-2 text-xs font-bold text-ink">
+        {label}
+      </span>
+      <div className="flex-1">{children}</div>
+    </div>
+  )
+}
+
+// need＝読み手に手続きがいる結論（赤で目立たせる）
+export function ChartResult({ children, need = false }: { children: ReactNode; need?: boolean }) {
+  return (
+    <div
+      className={`rounded-lg border-2 p-3 text-sm leading-relaxed md:text-base ${need ? "border-red bg-red font-bold text-white" : "border-border bg-background text-foreground"}`}
+    >
+      {children}
+    </div>
+  )
+}
+
+// 用語の箱。正式名称を残し、すぐあとにふつうの言葉で意味を書く（文化庁「公用文作成の考え方」、2026/12/5の書き方の方針）
+export function Terms({ items }: { items: { term: string; desc: string }[] }) {
+  return (
+    <dl className="space-y-3 rounded-lg bg-white p-4 md:p-5">
+      {items.map((t) => (
+        <div key={t.term}>
+          <dt className="font-bold text-foreground">{t.term}</dt>
+          <dd>{t.desc}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

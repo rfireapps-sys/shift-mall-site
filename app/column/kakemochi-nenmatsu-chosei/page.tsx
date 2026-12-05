@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { LegalLayout } from "@/components/legal-layout"
 import {
-  CategoryBadge,
   ColumnH2,
   ColumnH3,
   EndCta,
   MidCta,
   PublishedAt,
+  Terms,
   Toc,
-  columnBreadcrumb,
+  columnBeforeTitle,
 } from "@/components/column-parts"
 import { SourceList } from "@/app/income-walls/parts"
 import { findColumn } from "@/lib/columns"
@@ -41,20 +41,6 @@ const sources = [
 const list = "list-disc space-y-2 pl-5"
 const link = "underline decoration-border underline-offset-4 hover:text-red"
 
-// 用語の説明。正式名称を残し、すぐあとにふつうの言葉で意味を書く（文化庁「公用文作成の考え方」、2026/12/5の書き方の方針）
-function Terms({ items }: { items: { term: string; desc: string }[] }) {
-  return (
-    <dl className="space-y-3 rounded-lg bg-white p-4 md:p-5">
-      {items.map((t) => (
-        <div key={t.term}>
-          <dt className="font-bold text-foreground">{t.term}</dt>
-          <dd>{t.desc}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
@@ -70,22 +56,7 @@ export default function ColumnArticle() {
     <LegalLayout
       title={c.title}
       brandHeader
-      beforeTitle={
-        <>
-          {columnBreadcrumb(c)}
-          {/* サムネ（cordy.jp の記事ページと同じく、パンくずの下・タイトルの上に置く。2026/12/5、ユーザー指示） */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`/column/${SLUG}/opengraph-image`}
-            width={1200}
-            height={630}
-            alt=""
-            className="mb-5 h-auto w-full rounded-lg border-2 border-ink"
-          />
-          <CategoryBadge>{c.category}</CategoryBadge>
-          <div className="h-3" />
-        </>
-      }
+      beforeTitle={columnBeforeTitle(c)}
       afterTitle={<PublishedAt iso={c.publishedAt} />}
     >
       <p>バイトを2つ掛け持ちしていると、年末調整の書類を2か所から渡されることがあります。どちらに出せばいいのか、迷いますよね。</p>
