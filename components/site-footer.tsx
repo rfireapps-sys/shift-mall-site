@@ -8,6 +8,7 @@ const legalLinks = [
   { href: "/recommended-environment", label: "推奨環境" },
   { href: "/special-thanks", label: "スペシャルサンクス" },
   { href: "/income-walls", label: "年収の壁の早見ガイド" },
+  { href: "/column", label: "コラム" },
 ]
 
 export function SiteFooter() {

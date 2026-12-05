@@ -1,0 +1,34 @@
+// コラムの一覧（2026/12/4、ユーザー決定）。検索で調べられている言葉をもとに、週1本ほど足していく。
+// 記事の本文は app/column/<slug>/page.tsx に書き、ここには一覧・サイトマップ・記事の頭に出す情報だけを置く。
+// 新しい記事ほど上に足す。publishedAt は本番に出した日（YYYY-MM-DD）。
+
+export type Column = {
+  slug: string
+  title: string
+  description: string
+  category: string
+  publishedAt: string
+}
+
+export const columns: Column[] = [
+  {
+    slug: "kakemochi-nenmatsu-chosei",
+    title: "掛け持ちバイトの年末調整はどっちで受ける？ 少ない方の扱いと確定申告が必要になる場合",
+    description:
+      "掛け持ちで働く人の年末調整は、扶養控除等申告書を出した1か所だけで受けます。どちらに出すかの考え方、少ない方の勤め先での扱い、確定申告や住民税の申告が必要になる場合を、国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2026-12-05",
+  },
+]
+
+export function findColumn(slug: string): Column {
+  const column = columns.find((c) => c.slug === slug)
+  if (!column) throw new Error(`lib/columns.ts に記事がない: ${slug}`)
+  return column
+}
+
+// 2026-12-05 → 2026年12月5日
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number)
+  return `${y}年${m}月${d}日`
+}
