@@ -55,7 +55,8 @@ shift-mall.com のコラムを1本作る工程表。目的は、検索から来�
 ### 6. 推敲 【確認④】
 スキル `yomiyasu` で本文を推敲する（`yomiyasu_lint.py` と `yomiyasu_check.py run` / `verify`）。原文と最終稿は `yomiyasu-work/` に置く。推敲で数値や条件が変わっていないかを、2.のメモと照らす。最終稿をユーザーに見せ、了承をもらってからリポジトリに入れる（リポジトリの文は確認してから反映するルール）。
 
-### 7. 実装
+### 7. 実装 【確認：サムネの写真】
+サムネの写真の候補を2〜3枚出し、ユーザーに選んでもらう（選び方は `references/components.md` の「サムネ」）。
 `references/components.md` を読み、`_template` を写して記事ページ・図・サムネを作り、`lib/columns.ts` に足す。図とサムネのデザインを新しく決める所があれば、先にスキル `design-references` を使い、要素ごとに根拠を付ける。`npm run build` が通ることを確かめる（型チェックを兼ねる）。
 
 ### 8. 描画の確認 【確認⑤】

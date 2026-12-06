@@ -6,6 +6,12 @@
 //   中段：タイトル2行。1行目は墨、2行目はルビー。1行は13文字まで
 //   下段：記事ごとの要点を、箱1〜2個で見せる。1個は「強調」（ルビーの地に白い文字）にできる
 //
+// 写真の型（2026/12/6、ユーザー判断。サムネだけは手に取りたくなる見た目にするため）
+//   background に public の写真を渡すと、写真を全面に自然な色のまま敷き、ロゴの行とタイトル2行を、
+//   文字に添う半透明の白い帯（不透明度0.86）に乗せる。下段の要点（points）は出さない。
+//   帯の上の文字のコントラスト比は、写真が真っ黒の所でも、墨13.4:1・ルビー4.96:1（計算）。
+//   写真は Unsplash の無料の写真を横1600pxに縮めて public/images/column/ に置く（スキル column-craft の components.md）。
+//
 // 文字の大きさの根拠：記事の頭ではスマホ幅でおよそ327px（1200pxの約0.27倍）に縮む。
 // 文字が12px以上で読めるよう（実装チェックリスト②）、ラベルと下段は44px、タイトルは80pxにした（計算）。
 // 2026/12/5の1本目は下段を30pxで作り、スマホでは約8pxになって読めなかった。
@@ -17,13 +23,18 @@ import { join } from "node:path"
 const RED = "#B90101"
 const INK = "#111418"
 const YELLOW = "#FFD400"
+// 写真の上の白い帯。少し透かす（2026/12/6、ユーザー指示「白い枠の透明度を上げて、背景を見やすく」）
+const PANEL = "rgba(255,255,255,0.86)"
 
 export type ColumnThumbnailProps = {
   category: string
   // タイトルを2行に分けたもの。記事のタイトル全体ではなく、検索の言葉と問いが伝わる短い形にする
   titleLines: [string, string]
   // 下段の箱（1〜2個）。強調する箱は highlight
-  points: { text: string; highlight?: boolean }[]
+  // 写真の背景（background）のときは使わない
+  points?: { text: string; highlight?: boolean }[]
+  // 背景の写真（public からのパス。例："images/column/night-street.jpg"）。あれば写真を全面に敷き、文字は白い箱に乗せる
+  background?: string
 }
 
 // 日本語の太字が細く出ないよう、サイトの書体（BIZ UDPGothic Bold）を、使う文字だけGoogle Fontsから読み込む
@@ -58,10 +69,42 @@ function Point({ text, highlight = false }: { text: string; highlight?: boolean 
   )
 }
 
-export async function columnThumbnail({ category, titleLines, points }: ColumnThumbnailProps) {
+export async function columnThumbnail({ category, titleLines, points = [], background }: ColumnThumbnailProps) {
   const logo = await readFile(join(process.cwd(), "public", "logo.png"))
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
   const font = await loadFont(["コラム", category, ...titleLines, ...points.map((p) => p.text)].join(""))
+  const fonts = [{ name: "BIZ UDPGothic", data: font, weight: 700 as const, style: "normal" as const }]
+  if (background) {
+    const bg = await readFile(join(process.cwd(), "public", background))
+    const bgSrc = `data:image/jpeg;base64,${bg.toString("base64")}`
+    return new ImageResponse(
+      (
+        <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "BIZ UDPGothic" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={bgSrc} width={1200} height={630} alt="" style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
+          {/* 文字に添う白い帯。不透明度0.86で、写真を透かしつつ文字のコントラストを保つ */}
+          <div style={{ position: "absolute", top: 40, left: 40, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "10px 24px 10px 18px", backgroundColor: PANEL, borderRadius: 12 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logoSrc} width={91} height={60} alt="" />
+              <div style={{ display: "flex", fontSize: 40, fontWeight: 700, color: INK }}>コラム</div>
+              <div style={{ display: "flex", fontSize: 36, fontWeight: 700, color: INK, backgroundColor: YELLOW, borderRadius: 8, padding: "2px 14px" }}>
+                {category}
+              </div>
+            </div>
+            <div style={{ height: 16, display: "flex" }} />
+            <div style={{ display: "flex", fontSize: 80, fontWeight: 700, color: INK, lineHeight: 1.2, padding: "4px 24px", backgroundColor: PANEL, borderRadius: 12 }}>
+              {titleLines[0]}
+            </div>
+            <div style={{ display: "flex", fontSize: 80, fontWeight: 700, color: RED, lineHeight: 1.2, padding: "4px 24px", backgroundColor: PANEL, borderRadius: 12 }}>
+              {titleLines[1]}
+            </div>
+          </div>
+        </div>
+      ),
+      { width: 1200, height: 630, fonts },
+    )
+  }
   return new ImageResponse(
     (
       <div
