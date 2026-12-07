@@ -9,7 +9,7 @@ lib/columns.ts                         記事の一覧（slug・タイトル・�
 app/column/_template/                  見本。フォルダ名が「_」で始まるので公開されない
 app/column/<slug>/page.tsx             記事の本文
 app/column/<slug>/figures.tsx          記事の図（図があるとき）
-app/column/<slug>/opengraph-image.tsx  サムネ（記事の頭・一覧の小サムネ・OGPに同じ画像を使う）
+app/column/<slug>/opengraph-image.tsx  サムネ（OGPはこのPNG。記事の頭・一覧の小サムネは、書き出しの後に scripts/column-thumbs.mjs が作る thumb.jpg を読む。PNGは写真の型だと約1MBあるため。npm run dev ではPNGを読む）
 components/column-parts.tsx            記事と図の共通部品
 lib/column-thumbnail.tsx               サムネの型
 ```

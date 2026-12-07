@@ -46,9 +46,11 @@ export function columnBreadcrumb(column: Column) {
   )
 }
 
-// 記事のサムネの場所。各記事の opengraph-image.tsx が作る画像（lib/column-thumbnail.tsx の型で描く）
+// 記事のサムネの場所。各記事の opengraph-image.tsx が作る画像（lib/column-thumbnail.tsx の型で描く）。
+// 書き出した後は、scripts/column-thumbs.mjs が作る軽い JPEG（thumb.jpg）を読む。PNG は写真の型だと約1MBあるため。
+// npm run dev では JPEG が作られないので、PNG を読む。
 export function columnThumbnailSrc(slug: string) {
-  return `/column/${slug}/opengraph-image`
+  return process.env.NODE_ENV === "development" ? `/column/${slug}/opengraph-image` : `/column/${slug}/thumb.jpg`
 }
 
 // 記事の頭（タイトルの上）：パンくず → サムネ → カテゴリ。
