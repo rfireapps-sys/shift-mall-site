@@ -32,16 +32,16 @@ export function generateMetadata(): Metadata {
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "answer", label: "先に答え" },
-    { id: "detail", label: "くわしく" },
-    { id: "next", label: "次にやること" },
+    { id: "answer", label: "答えそのもの（例：年末調整は1か所だけ）" },
+    { id: "detail", label: "読み手の問い（例：どっちで受ける？）" },
+    { id: "next", label: "期間や場面を入れた手順（例：年末から3月までにやること）" },
   ]
   return (
     <LegalLayout title={c.title} brandHeader beforeTitle={columnBeforeTitle(c)} afterTitle={<PublishedAt iso={c.publishedAt} />}>
       <p>最初に、検索した人の疑問への答えを書く。</p>
       <Toc items={toc} />
       <section className="space-y-4">
-        <ColumnH2 id="answer">先に答え</ColumnH2>
+        <ColumnH2 id="answer">答えそのもの（例：年末調整は1か所だけ）</ColumnH2>
         {/* 見出しのすぐ下に、答えを1行で置く */}
         <p className="font-bold text-foreground">答えの1行。</p>
         <Terms items={[{ term: "正式な用語", desc: "ふつうの言葉での意味。" }]} />
@@ -50,7 +50,7 @@ export default function ColumnArticle() {
         <p>記事で扱った困りごとにつながる一文。</p>
       </MidCta>
       <section className="space-y-4">
-        <ColumnH2 id="detail">くわしく</ColumnH2>
+        <ColumnH2 id="detail">読み手の問い（例：どっちで受ける？）</ColumnH2>
         <p className="font-bold text-foreground">答えの1行。</p>
         <Figure caption="図1　図が言いたいことを一文で">
           <FlowStep>最初の段階</FlowStep>
@@ -60,7 +60,7 @@ export default function ColumnArticle() {
         </Figure>
       </section>
       <section className="space-y-4">
-        <ColumnH2 id="next">次にやること</ColumnH2>
+        <ColumnH2 id="next">期間や場面を入れた手順（例：年末から3月までにやること）</ColumnH2>
         <ol className="list-decimal space-y-2 pl-5">
           <li>読み手が次にやる手順。</li>
         </ol>

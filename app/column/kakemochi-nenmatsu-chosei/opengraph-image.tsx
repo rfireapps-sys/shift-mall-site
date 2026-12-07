@@ -1,5 +1,5 @@
 // 記事のサムネ（2026/12/5）。型は lib/column-thumbnail.tsx。ここでは記事ごとの文字だけを決める。
-// 下段の2つの箱は、本文の図1と同じ「Aで受ける・Bは受けない」を見せる（反復）。
+// 2026/12/6に写真の型にした。写真は Unsplash の「夜の狭い日本の通り」（Andre Benz、qi2hmCwlhcE）。年の瀬の暗い外の景色（ユーザー判断）。
 import { columnThumbnail } from "@/lib/column-thumbnail"
 
 export const alt = "掛け持ちバイトの年末調整はどっちで受ける？"
@@ -11,9 +11,6 @@ export default function Image() {
   return columnThumbnail({
     category: "税金",
     titleLines: ["掛け持ちバイトの年末調整", "どっちで受ける？"],
-    points: [
-      { text: "バイトA：受ける", highlight: true },
-      { text: "バイトB：受けない" },
-    ],
+    background: "images/column/night-street.jpg",
   })
 }

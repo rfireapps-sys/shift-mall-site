@@ -44,13 +44,13 @@ const link = "underline decoration-border underline-offset-4 hover:text-red"
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "answer", label: "先に答え：年末調整は1か所だけ" },
+    { id: "answer", label: "年末調整は1か所だけ" },
     { id: "which", label: "どっちで受ける？" },
     { id: "smaller", label: "少ない方の勤め先では、何をする？" },
     { id: "kakutei", label: "確定申告はいる？" },
     { id: "juminzei", label: "住民税の申告がいることもある" },
     { id: "quit", label: "年の途中で片方をやめたときは？" },
-    { id: "next", label: "次にやること" },
+    { id: "next", label: "年末から3月までにやること" },
   ]
   return (
     <LegalLayout
@@ -65,14 +65,14 @@ export default function ColumnArticle() {
       <Toc items={toc} />
 
       <section className="space-y-4">
-        <ColumnH2 id="answer">先に答え：年末調整は1か所だけ</ColumnH2>
+        <ColumnH2 id="answer">年末調整は1か所だけ</ColumnH2>
         <p className="font-bold text-foreground">年末調整を受けるのは、「扶養控除等申告書」を出した勤め先だけです。</p>
         <ul className={list}>
           <li>扶養控除等申告書は2か所以上で働いていても、1か所にしか出せません。</li>
           <li>申告書を出さなかった方の給与は、原則として年末調整されません。</li>
           <li>その給与とほかの所得の合計が年20万円を超えると、確定申告がいることがあります（図3）。</li>
         </ul>
-        <ColumnH3>3つの言葉</ColumnH3>
+        <ColumnH3>この記事で使う言葉</ColumnH3>
         <Terms
           items={[
             { term: "年末調整", desc: "1年分の所得税を、勤め先が計算し直して精算することです。" },
@@ -119,7 +119,7 @@ export default function ColumnArticle() {
         <ColumnH2 id="kakutei">確定申告はいる？</ColumnH2>
         <p className="font-bold text-foreground">年末調整を受けなかった給与とほかの所得の合計が、年20万円を超えるかが目安です。例外もあるので、下の図で確かめます。</p>
         <KakuteiChart />
-        <ColumnH3>チャートの言葉</ColumnH3>
+        <ColumnH3>図3で使う言葉</ColumnH3>
         <Terms
           items={[
             { term: "年末調整を受けなかった給与", desc: "申告書を出していない方の給与です。源泉徴収票の「支払金額」で見ます。非課税の通勤手当は入りません。" },
@@ -171,7 +171,7 @@ export default function ColumnArticle() {
       </MidCta>
 
       <section className="space-y-4">
-        <ColumnH2 id="next">次にやること</ColumnH2>
+        <ColumnH2 id="next">年末から3月までにやること</ColumnH2>
         <ol className="list-decimal space-y-2 pl-5">
           <li>今年、扶養控除等申告書をどちらに出したか思い出します。分からなければ、勤め先に聞きます。</li>
           <li>年明けに、2か所の源泉徴収票をもらいます。</li>
