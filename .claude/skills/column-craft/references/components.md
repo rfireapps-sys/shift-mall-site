@@ -21,7 +21,7 @@ lib/column-thumbnail.tsx               サムネの型
 1. `lib/columns.ts` の `columns` の**先頭**に記事を足す（新しい記事ほど上）。`publishedAt` は本番に出す予定の日（YYYY-MM-DD）。マージが別の日になったら直す。
 2. `app/column/_template/page.tsx` と `opengraph-image.tsx` を `app/column/<slug>/` に写し、`SLUG` と本文とサムネの文字を書き換える。
 3. 図があれば `figures.tsx` に分けて書く（1本目の `app/column/kakemochi-nenmatsu-chosei/figures.tsx` が実例）。
-4. 出典は `const sources = [{ label, href }, ...]` にまとめ、「次にやること」の節の最後に `<SourceList items={sources} />` を置く（`@/app/income-walls/parts` から読み込む）。
+4. 出典は `const sources = [{ label, href }, ...]` にまとめ、最後の手順の節の最後に `<SourceList items={sources} />` を置く（`@/app/income-walls/parts` から読み込む）。
 5. ファイルの先頭のコメントに、基準の年（例：2026年分）と、見直すきっかけ（税制改正など）と、レビューを通したかを書く。
 6. `npm run build` が通ることを確かめる。
 
