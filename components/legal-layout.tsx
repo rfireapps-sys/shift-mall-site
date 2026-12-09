@@ -31,10 +31,7 @@ export function LegalLayout({
         <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-2">
           {/* 押せる高さを44px以上にする（実装チェックリスト①）。上下の余白はリンク側に持たせる */}
           {brandHeader ? (
-            <Link href="/" aria-label={`${siteConfig.appName}のトップページ`} className="inline-flex items-center py-3">
-              <img src="/logo.png" alt="" width={600} height={396} className="h-9 w-auto" />
-              <Wordmark className="ml-2 text-xl leading-none tracking-wide text-ink" />
-            </Link>
+            <BrandLink />
           ) : (
             <Link
               href="/"
@@ -60,30 +57,47 @@ export function LegalLayout({
         </article>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto max-w-3xl px-6 py-10">
-          <div className="flex flex-wrap gap-x-6 text-sm">
-            <Link href="/terms" className="inline-block py-3 text-muted-foreground hover:text-foreground">
-              利用規約
-            </Link>
-            <Link href="/privacy" className="inline-block py-3 text-muted-foreground hover:text-foreground">
-              プライバシーポリシー
-            </Link>
-            <Link href="/recommended-environment" className="inline-block py-3 text-muted-foreground hover:text-foreground">
-              推奨環境
-            </Link>
-            <Link href="/special-thanks" className="inline-block py-3 text-muted-foreground hover:text-foreground">
-              スペシャルサンクス
-            </Link>
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} {siteConfig.tradeName}
-          </p>
-        </div>
-      </footer>
+      <LegalFooter />
 
       {showFab && <DownloadFab base="/" />}
     </div>
+  )
+}
+
+// ヘッダーのロゴ（うさぎ＋「シフトモール」の文字）。診断のページ（app/shindan）でも使う
+export function BrandLink() {
+  return (
+    <Link href="/" aria-label={`${siteConfig.appName}のトップページ`} className="inline-flex items-center py-3">
+      <img src="/logo.png" alt="" width={600} height={396} className="h-9 w-auto" />
+      <Wordmark className="ml-2 text-xl leading-none tracking-wide text-ink" />
+    </Link>
+  )
+}
+
+// 法務ページの枠のフッター。診断のページ（app/shindan）でも使う。className で幅を変えられる
+export function LegalFooter({ className = "max-w-3xl" }: { className?: string }) {
+  return (
+    <footer className="border-t border-border">
+      <div className={`mx-auto ${className} px-6 py-10`}>
+        <div className="flex flex-wrap gap-x-6 text-sm">
+          <Link href="/terms" className="inline-block py-3 text-muted-foreground hover:text-foreground">
+            利用規約
+          </Link>
+          <Link href="/privacy" className="inline-block py-3 text-muted-foreground hover:text-foreground">
+            プライバシーポリシー
+          </Link>
+          <Link href="/recommended-environment" className="inline-block py-3 text-muted-foreground hover:text-foreground">
+            推奨環境
+          </Link>
+          <Link href="/special-thanks" className="inline-block py-3 text-muted-foreground hover:text-foreground">
+            スペシャルサンクス
+          </Link>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          &copy; {new Date().getFullYear()} {siteConfig.tradeName}
+        </p>
+      </div>
+    </footer>
   )
 }
 
