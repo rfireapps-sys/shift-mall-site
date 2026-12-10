@@ -1,11 +1,13 @@
 "use client"
 
-// はじめの画面と3問（仕様：docs/SPEC-shindan.md）。見た目はキャンバス（slug bf7a9e62…）の Main・Q1・Q2・Q3 のとおり。
+// はじめの画面と3問（仕様：docs/SPEC-shindan.md）。見た目はキャンバス（slug bf7a9e62…）の Main・Q1・Q2・Q3 がもと。
+// 2026/12/10 に、はじめの画面・設問の文・真ん中寄せを、ユーザーの指示で変えた（キャンバスとは違う）。
 // 答えはURLに入れず、sessionStorage に置いてから結果のページ（/shindan/<タイプ>）へ移る。
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { WEEKDAYS, type ForWhom, type PickStyle, type UseStyle } from "@/lib/shindan/data"
 import { findType, saveAnswers, todayLabel } from "@/lib/shindan/logic"
+import { BounceTitle, InView, ReceiptPrinter, ReceiptSticker } from "@/components/shindan-fun"
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const
 
@@ -20,7 +22,7 @@ function Arrow() {
 function PrimaryButton({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
   if (disabled) {
     return (
-      <div aria-disabled="true" className="flex h-14 items-center rounded-[10px] bg-[#d5d8de] px-5 text-base font-bold text-[#3f444c]">
+      <div aria-disabled="true" className="flex h-14 w-full items-center justify-center rounded-[10px] bg-[#d5d8de] px-5 text-base font-bold text-[#3f444c]">
         {children}
       </div>
     )
@@ -29,7 +31,7 @@ function PrimaryButton({ children, onClick, disabled }: { children: React.ReactN
     <button
       type="button"
       onClick={onClick}
-      className="flex h-14 w-full items-center justify-between rounded-[10px] bg-red px-5 text-[17px] font-bold text-white shadow-flat"
+      className="flex h-14 w-full items-center justify-center gap-3 rounded-[10px] bg-red px-5 text-[17px] font-bold text-white shadow-flat"
     >
       {children}
       <Arrow />
@@ -54,7 +56,7 @@ function StepHeader({ step, onBack }: { step: 1 | 2 | 3; onBack: () => void }) {
           <div key={i} className={`h-1.5 rounded-[3px] ${i <= step ? "bg-red" : "bg-[#d5d8de]"}`} />
         ))}
       </div>
-      <span className="mt-9 block font-[family-name:var(--font-receipt)] text-xs font-bold tracking-[0.08em] text-red">Q{step}</span>
+      <span className="mt-9 block text-center font-[family-name:var(--font-receipt)] text-xs font-bold tracking-[0.08em] text-red">Q{step}</span>
     </>
   )
 }
@@ -85,55 +87,67 @@ export function Quiz() {
     router.push(`/shindan/${slug}`)
   }
 
+  // はじめの画面（2026/12/10 に作り直した。ユーザー指示：楽しそうなLPに、文は硬くしない、真ん中寄せ）。
+  // トップのバナー（components/shindan-banner.tsx）と同じ部品を使い、バナーから来た人が同じものだと分かるようにする。
+  // はじめの画面をなくして1問目から始める案もあったが、SNSのシェアから /shindan に直接来た人の入口が要るので残した。
   if (step === 0) {
+    const previews = [
+      { q: "Q1", text: "3日休めるとしたら、どこを休む？", tilt: "-rotate-2" },
+      { q: "Q2", text: "空想のお金が入った！どうする？", tilt: "rotate-1" },
+      { q: "Q3", text: "空想のお金はどう使いたい？", tilt: "-rotate-1" },
+    ]
     return (
-      <div className="flex max-w-md flex-col gap-6">
-        <span className="self-start rounded-md bg-yellow px-2.5 py-1 text-xs font-bold text-ink">3問の診断</span>
-        <h1 className="font-heading text-[34px] font-bold leading-[1.38]">
-          <span className="inline-block">休み方でバレる</span>
+      <InView className="mx-auto flex max-w-md flex-col items-center gap-7 text-center">
+        <BounceTitle as="h1" className="text-[36px] md:text-[44px]" />
+        <p className="text-lg font-bold leading-[1.7]">
+          <span className="inline-block">たった3問に</span>
+          <span className="inline-block">答えるだけで、</span>
           <br />
-          <span className="inline-block text-red">お金の使い方</span>
-          <span className="inline-block">診断</span>
-        </h1>
-        <p className="text-[15px] leading-[1.8]">1週間の休み方と、空想のお金の使い方から、あなたの選び方を読み解きます。</p>
-        <div className="flex items-start gap-3.5 rounded-[10px] border-2 border-ink bg-white px-[18px] py-4 shadow-flat">
-          <svg width="28" height="28" viewBox="0 0 24 24" {...stroke} strokeWidth={2} className="mt-0.5 shrink-0 text-red" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6" />
-            <path d="M5 5l14 14" />
-          </svg>
-          <div className="flex flex-col gap-1">
-            <p className="text-[17px] font-bold">金額は聞きません</p>
-            <p className="text-[13px] leading-[1.7]">答えはブラウザの中だけで使い、どこにも送りません。</p>
-          </div>
+          <span className="inline-block">お金の使い方が</span>
+          <span className="inline-block text-2xl text-red">バレる？！</span>
+        </p>
+
+        <div className="relative flex w-full justify-center rounded-xl border-2 border-ink bg-red px-6 pb-8 pt-8 shadow-flat">
+          <ReceiptPrinter />
+          <ReceiptSticker className="absolute -bottom-5 -right-3 h-24 w-24" />
         </div>
-        <ol className="flex flex-col gap-3 text-[15px]">
-          {["休む日を3日選ぶ", "入金されたら、どうする？", "買うなら、どう選ぶ？"].map((t, i) => (
-            <li key={t} className="flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#FE6965] text-sm font-bold text-ink">{i + 1}</span>
-              {t}
+
+        <ol className="flex w-full flex-col gap-3">
+          {previews.map((p) => (
+            <li key={p.q} className={`flex items-center gap-3 rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-left shadow-flat-sm ${p.tilt}`}>
+              <span className="flex h-9 w-11 shrink-0 items-center justify-center rounded-md bg-[#FE6965] font-[family-name:var(--font-receipt)] text-sm font-bold text-ink">
+                {p.q}
+              </span>
+              <span className="text-[15px] font-bold">{p.text}</span>
             </li>
           ))}
         </ol>
-        <div className="mt-4 flex flex-col gap-3.5">
-          <PrimaryButton onClick={() => go(1)}>診断をはじめる</PrimaryButton>
-          <p className="text-xs leading-[1.7] text-[#3f444c]">心理学の考え方をヒントにした、遊びの診断です。</p>
+
+        <div className="flex w-full flex-col items-center gap-3">
+          <PrimaryButton onClick={() => go(1)}>診断してみる</PrimaryButton>
+          <p className="text-[13px] leading-[1.7] text-[#3f444c]">
+            <span className="inline-block">金額は聞きません。</span>
+            <span className="inline-block">答えはどこにも送りません。</span>
+            <br />
+            <span className="inline-block">心理学の考え方をヒントにした、</span>
+            <span className="inline-block">遊びの診断です。</span>
+          </p>
         </div>
-      </div>
+      </InView>
     )
   }
 
   if (step === 1) {
     const n = days.length
     return (
-      <div className="flex max-w-md flex-col">
+      <div className="mx-auto flex max-w-md flex-col">
         <StepHeader step={1} onBack={() => go(0)} />
-        <h1 className="mt-4 font-heading text-2xl font-bold leading-normal">
-          <span className="inline-block">1週間のうち、</span>
-          <span className="inline-block">休む日を</span>
-          <span className="inline-block">3日選んでください。</span>
+        <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
+          <span className="inline-block">1週間のうち</span>
+          <span className="inline-block">3日休めるとしたら</span>
+          <span className="inline-block">どこを休む？</span>
         </h1>
-        <p className="mt-4 text-sm leading-[1.75]">残りの4日は働く日です。好きな曜日をタップします。</p>
+        <p className="mt-4 text-center text-sm leading-[1.75]"><span className="inline-block">休みたい曜日をタップします。</span><span className="inline-block">残りの4日は働く日です。</span></p>
         <div className="mt-7 grid grid-cols-7 gap-1.5">
           {WEEKDAYS.map((label, i) => {
             const on = days.includes(i)
@@ -159,7 +173,7 @@ export function Quiz() {
           </span>
           <span>働く日 {7 - n}日</span>
         </div>
-        {n === 3 && <p className="mt-4 text-[13px] leading-[1.7] text-[#3f444c]">選び直すときは、休みの日をもう一度タップして外します。</p>}
+        {n === 3 && <p className="mt-4 text-center text-[13px] leading-[1.7] text-[#3f444c]">選び直すときは、休みの日をもう一度タップして外します。</p>}
         <div className="mt-10">
           <PrimaryButton onClick={() => go(2)} disabled={n !== 3}>
             {n === 3 ? "次へ" : `あと${3 - n}日選ぶと、次へ進めます`}
@@ -197,13 +211,13 @@ export function Quiz() {
       },
     ]
     return (
-      <div className="flex max-w-md flex-col">
+      <div className="mx-auto flex max-w-md flex-col">
         <StepHeader step={2} onBack={() => go(1)} />
-        <h1 className="mt-4 font-heading text-2xl font-bold leading-normal">
-          <span className="inline-block">締日に、</span>
+        <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
+          <span className="inline-block">いくらでも使っていい</span>
           <span className="inline-block">空想のお金が</span>
-          <span className="inline-block">入金されました。</span>
-          <span className="inline-block">どうしますか？</span>
+          <span className="inline-block">入りました！</span>
+          <span className="inline-block">どうする？</span>
         </h1>
         <div className="mt-7 flex flex-col gap-4">
           {opts.map((o) => {
@@ -245,12 +259,11 @@ export function Quiz() {
     { forWhom: "others", pick: "careful", who: ["誰かへの", "贈り物を、"], how: "じっくり見比べる" },
   ]
   return (
-    <div className="flex max-w-md flex-col">
+    <div className="mx-auto flex max-w-md flex-col">
       <StepHeader step={3} onBack={() => go(2)} />
-      <h1 className="mt-4 font-heading text-2xl font-bold leading-normal">
-        <span className="inline-block">空想のお金で</span>
-        <span className="inline-block">買うなら、</span>
-        <span className="inline-block">何をどう選びますか？</span>
+      <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
+        <span className="inline-block">空想のお金は</span>
+        <span className="inline-block">どう使いたい？</span>
       </h1>
       <div className="mt-7 grid grid-cols-2 gap-3.5">
         {opts.map((o) => {
