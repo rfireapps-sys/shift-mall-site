@@ -30,7 +30,17 @@ export function NewsSection() {
                   {item.tag}
                 </span>
               </div>
-              <p className="leading-relaxed text-foreground/80">{item.body}</p>
+              {"href" in item ? (
+                // リンクのお知らせは、本文に下線と矢印を付けて、押せると分かるようにする
+                <p className="leading-relaxed">
+                  <a href={item.href} className="group text-foreground underline decoration-red decoration-2 underline-offset-4 hover:text-red">
+                    {item.body}
+                    <span aria-hidden="true" className="ml-1 inline-block font-bold text-red transition-transform group-hover:translate-x-0.5">→</span>
+                  </a>
+                </p>
+              ) : (
+                <p className="leading-relaxed text-foreground/80">{item.body}</p>
+              )}
             </Reveal>
           ))}
         </ul>
