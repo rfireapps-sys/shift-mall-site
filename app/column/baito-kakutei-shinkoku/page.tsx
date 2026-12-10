@@ -1,0 +1,202 @@
+// コラム2本目（2026/12/9、毎週の自動運転で作成）。制度の中身は、社労士の立場のレビュー（Opus）と反証（Opus）を2回通した。
+// 基準は2026年分（令和8年分）。毎年の税制改正と、確定申告の期間が変わるたびに見直す。住民税の申告の条件は横浜市の案内による。
+import type { Metadata } from "next"
+import Link from "next/link"
+import { LegalLayout } from "@/components/legal-layout"
+import {
+  ColumnH2,
+  ColumnH3,
+  EndCta,
+  MidCta,
+  PublishedAt,
+  Terms,
+  Toc,
+  columnBeforeTitle,
+} from "@/components/column-parts"
+import { SourceList } from "@/app/income-walls/parts"
+import { findColumn } from "@/lib/columns"
+import { siteConfig } from "@/lib/site-config"
+import { CountFigure, KakuteiChart } from "./figures"
+
+const SLUG = "baito-kakutei-shinkoku"
+
+export function generateMetadata(): Metadata {
+  const c = findColumn(SLUG)
+  return { title: `${c.title} | ${siteConfig.appName}`, description: c.description }
+}
+
+const sources = [
+  { label: "国税庁 No.1900 給与所得者で確定申告が必要な人", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm" },
+  { label: "国税庁 No.1900 給与所得者で確定申告が必要な人（質疑応答）", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900_qa.htm" },
+  { label: "国税庁 No.2030 還付申告", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm" },
+  { label: "国税庁 No.1910 中途退職で年末調整を受けていないとき", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1910.htm" },
+  { label: "国税庁 No.2020 確定申告", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm" },
+  { label: "国税庁 No.7411 給与所得の源泉徴収票（給与支払報告書）の提出範囲と提出枚数等", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm" },
+  { label: "国税庁 No.1500 雑所得", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm" },
+  { label: "国税庁「令和8年分 確定申告特集」申告の受付", href: "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm" },
+  { label: "国税庁「スマホとマイナンバーカードでe-Tax」", href: "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/smartphone-mynaportal-etax/index.htm" },
+  { label: "国税庁「マイナポータル連携」", href: "https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/mynapo.htm" },
+  { label: "横浜市「市民税・県民税の申告について」", href: "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shiminzei-shinkoku.html" },
+]
+
+const list = "list-disc space-y-2 pl-5"
+const link = "underline decoration-border underline-offset-4 hover:text-red"
+
+export default function ColumnArticle() {
+  const c = findColumn(SLUG)
+  const toc = [
+    { id: "answer", label: "年末調整を受けたなら、原則いらない" },
+    { id: "who", label: "確定申告がいるバイトは？" },
+    { id: "count", label: "いくらから？ 20万円の数え方" },
+    { id: "refund", label: "いらなくても、すると税金が戻ることがある" },
+    { id: "juminzei", label: "住民税の申告は別にいることがある" },
+    { id: "how", label: "スマホでのやり方" },
+    { id: "next", label: "1月から3月15日までにやること" },
+  ]
+  return (
+    <LegalLayout
+      title={c.title}
+      brandHeader
+      beforeTitle={columnBeforeTitle(c)}
+      afterTitle={<PublishedAt iso={c.publishedAt} />}
+    >
+      <p>年が明けると源泉徴収票を渡されて、「バイトでも確定申告はいるの？」と気になる人が多いと思います。</p>
+      <p className="text-lg font-bold text-foreground">1か所で働いて年末調整を受けたなら、確定申告は原則いりません。</p>
+      <p>いるのは、主に次の2つの場合です。</p>
+      <ul className={list}>
+        <li>掛け持ちで、年末調整されなかった給与とほかの所得の合計が年20万円を超えるとき</li>
+        <li>バイトのほかに、業務委託などの所得が年20万円を超えるとき</li>
+      </ul>
+      <p>どちらも給与から所得税を引く（源泉徴収の）対象になっている人の話です。毎月引かれた額が0円の人も含みます。</p>
+      <KakuteiChart />
+      <Toc items={toc} />
+
+      <section className="space-y-4">
+        <ColumnH2 id="answer">年末調整を受けたなら、原則いらない</ColumnH2>
+        <p className="font-bold text-foreground">年末調整で1年分の所得税が精算されるので、確定申告は原則いりません。</p>
+        <p>年末調整は、勤め先が1年分の所得税を計算し直して精算する手続きです。精算が済んだ人は、自分で申告しなくても所得税の手続きが終わります。</p>
+        <ColumnH3>この記事で使う言葉</ColumnH3>
+        <Terms
+          items={[
+            { term: "確定申告", desc: "1年分の所得税を自分で計算して、税務署に出すことです。2026年分は2027年2月16日から3月15日までに出します。" },
+            { term: "年末調整", desc: "1年分の所得税を、勤め先が計算し直して精算することです。「扶養控除等申告書」を出した勤め先で受けます。" },
+            { term: "源泉徴収票", desc: "1年間の給与と、引かれた所得税が書かれた紙です。勤め先は翌年1月31日までに渡します。年の途中でやめたときは、やめてから1か月以内に渡します。" },
+            { term: "所得", desc: "収入から経費などを引いた金額です。給与の場合は、収入から給与所得控除を引きます。" },
+          ]}
+        />
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="who">確定申告がいるバイトは？</ColumnH2>
+        <p className="font-bold text-foreground">掛け持ちの人と、バイトのほかに所得がある人は、年20万円を超えるかを見ます。</p>
+
+        <ColumnH3>掛け持ちしている人</ColumnH3>
+        <p>年末調整を受けるのは、扶養控除等申告書を出した1か所だけです。ほかの勤め先の給与は年末調整されません。</p>
+        <p>年の途中で勤め先が変わった人も同じです。前の勤め先の源泉徴収票を新しい勤め先に出して、合わせて年末調整を受けた分は入りません。</p>
+        <p>年末調整されなかった給与の収入と、給与以外の所得の合計が年20万円を超えると、確定申告がいることがあります。</p>
+        <p>ただし、例外があります。次の2つに当てはまれば、申告はいりません。</p>
+        <ul className={list}>
+          <li>すべての給与の収入（源泉徴収票の支払金額の合計）から、社会保険料控除などの所得控除を引いた金額が150万円以下。基礎控除・医療費控除・寄附金控除・雑損控除は引きません。</li>
+          <li>給与以外の所得が20万円以下</li>
+        </ul>
+        <p>
+          どちらの勤め先で年末調整を受けるかは、「
+          <Link href="/column/kakemochi-nenmatsu-chosei" className={link}>
+            掛け持ちバイトの年末調整はどっちで受ける？
+          </Link>
+          」にまとめています。
+        </p>
+
+        <ColumnH3>バイトのほかに所得がある人</ColumnH3>
+        <p>勤め先が1か所でも、給与以外の所得の合計が年20万円を超えると、確定申告がいります。</p>
+        <p>給与以外の所得には、業務委託で受けた仕事の報酬や、原稿料などの副業の所得（雑所得）があります。</p>
+
+        <ColumnH3>申告すると税金が戻る人は、義務にならない</ColumnH3>
+        <p>上の条件に当てはまっても、確定申告をすると税金が戻る人には、申告の義務がありません。ただし、申告しないと、引かれすぎた所得税は戻りません。</p>
+        <p>確定申告をしない人は、住民税の申告がいることもあります（下の「住民税の申告は別にいることがある」）。</p>
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="count">いくらから？ 20万円の数え方</ColumnH2>
+        <p className="font-bold text-foreground">20万円は、給与は「収入」で、副業は「所得」で数えます。</p>
+        <ul className={list}>
+          <li>年末調整されなかった給与は「収入」で数えます。源泉徴収票の「支払金額」です。</li>
+          <li>給与以外の副業は「所得」で数えます。売上や報酬の金額（所得税が引かれる前の金額）から、仕事にかかった経費を引いた金額です。</li>
+        </ul>
+        <CountFigure />
+        <p>20万円は、確定申告がいるかどうかの線です。所得税がかかるかどうかの線とは違います。</p>
+        <p>
+          2026年分は、給与だけなら年178万円以下で所得税がかかりません。くわしくは「
+          <Link href="/income-walls" className={link}>
+            年収の壁の早見ガイド
+          </Link>
+          」にまとめています。
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="refund">いらなくても、すると税金が戻ることがある</ColumnH2>
+        <p className="font-bold text-foreground">年末調整を受けていない人は、確定申告をすると、引かれすぎた所得税が戻ることがあります。</p>
+        <p>次のような人は、給与から所得税が多めに引かれたままのことがあります。</p>
+        <ul className={list}>
+          <li>年の途中でバイトをやめて、その年に次の勤め先で働いていない人</li>
+          <li>扶養控除等申告書を出していない勤め先の給与（掛け持ちの少ない方など）がある人</li>
+        </ul>
+        <p>この申告を「還付申告」といいます。還付申告は2027年1月1日から5年間出せます。2月16日より前でも出せます。</p>
+        <p>給与や報酬から所得税が1円も引かれていない人は、戻る所得税がありません。源泉徴収票が何枚かあるときは、「源泉徴収税額」を合計して見ます。</p>
+        <p>確定申告をするときは、20万円以下の給与やほかの所得も含めて、すべての所得を申告します。</p>
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="juminzei">住民税の申告は別にいることがある</ColumnH2>
+        <p className="font-bold text-foreground">確定申告をしない人でも、住民税の申告がいることがあります。</p>
+        <p>確定申告をした人は住民税の申告をしたものとして扱われます。確定申告をしない人は、次のような場合に住民税の申告がいります（横浜市の案内から）。</p>
+        <ul className={list}>
+          <li>2か所以上から給与をもらっている</li>
+          <li>給与のほかに所得がある（20万円以下でも）</li>
+          <li>年の途中でやめて、その年に次の勤め先で働いていない</li>
+          <li>日払いなどで、源泉徴収票をもらっていない</li>
+        </ul>
+        <p>横浜市の申告の期限は毎年3月15日です。扱いは自治体によって違うので、2027年1月1日に住んでいる市区町村の案内で確かめてください。</p>
+      </section>
+
+      <MidCta>
+        <p>
+          掛け持ちしていると、年末調整されなかった方の給与に加えて、すべての給与を合わせた金額も、申告がいるかに関わります（150万円の例外など）。{siteConfig.appName}は勤務時間を入力すると、複数の仕事を合わせた収入の見込みが分かるアプリです。見込みなので、実際の金額は給与明細や源泉徴収票で確かめます。
+        </p>
+      </MidCta>
+
+      <section className="space-y-4">
+        <ColumnH2 id="how">スマホでのやり方</ColumnH2>
+        <p className="font-bold text-foreground">マイナンバーカードがあれば、スマホで申告書を作って送れます。</p>
+        <p>国税庁の「確定申告書等作成コーナー」で、画面の案内に沿って金額を入れると、申告書ができます。できた申告書はe-Taxで送ります。</p>
+        <ColumnH3>用意するもの</ColumnH3>
+        <ul className={list}>
+          <li>マイナンバーカードを読み取れるスマホ</li>
+          <li>マイナンバーカード</li>
+          <li>マイナンバーカードの2つの暗証番号（数字4桁と、英数字6〜16文字）</li>
+          <li>マイナポータルのアプリ（マイナアプリ）</li>
+          <li>すべての勤め先の源泉徴収票（やめた勤め先の分も）</li>
+        </ul>
+        <p>スマホにマイナンバーカードの機能を入れている人は、カードを読み取らなくても送れます。</p>
+        <p>マイナポータルと連携すると、源泉徴収票のデータを取り込める勤め先もあります。取り込めない分は紙の源泉徴収票を見て入れます。</p>
+        <p>2026年分の作成コーナーの操作の説明は、2027年1月に国税庁のサイトに載る予定です。</p>
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="next">1月から3月15日までにやること</ColumnH2>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>2026年に働いたすべての勤め先から、源泉徴収票をもらいます。やめた勤め先の分も含めます。</li>
+          <li>図1で、確定申告がいるかを確かめます。</li>
+          <li>いるときは、2027年2月16日から3月15日までに確定申告をします。</li>
+          <li>いらないときも、年末調整を受けていない給与があれば、申告すると所得税が戻ることがあります。</li>
+          <li>確定申告をしないときは、住民税の申告がいるかを、市区町村の案内で確かめます。</li>
+        </ol>
+        <p>この記事は一般的な説明です。自分の場合に迷うときは、税務署や市区町村の窓口で相談できます。</p>
+        <SourceList items={sources} />
+      </section>
+
+      <EndCta />
+    </LegalLayout>
+  )
+}
