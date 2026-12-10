@@ -5,3 +5,10 @@
 # コラムの記事ごとのサムネ（2026/12/5）
 /column/:slug/opengraph-image
   Content-Type: image/png
+
+# 診断のOGP（2026/12/9）。はじめのページと、タイプごとの16枚
+/shindan/opengraph-image
+  Content-Type: image/png
+
+/shindan/:type/opengraph-image
+  Content-Type: image/png
