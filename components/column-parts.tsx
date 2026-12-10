@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config"
 import { type Column, formatDate } from "@/lib/columns"
 import { CategoryBadge, columnThumbnailSrc } from "@/components/column-card-parts"
 import { OtherColumns } from "@/components/other-columns"
+import { ShindanBanner } from "@/components/shindan-banner"
 
 // 一覧ページなど、これまでどおり column-parts から読めるようにしておく
 export { CategoryBadge, columnThumbnailSrc }
@@ -138,7 +139,8 @@ export function EndCta() {
       </p>
       <CampaignButton href={siteConfig.lineUrl}>公式LINEで知らせを受け取る</CampaignButton>
     </section>
-    {/* アプリの案内のあとに、ほかのコラム（閲覧数の順。少ないうちは新着順）→ 一覧へ戻る、の順に置く */}
+    {/* アプリの案内のあとに、診断の案内（小さい版）→ ほかのコラム（閲覧数の順。少ないうちは新着順）→ 一覧へ戻る、の順に置く */}
+    <ShindanBanner compact />
     <OtherColumns />
     <p>
       <Link href="/column" className="inline-block py-3 text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">
