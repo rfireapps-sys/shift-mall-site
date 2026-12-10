@@ -18,6 +18,7 @@ import {
   Terms,
   Toc,
   columnBeforeTitle,
+  Em,
 } from "@/components/column-parts"
 import { findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
@@ -42,8 +43,8 @@ export default function ColumnArticle() {
       <Toc items={toc} />
       <section className="space-y-4">
         <ColumnH2 id="answer">答えそのもの（例：年末調整は1か所だけ）</ColumnH2>
-        {/* 見出しのすぐ下に、答えを1行で置く */}
-        <p className="font-bold text-foreground">答えの1行。</p>
+        {/* 見出しのすぐ下に、答えを1行で置く。要点は Em（赤い太字）にし、赤だけを拾い読みしても要点と条件が分かるようにする */}
+        <p className="font-bold text-foreground"><Em>答えの1行（条件まで入れる）</Em>。</p>
         <Terms items={[{ term: "正式な用語", desc: "ふつうの言葉での意味。" }]} />
       </section>
       <MidCta>

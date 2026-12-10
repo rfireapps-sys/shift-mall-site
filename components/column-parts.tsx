@@ -99,6 +99,12 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
   )
 }
 
+// 赤い太字。赤い所だけを上から拾い読みしても、記事の要点と条件が分かるように付ける（2026/12/10、ユーザー指示）。
+// 年収の壁のページ（app/income-walls/parts.tsx の Em）と同じ見た目。ルビーは背景の上で6.28:1
+export function Em({ children }: { children: ReactNode }) {
+  return <strong className="font-bold text-red">{children}</strong>
+}
+
 export function ColumnH2({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="scroll-mt-6 border-l-4 border-red pl-3 font-heading text-xl font-bold text-balance text-foreground md:text-2xl">
