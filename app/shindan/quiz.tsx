@@ -250,7 +250,7 @@ export function Quiz() {
       <h1 className="mt-4 font-heading text-2xl font-bold leading-normal">
         <span className="inline-block">空想のお金で</span>
         <span className="inline-block">買うなら、</span>
-        <span className="inline-block">どう選ぶ？</span>
+        <span className="inline-block">何をどう選びますか？</span>
       </h1>
       <div className="mt-7 grid grid-cols-2 gap-3.5">
         {opts.map((o) => {
