@@ -13,13 +13,14 @@ const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeL
 
 function Arrow() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth={2.4} aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" {...stroke} strokeWidth={2.4} aria-hidden="true" className="transition-transform group-hover:translate-x-1">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   )
 }
 
-function PrimaryButton({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+// カーソルを合わせると、手の形になり、少し浮いて影が伸びる（押せると分かるよう。2026/12/10、ユーザー指示）
+function PrimaryButton({ children, onClick, disabled, size = "md" }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; size?: "md" | "lg" }) {
   if (disabled) {
     return (
       <div aria-disabled="true" className="flex h-14 w-full items-center justify-center rounded-[10px] bg-[#d5d8de] px-5 text-base font-bold text-[#3f444c]">
@@ -31,7 +32,9 @@ function PrimaryButton({ children, onClick, disabled }: { children: React.ReactN
     <button
       type="button"
       onClick={onClick}
-      className="flex h-14 w-full items-center justify-center gap-3 rounded-[10px] bg-red px-5 text-[17px] font-bold text-white shadow-flat"
+      className={`group flex w-full cursor-pointer items-center justify-center gap-3 rounded-[10px] bg-red px-5 font-bold text-white shadow-flat transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#9e0101] hover:shadow-flat-lg active:translate-x-0 active:translate-y-0 active:shadow-flat-sm ${
+        size === "lg" ? "h-[68px] text-xl" : "h-14 text-[17px]"
+      }`}
     >
       {children}
       <Arrow />
@@ -43,7 +46,7 @@ function StepHeader({ step, onBack }: { step: 1 | 2 | 3; onBack: () => void }) {
   return (
     <>
       <div className="flex h-11 items-center justify-between">
-        <button type="button" onClick={onBack} className="flex h-11 items-center gap-1 text-sm text-foreground">
+        <button type="button" onClick={onBack} className="flex h-11 cursor-pointer items-center gap-1 text-sm text-foreground hover:text-red">
           <svg width="18" height="18" viewBox="0 0 24 24" {...stroke} strokeWidth={2.2} aria-hidden="true">
             <path d="M15 6l-6 6 6 6" />
           </svg>
@@ -62,7 +65,7 @@ function StepHeader({ step, onBack }: { step: 1 | 2 | 3; onBack: () => void }) {
 }
 
 const selectedBox = "border-[3px] border-red shadow-[5px_5px_0_#FE6965]"
-const plainBox = "border-2 border-ink"
+const plainBox = "border-2 border-ink hover:-translate-y-0.5 hover:shadow-flat"
 
 export function Quiz() {
   const router = useRouter()
@@ -91,11 +94,6 @@ export function Quiz() {
   // トップのバナー（components/shindan-banner.tsx）と同じ部品を使い、バナーから来た人が同じものだと分かるようにする。
   // はじめの画面をなくして1問目から始める案もあったが、SNSのシェアから /shindan に直接来た人の入口が要るので残した。
   if (step === 0) {
-    const previews = [
-      { q: "Q1", text: "3日休めるとしたら、どこを休む？", tilt: "-rotate-2" },
-      { q: "Q2", text: "空想のお金が入った！どうする？", tilt: "rotate-1" },
-      { q: "Q3", text: "空想のお金はどう使いたい？", tilt: "-rotate-1" },
-    ]
     return (
       <InView className="mx-auto flex max-w-md flex-col items-center gap-7 text-center">
         <BounceTitle as="h1" className="text-[36px] md:text-[44px]" />
@@ -112,22 +110,12 @@ export function Quiz() {
           <ReceiptSticker className="absolute -bottom-5 -right-3 h-24 w-24" />
         </div>
 
-        <ol className="flex w-full flex-col gap-3">
-          {previews.map((p) => (
-            <li key={p.q} className={`flex items-center gap-3 rounded-[10px] border-2 border-ink bg-white px-4 py-3 text-left shadow-flat-sm ${p.tilt}`}>
-              <span className="flex h-9 w-11 shrink-0 items-center justify-center rounded-md bg-[#FE6965] font-[family-name:var(--font-receipt)] text-sm font-bold text-ink">
-                {p.q}
-              </span>
-              <span className="text-[15px] font-bold">{p.text}</span>
-            </li>
-          ))}
-        </ol>
-
         <div className="flex w-full flex-col items-center gap-3">
-          <PrimaryButton onClick={() => go(1)}>診断してみる</PrimaryButton>
+          <PrimaryButton onClick={() => go(1)} size="lg">
+            診断してみる
+          </PrimaryButton>
           <p className="text-[13px] leading-[1.7] text-[#3f444c]">
-            <span className="inline-block">金額は聞きません。</span>
-            <span className="inline-block">答えはどこにも送りません。</span>
+            <span className="inline-block">データを収集するものではありません。</span>
             <br />
             <span className="inline-block">心理学の考え方をヒントにした、</span>
             <span className="inline-block">遊びの診断です。</span>
@@ -144,7 +132,7 @@ export function Quiz() {
         <StepHeader step={1} onBack={() => go(0)} />
         <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
           <span className="inline-block">1週間のうち</span>
-          <span className="inline-block">3日休めるとしたら</span>
+          <span className="inline-block"><span className="text-red">3日休める</span>としたら</span>
           <span className="inline-block">どこを休む？</span>
         </h1>
         <p className="mt-4 text-center text-sm leading-[1.75]"><span className="inline-block">休みたい曜日をタップします。</span><span className="inline-block">残りの4日は働く日です。</span></p>
@@ -157,7 +145,7 @@ export function Quiz() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggleDay(i)}
-                className={`flex h-[92px] flex-col items-center justify-center gap-2 rounded-[10px] border-2 ${
+                className={`flex h-[92px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[10px] border-2 transition-transform hover:-translate-y-0.5 ${
                   on ? "border-red bg-red text-white shadow-flat-sm" : "border-ink bg-white text-ink"
                 }`}
               >
@@ -183,12 +171,14 @@ export function Quiz() {
     )
   }
 
+  // 2問目は、選択肢ごとに色を付ける（はじめの画面のにぎやかさから急に冷めないよう。2026/12/10、ユーザー指示）
   if (step === 2) {
-    const opts: { id: UseStyle; label: string; sub: string; icon: React.ReactNode }[] = [
+    const opts: { id: UseStyle; label: string; sub: string; tile: string; icon: React.ReactNode }[] = [
       {
         id: "now",
-        label: "すぐ使う",
+        label: "すぐ使う！",
         sub: "入ったその日に、空想通販をのぞきに行く",
+        tile: "bg-yellow",
         icon: (
           <>
             <path d="M5 8h14l-1 12H6L5 8z" />
@@ -201,6 +191,7 @@ export function Quiz() {
         id: "save",
         label: "取っておく",
         sub: "しばらくお財布に置いて、使う日を決める",
+        tile: "bg-[#FE6965]",
         icon: (
           <>
             <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -214,7 +205,7 @@ export function Quiz() {
       <div className="mx-auto flex max-w-md flex-col">
         <StepHeader step={2} onBack={() => go(1)} />
         <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
-          <span className="inline-block">いくらでも使っていい</span>
+          <span className="inline-block text-red">いくらでも使っていい</span>
           <span className="inline-block">空想のお金が</span>
           <span className="inline-block">入りました！</span>
           <span className="inline-block">どうする？</span>
@@ -228,9 +219,9 @@ export function Quiz() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setUse(o.id)}
-                className={`flex min-h-[104px] w-full items-center gap-4 rounded-xl bg-white p-[18px] text-left text-ink ${on ? selectedBox : plainBox}`}
+                className={`flex min-h-[104px] w-full cursor-pointer items-center gap-4 rounded-xl bg-white p-[18px] transition-all text-left text-ink ${on ? selectedBox : plainBox}`}
               >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] bg-background">
+                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border-2 border-ink ${o.tile}`}>
                   <svg width="32" height="32" viewBox="0 0 24 24" {...stroke} aria-hidden="true">
                     {o.icon}
                   </svg>
@@ -253,17 +244,18 @@ export function Quiz() {
   }
 
   const opts: { forWhom: ForWhom; pick: PickStyle; who: string[]; how: string }[] = [
-    { forWhom: "self", pick: "quick", who: ["自分の物を、"], how: "パッと決める" },
-    { forWhom: "self", pick: "careful", who: ["自分の物を、"], how: "じっくり見比べる" },
-    { forWhom: "others", pick: "quick", who: ["誰かへの", "贈り物を、"], how: "パッと決める" },
-    { forWhom: "others", pick: "careful", who: ["誰かへの", "贈り物を、"], how: "じっくり見比べる" },
+    // 文は、話すときの言い方に寄せた（2026/12/10、ユーザー指示：硬くてAIっぽいため）
+    { forWhom: "self", pick: "quick", who: ["自分のものを"], how: "ひとめぼれで即買い！" },
+    { forWhom: "self", pick: "careful", who: ["自分のものを"], how: "とことん比べて選ぶ" },
+    { forWhom: "others", pick: "quick", who: ["誰かへの", "プレゼントを"], how: "ピンときたら即決！" },
+    { forWhom: "others", pick: "careful", who: ["誰かへの", "プレゼントを"], how: "とことん比べて選ぶ" },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
       <StepHeader step={3} onBack={() => go(2)} />
       <h1 className="mt-4 text-center font-heading text-2xl font-bold leading-normal">
         <span className="inline-block">空想のお金は</span>
-        <span className="inline-block">どう使いたい？</span>
+        <span className="inline-block text-red">どう使いたい？</span>
       </h1>
       <div className="mt-7 grid grid-cols-2 gap-3.5">
         {opts.map((o) => {
@@ -274,7 +266,7 @@ export function Quiz() {
               type="button"
               aria-pressed={on}
               onClick={() => setChoice({ pick: o.pick, forWhom: o.forWhom })}
-              className={`flex min-h-[168px] flex-col items-start justify-between gap-3.5 rounded-xl bg-white p-4 text-left text-ink ${on ? selectedBox : plainBox}`}
+              className={`flex min-h-[168px] cursor-pointer flex-col items-start justify-between gap-3.5 rounded-xl bg-white p-4 transition-all text-left text-ink ${on ? selectedBox : plainBox}`}
             >
               <span className="flex gap-1.5" aria-hidden="true">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-background">
@@ -306,13 +298,15 @@ export function Quiz() {
                   </svg>
                 </span>
               </span>
-              <span className="text-[15px] font-bold leading-[1.55]">
-                {o.who.map((w) => (
-                  <span key={w} className="inline-block">
-                    {w}
-                  </span>
-                ))}
-                <span className="inline-block">{o.how}</span>
+              <span className="flex flex-col gap-0.5 leading-[1.5]">
+                <span className="text-[13px] font-bold">
+                  {o.who.map((w) => (
+                    <span key={w} className="inline-block">
+                      {w}
+                    </span>
+                  ))}
+                </span>
+                <span className="text-[17px] font-bold text-red">{o.how}</span>
               </span>
             </button>
           )
