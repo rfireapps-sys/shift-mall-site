@@ -12,7 +12,7 @@ import {
 // 図1：確定申告がいるかのチャート（国税庁 No.1900 の2号・3号と、3号の(注)の150万円の条件）
 export function KakuteiChart() {
   return (
-    <Figure caption="図1　確定申告はいる？（バイトの人）">
+    <Figure caption="図1　確定申告はいる？（バイト・パート・派遣の人）">
       <div className="space-y-3">
         <ChartQuestion>Q1　2026年に給与をもらった勤め先は、やめた所も含めて2か所以上？</ChartQuestion>
         <ChartBranch label="いいえ">

@@ -1,4 +1,5 @@
 // コラム2本目（2026/12/9、毎週の自動運転で作成）。制度の中身は、社労士の立場のレビュー（Opus）と反証（Opus）を2回通した。
+// 2026/12/10、ユーザーの指示でパート・派遣の節を足し、タイトルとサムネから「掛け持ち・いくらから」を外した。
 // 基準は2026年分（令和8年分）。毎年の税制改正と、確定申告の期間が変わるたびに見直す。住民税の申告の条件は横浜市の案内による。
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -36,6 +37,8 @@ const sources = [
   { label: "国税庁「令和8年分 確定申告特集」申告の受付", href: "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm" },
   { label: "国税庁「スマホとマイナンバーカードでe-Tax」", href: "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/smartphone-mynaportal-etax/index.htm" },
   { label: "国税庁「マイナポータル連携」", href: "https://www.nta.go.jp/taxes/tetsuzuki/mynumberinfo/mynapo.htm" },
+  { label: "e-Gov法令検索「所得税法」（第6条・第28条・第190条）", href: "https://laws.e-gov.go.jp/law/340AC0000000033" },
+  { label: "e-Gov法令検索「労働者派遣法」（第2条）", href: "https://laws.e-gov.go.jp/law/360AC0000000088" },
   { label: "横浜市「市民税・県民税の申告について」", href: "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shiminzei-shinkoku.html" },
 ]
 
@@ -46,6 +49,7 @@ export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
     { id: "answer", label: "年末調整を受けたなら、原則いらない" },
+    { id: "part", label: "パートや派遣でも同じ？" },
     { id: "who", label: "確定申告がいるバイトは？" },
     { id: "count", label: "いくらから？ 20万円の数え方" },
     { id: "refund", label: "いらなくても、すると税金が戻ることがある" },
@@ -60,7 +64,7 @@ export default function ColumnArticle() {
       beforeTitle={columnBeforeTitle(c)}
       afterTitle={<PublishedAt iso={c.publishedAt} />}
     >
-      <p>年が明けると源泉徴収票を渡されて、「バイトでも確定申告はいるの？」と気になる人が多いと思います。</p>
+      <p>年が明けると源泉徴収票を渡されて、「バイトやパートでも確定申告はいるの？」と気になる人が多いと思います。</p>
       <p className="text-lg font-bold text-foreground">1か所で働いて年末調整を受けたなら、確定申告は原則いりません。</p>
       <p>いるのは、主に次の2つの場合です。</p>
       <ul className={list}>
@@ -84,6 +88,17 @@ export default function ColumnArticle() {
             { term: "所得", desc: "収入から経費などを引いた金額です。給与の場合は、収入から給与所得控除を引きます。" },
           ]}
         />
+      </section>
+
+      <section className="space-y-4">
+        <ColumnH2 id="part">パートや派遣でも同じ？</ColumnH2>
+        <p className="font-bold text-foreground">パートも派遣も、バイトと同じ「給与」なので、この記事の決まりがそのまま当てはまります。</p>
+        <ul className={list}>
+          <li>バイト・パート・派遣と呼び方が違っても、雇われて受け取る給料は、税金の上ではどれも「給与」です。</li>
+          <li>派遣で働く人を雇っているのは、派遣先ではなく派遣会社です。給料を払う派遣会社が所得税を引きます。</li>
+          <li>派遣会社に扶養控除等申告書を出していて、年末もその派遣会社に雇われていれば、ふつうは派遣会社で年末調整を受けます。年の途中で派遣会社との雇用契約が終わった人は、その派遣会社では年末調整されません（下の「いらなくても、すると税金が戻ることがある」）。</li>
+          <li>同じ派遣会社のまま派遣先が変わっただけなら、勤め先は1か所です。2つの派遣会社から給料をもらった人や、派遣とバイトを両方している人は、勤め先が2か所以上として図1を見ます。</li>
+        </ul>
       </section>
 
       <section className="space-y-4">
@@ -139,7 +154,7 @@ export default function ColumnArticle() {
         <p className="font-bold text-foreground">年末調整を受けていない人は、確定申告をすると、引かれすぎた所得税が戻ることがあります。</p>
         <p>次のような人は、給与から所得税が多めに引かれたままのことがあります。</p>
         <ul className={list}>
-          <li>年の途中でバイトをやめて、その年に次の勤め先で働いていない人</li>
+          <li>年の途中で仕事をやめて（派遣会社との雇用契約が終わった人も含みます）、その年に次の勤め先で働いていない人</li>
           <li>扶養控除等申告書を出していない勤め先の給与（掛け持ちの少ない方など）がある人</li>
         </ul>
         <p>この申告を「還付申告」といいます。還付申告は2027年1月1日から5年間出せます。2月16日より前でも出せます。</p>
