@@ -241,11 +241,57 @@ export function Quiz() {
 
   // 選択肢は「誰の物を」×「どう選ぶ」の型にそろえず、場面で書く（2026/12/11、ユーザーがA案を選んだ。型が見えて機械的だったため）。
   // 軸の組み合わせ（自分／誰か × パッと／じっくり）は変えていない
-  const opts: { forWhom: ForWhom; pick: PickStyle; label: string }[] = [
-    { forWhom: "self", pick: "quick", label: "欲しかったものを即買い！" },
-    { forWhom: "self", pick: "careful", label: "口コミを読んでから、自分のものを買う" },
-    { forWhom: "others", pick: "quick", label: "友だちに似合いそうなものを、見つけたその場で買う" },
-    { forWhom: "others", pick: "careful", label: "大事な人へのプレゼントを、何日もかけて選ぶ" },
+  // アイコンは選択肢ごとに1つ、場面に合わせて別のものにする（2026/12/11、ユーザー指示。以前の人・贈り物・雷・虫眼鏡の組み合わせはやめた）。
+  // 色は黄とピンクを互い違いにする
+  const opts: { forWhom: ForWhom; pick: PickStyle; label: string; tile: string; icon: React.ReactNode }[] = [
+    {
+      forWhom: "self",
+      pick: "quick",
+      label: "欲しかったものを即買い！",
+      tile: "bg-yellow",
+      // ひとめぼれ：矢の刺さったハート
+      icon: (
+        <>
+          <path d="M13 20s-7-4.3-7-9.6A3.9 3.9 0 0 1 13 8a3.9 3.9 0 0 1 7 2.4C20 15.7 13 20 13 20z" />
+          <path d="M3 21l7-7M3 21h3.5M3 21v-3.5" />
+        </>
+      ),
+    },
+    {
+      forWhom: "self",
+      pick: "careful",
+      label: "口コミを読んでから、自分のものを買う",
+      tile: "bg-[#FE6965]",
+      // 口コミ：星の入ったふきだし
+      icon: (
+        <>
+          <path d="M4 4h16v12H10l-5 4v-4H4z" />
+          <path d="M12 6.8l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z" />
+        </>
+      ),
+    },
+    {
+      forWhom: "others",
+      pick: "quick",
+      label: "友だちに似合いそうなものを、見つけたその場で買う",
+      tile: "bg-[#FE6965]",
+      // 似合いそうな服：Tシャツ
+      icon: <path d="M8.5 3L3 6l2 4.5 2.5-1.2V21h9V9.3l2.5 1.2L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" />,
+    },
+    {
+      forWhom: "others",
+      pick: "careful",
+      label: "大事な人へのプレゼントを、何日もかけて選ぶ",
+      tile: "bg-yellow",
+      // 何日もかけて：砂時計
+      icon: (
+        <>
+          <path d="M6 3h12M6 21h12" />
+          <path d="M7.5 3c0 5 4.5 6 4.5 9s-4.5 4-4.5 9M16.5 3c0 5-4.5 6-4.5 9s4.5 4 4.5 9" />
+          <path d="M10 18.5h4" />
+        </>
+      ),
+    },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
@@ -265,35 +311,10 @@ export function Quiz() {
               onClick={() => setChoice({ pick: o.pick, forWhom: o.forWhom })}
               className={`flex min-h-[168px] cursor-pointer flex-col items-start justify-between gap-3.5 rounded-xl bg-white p-4 transition-all text-left text-ink ${on ? selectedBox : plainBox}`}
             >
-              <span className="flex gap-1.5" aria-hidden="true">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-background">
-                  <svg width="26" height="26" viewBox="0 0 24 24" {...stroke}>
-                    {o.forWhom === "self" ? (
-                      <>
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                      </>
-                    ) : (
-                      <>
-                        <rect x="3" y="9" width="18" height="12" rx="1.5" />
-                        <path d="M3 13h18M12 9v12" />
-                        <path d="M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z" />
-                      </>
-                    )}
-                  </svg>
-                </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-yellow">
-                  <svg width="26" height="26" viewBox="0 0 24 24" {...stroke}>
-                    {o.pick === "quick" ? (
-                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-                    ) : (
-                      <>
-                        <circle cx="10.5" cy="10.5" r="6.5" />
-                        <path d="M15.5 15.5L21 21" />
-                      </>
-                    )}
-                  </svg>
-                </span>
+              <span aria-hidden="true" className={`flex h-14 w-14 items-center justify-center rounded-[10px] border-2 border-ink ${o.tile}`}>
+                <svg width="32" height="32" viewBox="0 0 24 24" {...stroke}>
+                  {o.icon}
+                </svg>
               </span>
               {/* 読点のあとで改行できるよう、読点ごとに区切る（「その／場で買う」のように語の途中で折り返さないため） */}
               <span className="text-base font-bold leading-[1.55]">
