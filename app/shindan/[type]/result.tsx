@@ -85,7 +85,6 @@ export function Result({ slug }: { slug: string }) {
       axis: answerLabels.axisPick[t.forWhom][t.pick],
     },
   ]
-  const typeName = `${t.group}${t.person}タイプ`
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col items-center gap-10">
@@ -163,15 +162,14 @@ export function Result({ slug }: { slug: string }) {
                 <span>¥0</span>
               </div>
             </div>
-            {/* 左にバーコード、右下にトップページへのQRコード（2026/12/11、ユーザー指示：読み込んでみたくなる人がいるため） */}
+            {/* 左にバーコード、右下にトップページへのQRコード（2026/12/11、ユーザー指示：読み込んでみたくなる人がいるため。下の「トップへ」は、同じ日に外した） */}
             <div className="mt-1 flex items-end justify-between gap-3">
               <div className="flex flex-col gap-1.5">
                 <Barcode />
                 <span className="text-xs">shift-mall.com/shindan</span>
               </div>
-              <div className="flex flex-col items-center gap-1">
+              <div className="flex flex-col items-center">
                 <QRCodeSVG value="https://shift-mall.com/" size={64} fgColor="#111418" bgColor="#ffffff" level="M" aria-label="シフトモールのトップページのQRコード" role="img" />
-                <span className="text-xs">トップへ</span>
               </div>
             </div>
           </div>
@@ -182,7 +180,7 @@ export function Result({ slug }: { slug: string }) {
 
         <div className="w-full max-w-[350px]">
           {me ? (
-            <ShareButton slug={slug} typeName={typeName} />
+            <ShareButton slug={slug} person={t.person} />
           ) : (
             <Link
               href="/shindan"

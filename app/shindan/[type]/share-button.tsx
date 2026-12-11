@@ -5,9 +5,10 @@
 // 渡すのはタイプのページのURLだけ。休んだ曜日などの答えは入れない。
 import { useState } from "react"
 
-export function ShareButton({ slug, typeName }: { slug: string; typeName: string }) {
+export function ShareButton({ slug, person }: { slug: string; person: string }) {
   const url = `https://shift-mall.com/shindan/${slug}`
-  const text = `休み方でバレる お金の使い方診断で、${typeName}でした。`
+  // シェアの文（2026/12/11、ユーザーの案をもとに）。Xとスマホのシェア画面に、最初から入る。URLは文のあとに付く
+  const text = `休み方でバレる？お金の使い方診断！\n私は${person}でした！\n\nあなたはお札の誰になる？`
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
