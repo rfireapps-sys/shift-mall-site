@@ -61,6 +61,11 @@ export const answerLabels = {
   use: { now: "すぐ使う", save: "取っておく" },
   pick: { quick: "パッと", careful: "じっくり" },
   forWhom: { self: "自分の物", others: "贈り物" },
-  axisUse: { now: "いますぐ", save: "とっておき" },
-  axisRest: { renkyu: "連休", komame: "こまめ" },
+  // 結果のレシートの「→」の行。単語で止めず「〜派」で終える（2026/12/11、ユーザー指示：体言止めが不自然だったため）
+  axisUse: { now: "いますぐ使う派", save: "とっておく派" },
+  axisRest: { renkyu: "連休でまとめて休む派", komame: "こまめに休む派" },
+  axisPick: {
+    self: { quick: "自分のものをパッと選ぶ派", careful: "自分のものをじっくり選ぶ派" },
+    others: { quick: "誰かのためにパッと選ぶ派", careful: "誰かのためにじっくり選ぶ派" },
+  },
 } as const

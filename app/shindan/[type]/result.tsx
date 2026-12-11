@@ -21,15 +21,6 @@ const ZIGZAG = (() => {
   return pts.join(" ")
 })()
 
-// タイプごとの仮の金額。slug から決まるので、同じタイプなら誰が見ても同じ金額になる（1,980円〜9,980円の、80円で終わる値）
-function fakePrice(slug: string) {
-  let h = 0
-  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return 1980 + (h % 81) * 100
-}
-
-const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`
-
 function Dashed() {
   return <div className="border-t-2 border-dashed border-ink" />
 }
@@ -55,12 +46,10 @@ export function Result({ slug }: { slug: string }) {
     {
       q: "買うなら",
       a: `${answerLabels.forWhom[t.forWhom]}・${answerLabels.pick[t.pick]}`,
-      axis: `${answerLabels.pick[t.pick] === "パッと" ? "パッと" : "じっくり"}／${t.forWhom === "self" ? "自分" : "誰か"}`,
+      axis: answerLabels.axisPick[t.forWhom][t.pick],
     },
   ]
   const typeName = `${t.group}${t.person}タイプ`
-  const price = fakePrice(slug)
-  const tax = Math.floor((price * 10) / 110)
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col items-center gap-10">
@@ -92,11 +81,7 @@ export function Result({ slug }: { slug: string }) {
                 aria-label={`${motif.name}の絵（${t.person}のモチーフ）`}
                 dangerouslySetInnerHTML={{ __html: motif.svg }}
               />
-              <span className="text-xs leading-[1.6]">
-                モチーフ
-                <br />
-                {motif.name}
-              </span>
+
             </div>
             <Dashed />
             <div className="flex flex-col gap-3 text-[13px]">
@@ -117,24 +102,23 @@ export function Result({ slug }: { slug: string }) {
               </>
             )}
             <Dashed />
-            {/* 仮の金額（2026/12/10、ユーザー指示。「お預かり金額 聞いていません」をやめて、レシートらしい合計にした）。
-                タイプごとに決まった値で、答えた人の金額ではない。払うのは空想のお金 */}
+            {/* 金額はすべて0円（2026/12/11、ユーザー指示：仮の金額だと、本当にお金がかかるようで不安になるため）。払うのは空想のお金 */}
             <div className="flex flex-col gap-1 text-[13px]">
               <div className="flex justify-between">
                 <span>小計（{t.person}タイプ）</span>
-                <span>{yen(price)}</span>
+                <span>¥0</span>
               </div>
               <div className="flex justify-between">
                 <span>（内消費税10%）</span>
-                <span>{yen(tax)}</span>
+                <span>¥0</span>
               </div>
               <div className="mt-1 flex items-baseline justify-between font-bold">
                 <span className="text-[15px]">合計</span>
-                <span className="text-xl">{yen(price)}</span>
+                <span className="text-xl">¥0</span>
               </div>
               <div className="flex justify-between">
-                <span>お支払い</span>
-                <span>空想のお金</span>
+                <span>お支払い（空想のお金）</span>
+                <span>¥0</span>
               </div>
             </div>
             <div className="mt-1 flex flex-col gap-1.5">
