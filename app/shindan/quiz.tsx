@@ -239,12 +239,16 @@ export function Quiz() {
     )
   }
 
-  const opts: { forWhom: ForWhom; pick: PickStyle; who: string[]; how: string }[] = [
-    // 文は、話すときの言い方に寄せた（2026/12/10、ユーザー指示：硬くてAIっぽいため）
-    { forWhom: "self", pick: "quick", who: ["自分のものを"], how: "ひとめぼれで即買い！" },
-    { forWhom: "self", pick: "careful", who: ["自分のものを"], how: "とことん比べて選ぶ" },
-    { forWhom: "others", pick: "quick", who: ["誰かへの", "プレゼントを"], how: "ピンときたら即決！" },
-    { forWhom: "others", pick: "careful", who: ["誰かへの", "プレゼントを"], how: "とことん比べて選ぶ" },
+  // 選択肢は「誰の物を」×「どう選ぶ」の型にそろえず、場面で書く（2026/12/11、ユーザーがA案を選んだ。型が見えて機械的だったため）。
+  // 軸の組み合わせ（自分／誰か × パッと／じっくり）は変えていない
+  // アイコンは選択肢ごとに1つ、場面に合わせて別のものにする（2026/12/11、ユーザー指示）。
+  // 絵は ICOOON MONO（https://icooon-mono.com/）の素材（ユーザーが利用規約を確認済み）。番号：カート 12332、吹き出し 12513、Tシャツ 13377、砂時計 11612。
+  // 色だけ墨（#111418）に変えて public/images/shindan/icons/ に置いた。四角の色は黄とピンクを互い違いにする
+  const opts: { forWhom: ForWhom; pick: PickStyle; label: string; tile: string; icon: string }[] = [
+    { forWhom: "self", pick: "quick", label: "欲しかったものを即買い！", tile: "bg-yellow", icon: "cart" },
+    { forWhom: "self", pick: "careful", label: "口コミを読んでから、自分のものを買う", tile: "bg-[#FE6965]", icon: "kuchikomi" },
+    { forWhom: "others", pick: "quick", label: "友だちに似合いそうなものを、見つけたその場で買う", tile: "bg-[#FE6965]", icon: "tshirt" },
+    { forWhom: "others", pick: "careful", label: "大事な人へのプレゼントを、何日もかけて選ぶ", tile: "bg-yellow", icon: "hourglass" },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
@@ -264,45 +268,17 @@ export function Quiz() {
               onClick={() => setChoice({ pick: o.pick, forWhom: o.forWhom })}
               className={`flex min-h-[168px] cursor-pointer flex-col items-start justify-between gap-3.5 rounded-xl bg-white p-4 transition-all text-left text-ink ${on ? selectedBox : plainBox}`}
             >
-              <span className="flex gap-1.5" aria-hidden="true">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-background">
-                  <svg width="26" height="26" viewBox="0 0 24 24" {...stroke}>
-                    {o.forWhom === "self" ? (
-                      <>
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-                      </>
-                    ) : (
-                      <>
-                        <rect x="3" y="9" width="18" height="12" rx="1.5" />
-                        <path d="M3 13h18M12 9v12" />
-                        <path d="M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z" />
-                      </>
-                    )}
-                  </svg>
-                </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-yellow">
-                  <svg width="26" height="26" viewBox="0 0 24 24" {...stroke}>
-                    {o.pick === "quick" ? (
-                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-                    ) : (
-                      <>
-                        <circle cx="10.5" cy="10.5" r="6.5" />
-                        <path d="M15.5 15.5L21 21" />
-                      </>
-                    )}
-                  </svg>
-                </span>
+              <span aria-hidden="true" className={`flex h-14 w-14 items-center justify-center rounded-[10px] border-2 border-ink ${o.tile}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/shindan/icons/${o.icon}.svg`} width={30} height={30} alt="" />
               </span>
-              <span className="flex flex-col gap-0.5 leading-[1.5]">
-                <span className="text-[13px] font-bold">
-                  {o.who.map((w) => (
-                    <span key={w} className="inline-block">
-                      {w}
-                    </span>
-                  ))}
-                </span>
-                <span className="text-[17px] font-bold text-red">{o.how}</span>
+              {/* 読点のあとで改行できるよう、読点ごとに区切る（「その／場で買う」のように語の途中で折り返さないため） */}
+              <span className="text-base font-bold leading-[1.55]">
+                {o.label.split(/(?<=、)/).map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))}
               </span>
             </button>
           )
