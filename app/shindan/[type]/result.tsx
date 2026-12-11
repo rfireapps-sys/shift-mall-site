@@ -9,6 +9,7 @@ import { motifs, MOTIF_VIEWBOX } from "@/lib/shindan/motifs"
 import { answerLabels, loadAnswers, restKey, type ShindanAnswers } from "@/lib/shindan/logic"
 import { siteConfig, isReleased } from "@/lib/site-config"
 import { QRCodeSVG } from "qrcode.react"
+import { SaveButton, RECEIPT_ID } from "./save-button"
 import { ShareButton } from "./share-button"
 
 const mono = "font-[family-name:var(--font-receipt)]"
@@ -94,7 +95,8 @@ export function Result({ slug }: { slug: string }) {
       </div>
 
       <div className="flex w-full flex-col items-center gap-4">
-        <div className="w-full max-w-[350px]">
+        {/* 保存ボタンは、この id の中（レシートとギザギザ）を画像にする */}
+        <div id={RECEIPT_ID} className="w-full max-w-[350px]">
           <div className={`${mono} flex flex-col gap-4 bg-white px-[22px] pb-[18px] pt-[26px]`}>
             <div className="flex items-baseline justify-between">
               <span className="text-[15px] font-bold">シフトモール</span>
@@ -180,7 +182,10 @@ export function Result({ slug }: { slug: string }) {
 
         <div className="w-full max-w-[350px]">
           {me ? (
-            <ShareButton slug={slug} person={t.person} />
+            <div className="flex flex-col gap-3">
+              <ShareButton slug={slug} person={t.person} />
+              <SaveButton slug={slug} />
+            </div>
           ) : (
             <Link
               href="/shindan"
