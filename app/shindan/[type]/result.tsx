@@ -9,6 +9,7 @@ import { motifs, MOTIF_VIEWBOX } from "@/lib/shindan/motifs"
 import { answerLabels, loadAnswers, restKey, type ShindanAnswers } from "@/lib/shindan/logic"
 import { siteConfig, isReleased } from "@/lib/site-config"
 import { QRCodeSVG } from "qrcode.react"
+import { SaveButton, RECEIPT_ID } from "./save-button"
 import { ShareButton } from "./share-button"
 
 const mono = "font-[family-name:var(--font-receipt)]"
@@ -85,7 +86,6 @@ export function Result({ slug }: { slug: string }) {
       axis: answerLabels.axisPick[t.forWhom][t.pick],
     },
   ]
-  const typeName = `${t.group}${t.person}タイプ`
 
   return (
     <div className="mx-auto flex max-w-[640px] flex-col items-center gap-10">
@@ -95,7 +95,8 @@ export function Result({ slug }: { slug: string }) {
       </div>
 
       <div className="flex w-full flex-col items-center gap-4">
-        <div className="w-full max-w-[350px]">
+        {/* 保存ボタンは、この id の中（レシートとギザギザ）を画像にする */}
+        <div id={RECEIPT_ID} className="w-full max-w-[350px]">
           <div className={`${mono} flex flex-col gap-4 bg-white px-[22px] pb-[18px] pt-[26px]`}>
             <div className="flex items-baseline justify-between">
               <span className="text-[15px] font-bold">シフトモール</span>
@@ -163,15 +164,14 @@ export function Result({ slug }: { slug: string }) {
                 <span>¥0</span>
               </div>
             </div>
-            {/* 左にバーコード、右下にトップページへのQRコード（2026/12/11、ユーザー指示：読み込んでみたくなる人がいるため） */}
+            {/* 左にバーコード、右下にトップページへのQRコード（2026/12/11、ユーザー指示：読み込んでみたくなる人がいるため。下の「トップへ」は、同じ日に外した） */}
             <div className="mt-1 flex items-end justify-between gap-3">
               <div className="flex flex-col gap-1.5">
                 <Barcode />
                 <span className="text-xs">shift-mall.com/shindan</span>
               </div>
-              <div className="flex flex-col items-center gap-1">
+              <div className="flex flex-col items-center">
                 <QRCodeSVG value="https://shift-mall.com/" size={64} fgColor="#111418" bgColor="#ffffff" level="M" aria-label="シフトモールのトップページのQRコード" role="img" />
-                <span className="text-xs">トップへ</span>
               </div>
             </div>
           </div>
@@ -182,7 +182,10 @@ export function Result({ slug }: { slug: string }) {
 
         <div className="w-full max-w-[350px]">
           {me ? (
-            <ShareButton slug={slug} typeName={typeName} />
+            <div className="flex flex-col gap-3">
+              <ShareButton slug={slug} person={t.person} />
+              <SaveButton slug={slug} />
+            </div>
           ) : (
             <Link
               href="/shindan"
