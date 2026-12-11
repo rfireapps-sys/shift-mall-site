@@ -168,24 +168,13 @@ export function Result({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {/* この人はだれ？（2026/12/10、ユーザー指示：Z世代には誰か分かりにくいため）。お札の情報は lib/shindan/data.ts の bill・who */}
+      {/* この人はだれ？（2026/12/10、ユーザー指示：Z世代には誰か分かりにくいため）。お札の情報は lib/shindan/data.ts の bill・who。
+          外へのリンクは置かない（2026/12/11、ユーザー判断：Wikipediaは信用に欠けるため。本文を厚くした） */}
       <section className="flex w-full max-w-[350px] flex-col items-center gap-2 rounded-xl border-2 border-ink bg-white px-5 py-5 text-center shadow-flat">
         <span className="rounded-md bg-yellow px-2.5 py-1 text-xs font-bold text-ink">この人はだれ？</span>
         <h2 className="mt-1 font-heading text-[22px] font-bold">{t.person}</h2>
         <p className="font-bold text-red">{t.bill}の人</p>
-        <p className="text-sm leading-[1.8] [word-break:auto-phrase]">{t.who}。</p>
-        <a
-          href={`https://ja.wikipedia.org/wiki/${encodeURIComponent(t.person)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-11 items-center gap-1 text-sm font-bold text-red underline decoration-2 underline-offset-4 hover:text-[#9e0101]"
-        >
-          もっと知る（Wikipedia）
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
-          </svg>
-          <span className="sr-only">（新しいタブで開きます）</span>
-        </a>
+        <p className="text-left text-sm leading-[1.85] [word-break:auto-phrase]">{t.who}</p>
         <p className="text-xs leading-[1.7] text-[#3f444c]">出典：日本銀行金融研究所 貨幣博物館「日本銀行券の肖像」</p>
       </section>
 
