@@ -4,6 +4,12 @@ import { ArrowDown, ChevronRight } from "lucide-react"
 import { CampaignButton } from "@/components/campaign-button"
 import { siteConfig } from "@/lib/site-config"
 import { type Column, formatDate } from "@/lib/columns"
+import { CategoryBadge, columnThumbnailSrc } from "@/components/column-card-parts"
+import { OtherColumns } from "@/components/other-columns"
+import { ShindanBanner } from "@/components/shindan-banner"
+
+// 一覧ページなど、これまでどおり column-parts から読めるようにしておく
+export { CategoryBadge, columnThumbnailSrc }
 
 // コラムの記事の部品（2026/12/4）。並びは、参考にした記事ページ（ユーザーが見せた cordy.jp の記事）の考え方を借りた：
 // パンくず → カテゴリ・タイトル・公開日 → 目次 → 本文 → 途中と最後にシフトモールへの案内。
@@ -46,13 +52,6 @@ export function columnBreadcrumb(column: Column) {
   )
 }
 
-// 記事のサムネの場所。各記事の opengraph-image.tsx が作る画像（lib/column-thumbnail.tsx の型で描く）。
-// 書き出した後は、scripts/column-thumbs.mjs が作る軽い JPEG（thumb.jpg）を読む。PNG は写真の型だと約1MBあるため。
-// npm run dev では JPEG が作られないので、PNG を読む。
-export function columnThumbnailSrc(slug: string) {
-  return process.env.NODE_ENV === "development" ? `/column/${slug}/opengraph-image` : `/column/${slug}/thumb.jpg`
-}
-
 // 記事の頭（タイトルの上）：パンくず → サムネ → カテゴリ。
 // サムネをパンくずの下・タイトルの上に置くのは、cordy.jp の記事ページの置き方（2026/12/5、ユーザー指示）
 export function columnBeforeTitle(column: Column) {
@@ -71,11 +70,6 @@ export function columnBeforeTitle(column: Column) {
       <div className="h-3" />
     </>
   )
-}
-
-export function CategoryBadge({ children }: { children: ReactNode }) {
-  // 角丸スクエアのバッジ（デザイン方針）。黄の上は墨の文字
-  return <span className="inline-block rounded-md bg-yellow px-2.5 py-1 text-xs font-bold text-ink">{children}</span>
 }
 
 export function PublishedAt({ iso }: { iso: string }) {
@@ -103,6 +97,12 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
       </ol>
     </nav>
   )
+}
+
+// 赤い太字。赤い所だけを上から拾い読みしても、記事の要点と条件が分かるように付ける（2026/12/10、ユーザー指示）。
+// 年収の壁のページ（app/income-walls/parts.tsx の Em）と同じ見た目。ルビーは背景の上で6.28:1
+export function Em({ children }: { children: ReactNode }) {
+  return <strong className="font-bold text-red">{children}</strong>
 }
 
 export function ColumnH2({ id, children }: { id: string; children: ReactNode }) {
@@ -134,6 +134,7 @@ export function MidCta({ children }: { children: ReactNode }) {
 // 配信開始後（isReleased）は「公開予定」の文を、ストアの案内に切り替えること。
 export function EndCta() {
   return (
+    <>
     <section aria-labelledby="end-cta" className="space-y-4 border-t border-border pt-10">
       <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-red md:text-sm">About the app</p>
       <h2 id="end-cta" className="font-heading text-2xl font-bold text-balance text-foreground md:text-3xl">
@@ -143,12 +144,16 @@ export function EndCta() {
         {siteConfig.appName}は掛け持ちや副業の勤務時間を入力すると、複数の仕事を合わせた収入の見込みが分かるアプリです。{siteConfig.releaseTiming}にAndroid版の検証版を公開する予定です。公式LINEで、公開のお知らせを受け取れます。
       </p>
       <CampaignButton href={siteConfig.lineUrl}>公式LINEで知らせを受け取る</CampaignButton>
-      <p className="pt-4">
-        <Link href="/column" className="inline-block py-3 text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">
-          コラムの一覧へ戻る
-        </Link>
-      </p>
     </section>
+    {/* アプリの案内のあとに、診断の案内（小さい版）→ ほかのコラム（閲覧数の順。少ないうちは新着順）→ 一覧へ戻る、の順に置く */}
+    <ShindanBanner compact />
+    <OtherColumns />
+    <p>
+      <Link href="/column" className="inline-block py-3 text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">
+        コラムの一覧へ戻る
+      </Link>
+    </p>
+    </>
   )
 }
 
@@ -246,7 +251,7 @@ export function ChartResult({ children, need = false }: { children: ReactNode; n
 }
 
 // 用語の箱。正式名称を残し、すぐあとにふつうの言葉で意味を書く（文化庁「公用文作成の考え方」、2026/12/5の書き方の方針）
-export function Terms({ items }: { items: { term: string; desc: string }[] }) {
+export function Terms({ items }: { items: { term: string; desc: ReactNode }[] }) {
   return (
     <dl className="space-y-3 rounded-lg bg-white p-4 md:p-5">
       {items.map((t) => (

@@ -12,6 +12,7 @@ import {
   Terms,
   Toc,
   columnBeforeTitle,
+  Em,
 } from "@/components/column-parts"
 import { SourceList } from "@/app/income-walls/parts"
 import { findColumn } from "@/lib/columns"
@@ -60,13 +61,13 @@ export default function ColumnArticle() {
       afterTitle={<PublishedAt iso={c.publishedAt} />}
     >
       <p>バイトを2つ掛け持ちしていると、年末調整の書類を2か所から渡されることがあります。どちらに出せばいいのか、迷いますよね。</p>
-      <p className="text-lg font-bold text-foreground">答えは1つです。年末調整を受けるのは、1か所だけです。</p>
+      <p className="text-lg font-bold text-foreground">答えは1つです。<Em>年末調整を受けるのは、1か所だけです</Em>。</p>
       <FlowFigure />
       <Toc items={toc} />
 
       <section className="space-y-4">
         <ColumnH2 id="answer">年末調整は1か所だけ</ColumnH2>
-        <p className="font-bold text-foreground">年末調整を受けるのは、「扶養控除等申告書」を出した勤め先だけです。</p>
+        <p className="font-bold text-foreground">年末調整を受けるのは、<Em>「扶養控除等申告書」を出した勤め先だけです</Em>。</p>
         <ul className={list}>
           <li>扶養控除等申告書は2か所以上で働いていても、1か所にしか出せません。</li>
           <li>申告書を出さなかった方の給与は、原則として年末調整されません。</li>
@@ -91,8 +92,8 @@ export default function ColumnArticle() {
         <ColumnH3>まだ出していないときの選び方</ColumnH3>
         <p>まだ出していない人や、来年の分を出す人は、どちらに出すかを自分で選べます。ただし、出せるのは1か所だけです。</p>
         <ol className="list-decimal space-y-2 pl-5">
-          <li>12月まで働く方に出します。年の途中でやめた勤め先では、原則として年末調整を受けられません。</li>
-          <li>迷ったら、年間の収入が多い方に出します。申告書を出していない方は、所得税が多めに引かれるからです（下の図2）。</li>
+          <li><Em>12月まで働く方に出します</Em>。年の途中でやめた勤め先では、原則として年末調整を受けられません。</li>
+          <li><Em>迷ったら、年間の収入が多い方に出します</Em>。申告書を出していない方は、所得税が多めに引かれるからです（下の図2）。</li>
         </ol>
         <p>これは国税庁の仕組みから考えた目安です。決まりではありません。</p>
         <p>日雇いや2か月以内の契約で「丙欄」が使われる勤め先では、申告書を出す必要がありません。</p>
@@ -106,7 +107,7 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="smaller">少ない方の勤め先では、何をする？</ColumnH2>
-        <p className="font-bold text-foreground">年末調整の書類は出しません。</p>
+        <p className="font-bold text-foreground"><Em>年末調整の書類は出しません</Em>。</p>
         <ul className={list}>
           <li>扶養控除等申告書は出しません。「ほかの勤め先で年末調整を受けます」と伝えます。</li>
           <li>保険料控除申告書など、年末調整のための書類も出しません。</li>
@@ -117,7 +118,7 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="kakutei">確定申告はいる？</ColumnH2>
-        <p className="font-bold text-foreground">年末調整を受けなかった給与とほかの所得の合計が、年20万円を超えるかが目安です。例外もあるので、下の図で確かめます。</p>
+        <p className="font-bold text-foreground">年末調整を受けなかった給与とほかの所得の合計が、<Em>年20万円を超えるかが目安です</Em>。例外もあるので、下の図で確かめます。</p>
         <KakuteiChart />
         <ColumnH3>図3で使う言葉</ColumnH3>
         <Terms
@@ -129,7 +130,7 @@ export default function ColumnArticle() {
         />
 
         <ColumnH3>確定申告がいらなくても、すると戻ることがある</ColumnH3>
-        <p>乙欄で引かれすぎた所得税は確定申告をすると戻ることがあります。この申告を「還付申告」といい、翌年の1月1日から5年間出せます。</p>
+        <p><Em>乙欄で引かれすぎた所得税は確定申告をすると戻ることがあります</Em>。この申告を「還付申告」といい、翌年の1月1日から5年間出せます。</p>
         <p>確定申告をするときは、20万円以下の給与やほかの所得も含めます。すべての所得を申告します。</p>
         <p>2026年分の確定申告の期間は2027年2月16日から3月15日までです。</p>
 
@@ -146,7 +147,7 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="juminzei">住民税の申告がいることもある</ColumnH2>
-        <p className="font-bold text-foreground">所得税の確定申告がいらなくても、住民税の申告は別です。</p>
+        <p className="font-bold text-foreground">所得税の確定申告がいらなくても、<Em>住民税の申告は別です</Em>。</p>
         <p>
           横浜市などの自治体では、2か所以上から給与をもらっていて、年末調整されなかった給与などが20万円以下の人にも、住民税の申告を求めています。確定申告をした人は住民税の申告をしたものとして扱われます。
         </p>
@@ -176,7 +177,7 @@ export default function ColumnArticle() {
           <li>今年、扶養控除等申告書をどちらに出したか思い出します。分からなければ、勤め先に聞きます。</li>
           <li>年明けに、2か所の源泉徴収票をもらいます。</li>
           <li>図3のチャートで、確定申告がいるかを確かめます。</li>
-          <li>いるときは、2027年2月16日から3月15日までに確定申告をします。</li>
+          <li>いるときは、<Em>2027年2月16日から3月15日までに確定申告をします</Em>。</li>
           <li>いらないときも、申告すると引かれた所得税が戻ることがあります。</li>
           <li>住民税の申告がいるかを、市区町村の案内で確かめます。</li>
         </ol>

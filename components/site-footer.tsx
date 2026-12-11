@@ -9,6 +9,7 @@ const legalLinks = [
   { href: "/special-thanks", label: "スペシャルサンクス" },
   { href: "/income-walls", label: "年収の壁の早見ガイド" },
   { href: "/column", label: "コラム" },
+  { href: "/shindan", label: "お金の使い方診断" },
 ]
 
 export function SiteFooter() {

@@ -12,6 +12,14 @@ export type Column = {
 
 export const columns: Column[] = [
   {
+    slug: "baito-kakutei-shinkoku",
+    title: "バイトやパートでも確定申告はいる？ 派遣の場合とやり方",
+    description:
+      "バイトやパート、派遣の確定申告は、1か所で年末調整を受けていれば原則いりません。掛け持ちで年末調整されなかった給与などが年20万円を超える場合の考え方、いらなくても税金が戻る場合、住民税の申告、スマホでのやり方を、国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2026-12-11",
+  },
+  {
     slug: "kakemochi-nenmatsu-chosei",
     title: "掛け持ちバイトの年末調整はどっちで受ける？ 少ない方の扱いと確定申告が必要になる場合",
     description:

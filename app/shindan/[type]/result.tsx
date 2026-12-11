@@ -21,6 +21,15 @@ const ZIGZAG = (() => {
   return pts.join(" ")
 })()
 
+// タイプごとの仮の金額。slug から決まるので、同じタイプなら誰が見ても同じ金額になる（1,980円〜9,980円の、80円で終わる値）
+function fakePrice(slug: string) {
+  let h = 0
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return 1980 + (h % 81) * 100
+}
+
+const yen = (n: number) => `¥${n.toLocaleString("ja-JP")}`
+
 function Dashed() {
   return <div className="border-t-2 border-dashed border-ink" />
 }
@@ -50,15 +59,17 @@ export function Result({ slug }: { slug: string }) {
     },
   ]
   const typeName = `${t.group}${t.person}タイプ`
+  const price = fakePrice(slug)
+  const tax = Math.floor((price * 10) / 110)
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-1.5">
+    <div className="mx-auto flex max-w-[640px] flex-col items-center gap-10">
+      <div className="flex flex-col items-center gap-1.5 text-center">
         <Label>RESULT</Label>
         <h1 className="font-heading text-[22px] font-bold">{me ? "診断結果" : `${t.person}タイプの診断結果`}</h1>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex w-full flex-col items-center gap-4">
         <div className="w-full max-w-[350px]">
           <div className={`${mono} flex flex-col gap-4 bg-white px-[22px] pb-[18px] pt-[26px]`}>
             <div className="flex items-baseline justify-between">
@@ -106,9 +117,25 @@ export function Result({ slug }: { slug: string }) {
               </>
             )}
             <Dashed />
-            <div className="flex justify-between text-[13px] font-bold">
-              <span>お預かり金額</span>
-              <span>聞いていません</span>
+            {/* 仮の金額（2026/12/10、ユーザー指示。「お預かり金額 聞いていません」をやめて、レシートらしい合計にした）。
+                タイプごとに決まった値で、答えた人の金額ではない。払うのは空想のお金 */}
+            <div className="flex flex-col gap-1 text-[13px]">
+              <div className="flex justify-between">
+                <span>小計（{t.person}タイプ）</span>
+                <span>{yen(price)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>（内消費税10%）</span>
+                <span>{yen(tax)}</span>
+              </div>
+              <div className="mt-1 flex items-baseline justify-between font-bold">
+                <span className="text-[15px]">合計</span>
+                <span className="text-xl">{yen(price)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>お支払い</span>
+                <span>空想のお金</span>
+              </div>
             </div>
             <div className="mt-1 flex flex-col gap-1.5">
               <div className="flex h-[34px] items-stretch gap-0.5" aria-hidden="true">
@@ -124,13 +151,13 @@ export function Result({ slug }: { slug: string }) {
           </svg>
         </div>
 
-        <div className="max-w-[350px]">
+        <div className="w-full max-w-[350px]">
           {me ? (
             <ShareButton slug={slug} typeName={typeName} />
           ) : (
             <Link
               href="/shindan"
-              className="flex h-14 items-center justify-between rounded-[10px] bg-red px-5 text-[17px] font-bold text-white shadow-flat"
+              className="flex h-14 items-center justify-center gap-3 rounded-[10px] bg-red px-5 text-[17px] font-bold text-white shadow-flat transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#9e0101] hover:shadow-flat-lg"
             >
               自分も診断する
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -141,26 +168,36 @@ export function Result({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <section className="flex max-w-[640px] flex-col gap-3.5">
+      {/* この人はだれ？（2026/12/10、ユーザー指示：Z世代には誰か分かりにくいため）。お札の情報は lib/shindan/data.ts の bill・who。
+          外へのリンクは置かない（2026/12/11、ユーザー判断：Wikipediaは信用に欠けるため。本文を厚くした） */}
+      <section className="flex w-full max-w-[350px] flex-col items-center gap-2 rounded-xl border-2 border-ink bg-white px-5 py-5 text-center shadow-flat">
+        <span className="rounded-md bg-yellow px-2.5 py-1 text-xs font-bold text-ink">この人はだれ？</span>
+        <h2 className="mt-1 font-heading text-[22px] font-bold">{t.person}</h2>
+        <p className="font-bold text-red">{t.bill}の人</p>
+        <p className="text-left text-sm leading-[1.85] [word-break:auto-phrase]">{t.who}</p>
+        <p className="text-xs leading-[1.7] text-[#3f444c]">出典：日本銀行金融研究所 貨幣博物館「日本銀行券の肖像」</p>
+      </section>
+
+      <section className="flex w-full flex-col items-center gap-3.5">
         <Label>READING</Label>
-        <h2 className="font-heading text-[21px] font-bold">この選び方から見えること</h2>
+        <h2 className="text-center font-heading text-[21px] font-bold">この選び方から見えること</h2>
         <p className="leading-[1.9] [word-break:auto-phrase]">{t.tendency}</p>
       </section>
 
-      <section className="flex max-w-[640px] flex-col gap-3.5">
+      <section className="flex w-full flex-col items-center gap-3.5">
         <Label>EPISODE</Label>
-        <h2 className="font-heading text-[21px] font-bold">
+        <h2 className="text-center font-heading text-[21px] font-bold">
           <span className="inline-block">{t.person}の</span>
           <span className="inline-block">エピソード</span>
         </h2>
         <p className="leading-[1.9] [word-break:auto-phrase]">{t.episode}</p>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           <span className="rounded-md bg-yellow px-2 py-1 text-xs font-bold text-ink">諸説あり</span>
           <span className="text-[13px] text-[#3f444c]">出典：{t.source}</span>
         </div>
       </section>
 
-      <section className="flex max-w-[640px] flex-col gap-[18px] rounded-xl border-2 border-ink bg-white px-5 py-[22px]">
+      <section className="flex w-full flex-col gap-[18px] rounded-xl border-2 border-ink bg-white px-5 py-[22px]">
         <p className="leading-[1.9] [word-break:auto-phrase]">{t.closing}</p>
         {/* 配信前は公式LINE、配信後はGoogle Play（仕様 5。isReleased で自動で切り替える）。見た目は CampaignButton と同じ白地・ルビーの枠・ピンクの影で、キャンバスの大きさに合わせた */}
         <a
@@ -174,14 +211,14 @@ export function Result({ slug }: { slug: string }) {
         </a>
       </section>
 
-      <div className="flex max-w-[640px] flex-col gap-3.5">
+      <div className="flex w-full flex-col items-center gap-3.5">
         <p className="text-[13px] leading-[1.8] text-[#3f444c]">
           ※心理学の考え方をヒントにした、遊びの診断です。結果は、あなたの性格を決めるものではありません。
           <br />
           ※答えはブラウザの中だけで使い、どこにも送っていません。
         </p>
         {me && (
-          <Link href="/shindan" className="flex min-h-11 items-center self-start text-[15px] font-bold text-red">
+          <Link href="/shindan" className="flex min-h-11 items-center text-[15px] font-bold text-red">
             もう一度診断する
           </Link>
         )}
