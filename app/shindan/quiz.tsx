@@ -239,12 +239,13 @@ export function Quiz() {
     )
   }
 
-  const opts: { forWhom: ForWhom; pick: PickStyle; who: string[]; how: string }[] = [
-    // 文は、話すときの言い方に寄せた（2026/12/10、ユーザー指示：硬くてAIっぽいため）
-    { forWhom: "self", pick: "quick", who: ["自分のものを"], how: "ひとめぼれで即買い！" },
-    { forWhom: "self", pick: "careful", who: ["自分のものを"], how: "とことん比べて選ぶ" },
-    { forWhom: "others", pick: "quick", who: ["誰かへの", "プレゼントを"], how: "ピンときたら即決！" },
-    { forWhom: "others", pick: "careful", who: ["誰かへの", "プレゼントを"], how: "とことん比べて選ぶ" },
+  // 選択肢は「誰の物を」×「どう選ぶ」の型にそろえず、場面で書く（2026/12/11、ユーザーがA案を選んだ。型が見えて機械的だったため）。
+  // 軸の組み合わせ（自分／誰か × パッと／じっくり）は変えていない
+  const opts: { forWhom: ForWhom; pick: PickStyle; label: string }[] = [
+    { forWhom: "self", pick: "quick", label: "欲しかったものを即買い！" },
+    { forWhom: "self", pick: "careful", label: "口コミを読んでから、自分のものを買う" },
+    { forWhom: "others", pick: "quick", label: "友だちに似合いそうなものを、見つけたその場で買う" },
+    { forWhom: "others", pick: "careful", label: "大事な人へのプレゼントを、何日もかけて選ぶ" },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
@@ -294,16 +295,7 @@ export function Quiz() {
                   </svg>
                 </span>
               </span>
-              <span className="flex flex-col gap-0.5 leading-[1.5]">
-                <span className="text-[13px] font-bold">
-                  {o.who.map((w) => (
-                    <span key={w} className="inline-block">
-                      {w}
-                    </span>
-                  ))}
-                </span>
-                <span className="text-[17px] font-bold text-red">{o.how}</span>
-              </span>
+              <span className="text-base font-bold leading-[1.55] [word-break:auto-phrase]">{o.label}</span>
             </button>
           )
         })}
