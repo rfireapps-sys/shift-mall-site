@@ -251,7 +251,7 @@ export function ChartResult({ children, need = false }: { children: ReactNode; n
 }
 
 // 用語の箱。正式名称を残し、すぐあとにふつうの言葉で意味を書く（文化庁「公用文作成の考え方」、2026/12/5の書き方の方針）
-export function Terms({ items }: { items: { term: string; desc: string }[] }) {
+export function Terms({ items }: { items: { term: string; desc: ReactNode }[] }) {
   return (
     <dl className="space-y-3 rounded-lg bg-white p-4 md:p-5">
       {items.map((t) => (
