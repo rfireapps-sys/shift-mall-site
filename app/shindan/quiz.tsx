@@ -173,11 +173,11 @@ export function Quiz() {
 
   // 2問目は、選択肢ごとに色を付ける（はじめの画面のにぎやかさから急に冷めないよう。2026/12/10、ユーザー指示）
   if (step === 2) {
-    const opts: { id: UseStyle; label: string; sub: string; tile: string; icon: React.ReactNode }[] = [
+    // 選択肢の文は、説明の行をやめて1行にした（2026/12/11、ユーザー指示）
+    const opts: { id: UseStyle; label: string; tile: string; icon: React.ReactNode }[] = [
       {
         id: "now",
-        label: "すぐ使う！",
-        sub: "入ったその日に、空想通販をのぞきに行く",
+        label: "入ったその日に使っちゃう！",
         tile: "bg-yellow",
         icon: (
           <>
@@ -189,8 +189,7 @@ export function Quiz() {
       },
       {
         id: "save",
-        label: "取っておく",
-        sub: "しばらくお財布に置いて、使う日を決める",
+        label: "まずは貯金する！",
         tile: "bg-[#FE6965]",
         icon: (
           <>
@@ -226,10 +225,7 @@ export function Quiz() {
                     {o.icon}
                   </svg>
                 </span>
-                <span className="flex flex-col gap-1.5">
-                  <span className="text-[19px] font-bold">{o.label}</span>
-                  <span className="text-[13px] leading-relaxed [word-break:auto-phrase]">{o.sub}</span>
-                </span>
+                <span className="text-[19px] font-bold leading-snug [word-break:auto-phrase]">{o.label}</span>
               </button>
             )
           })}
