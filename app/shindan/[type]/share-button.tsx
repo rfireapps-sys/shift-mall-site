@@ -15,7 +15,8 @@ export function ShareButton({ slug, person }: { slug: string; person: string }) 
   const share = async () => {
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
-        await navigator.share({ text, url })
+        // URLは文の中に入れて、text だけで渡す。text と url を分けて渡すと、iPhone の X のアプリは URL だけを受け取り、文が消える（2026/12/11、ユーザーの実機で確認）
+        await navigator.share({ text: `${text}\n${url}` })
         return
       } catch (e) {
         // 閉じただけなら何もしない。それ以外の失敗は、下の3つを出す
