@@ -295,7 +295,14 @@ export function Quiz() {
                   </svg>
                 </span>
               </span>
-              <span className="text-base font-bold leading-[1.55] [word-break:auto-phrase]">{o.label}</span>
+              {/* 読点のあとで改行できるよう、読点ごとに区切る（「その／場で買う」のように語の途中で折り返さないため） */}
+              <span className="text-base font-bold leading-[1.55]">
+                {o.label.split(/(?<=、)/).map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))}
+              </span>
             </button>
           )
         })}
