@@ -241,57 +241,14 @@ export function Quiz() {
 
   // 選択肢は「誰の物を」×「どう選ぶ」の型にそろえず、場面で書く（2026/12/11、ユーザーがA案を選んだ。型が見えて機械的だったため）。
   // 軸の組み合わせ（自分／誰か × パッと／じっくり）は変えていない
-  // アイコンは選択肢ごとに1つ、場面に合わせて別のものにする（2026/12/11、ユーザー指示。以前の人・贈り物・雷・虫眼鏡の組み合わせはやめた）。
-  // 色は黄とピンクを互い違いにする
-  const opts: { forWhom: ForWhom; pick: PickStyle; label: string; tile: string; icon: React.ReactNode }[] = [
-    {
-      forWhom: "self",
-      pick: "quick",
-      label: "欲しかったものを即買い！",
-      tile: "bg-yellow",
-      // ひとめぼれ：矢の刺さったハート
-      icon: (
-        <>
-          <path d="M13 20s-7-4.3-7-9.6A3.9 3.9 0 0 1 13 8a3.9 3.9 0 0 1 7 2.4C20 15.7 13 20 13 20z" />
-          <path d="M3 21l7-7M3 21h3.5M3 21v-3.5" />
-        </>
-      ),
-    },
-    {
-      forWhom: "self",
-      pick: "careful",
-      label: "口コミを読んでから、自分のものを買う",
-      tile: "bg-[#FE6965]",
-      // 口コミ：星の入ったふきだし
-      icon: (
-        <>
-          <path d="M4 4h16v12H10l-5 4v-4H4z" />
-          <path d="M12 6.8l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z" />
-        </>
-      ),
-    },
-    {
-      forWhom: "others",
-      pick: "quick",
-      label: "友だちに似合いそうなものを、見つけたその場で買う",
-      tile: "bg-[#FE6965]",
-      // 似合いそうな服：Tシャツ
-      icon: <path d="M8.5 3L3 6l2 4.5 2.5-1.2V21h9V9.3l2.5 1.2L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" />,
-    },
-    {
-      forWhom: "others",
-      pick: "careful",
-      label: "大事な人へのプレゼントを、何日もかけて選ぶ",
-      tile: "bg-yellow",
-      // 何日もかけて：砂時計
-      icon: (
-        <>
-          <path d="M6 3h12M6 21h12" />
-          <path d="M7.5 3c0 5 4.5 6 4.5 9s-4.5 4-4.5 9M16.5 3c0 5-4.5 6-4.5 9s4.5 4 4.5 9" />
-          <path d="M10 18.5h4" />
-        </>
-      ),
-    },
+  // アイコンは選択肢ごとに1つ、場面に合わせて別のものにする（2026/12/11、ユーザー指示）。
+  // 絵は ICOOON MONO（https://icooon-mono.com/）の素材（ユーザーが利用規約を確認済み）。番号：カート 12332、吹き出し 12513、Tシャツ 13377、砂時計 11612。
+  // 色だけ墨（#111418）に変えて public/images/shindan/icons/ に置いた。四角の色は黄とピンクを互い違いにする
+  const opts: { forWhom: ForWhom; pick: PickStyle; label: string; tile: string; icon: string }[] = [
+    { forWhom: "self", pick: "quick", label: "欲しかったものを即買い！", tile: "bg-yellow", icon: "cart" },
+    { forWhom: "self", pick: "careful", label: "口コミを読んでから、自分のものを買う", tile: "bg-[#FE6965]", icon: "kuchikomi" },
+    { forWhom: "others", pick: "quick", label: "友だちに似合いそうなものを、見つけたその場で買う", tile: "bg-[#FE6965]", icon: "tshirt" },
+    { forWhom: "others", pick: "careful", label: "大事な人へのプレゼントを、何日もかけて選ぶ", tile: "bg-yellow", icon: "hourglass" },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
@@ -312,9 +269,8 @@ export function Quiz() {
               className={`flex min-h-[168px] cursor-pointer flex-col items-start justify-between gap-3.5 rounded-xl bg-white p-4 transition-all text-left text-ink ${on ? selectedBox : plainBox}`}
             >
               <span aria-hidden="true" className={`flex h-14 w-14 items-center justify-center rounded-[10px] border-2 border-ink ${o.tile}`}>
-                <svg width="32" height="32" viewBox="0 0 24 24" {...stroke}>
-                  {o.icon}
-                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/shindan/icons/${o.icon}.svg`} width={30} height={30} alt="" />
               </span>
               {/* 読点のあとで改行できるよう、読点ごとに区切る（「その／場で買う」のように語の途中で折り返さないため） */}
               <span className="text-base font-bold leading-[1.55]">
