@@ -7,8 +7,9 @@ import { useState } from "react"
 
 export function ShareButton({ slug, person }: { slug: string; person: string }) {
   const url = `https://shift-mall.com/shindan/${slug}`
-  // シェアの文（2026/12/11、ユーザーの案をもとに）。Xとスマホのシェア画面に、最初から入る。URLは文のあとに付く
-  const text = `休み方でバレる？お金の使い方診断！\n私は${person}でした！\n\nあなたはお札の誰になる？`
+  // シェアの文（2026/12/11、ユーザーの案をもとに）。Xとスマホのシェア画面に、最初から入る。URLは文のあとに付く。
+  // 「#シフトモール」は、診断をした人の投稿から名前が広まり、あとでまとめて見られるように足した（2026/12/13、ユーザー判断）
+  const text = `休み方でバレる？お金の使い方診断！\n私は${person}でした！\n\nあなたはお札の誰になる？\n#シフトモール`
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
