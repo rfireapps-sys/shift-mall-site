@@ -3,7 +3,8 @@
 // レシートを画像で保存するボタン（2026/12/11、ユーザー指示：長押しで保存は伝わらないため、ボタンを置く）。
 // 画面のレシートを modern-screenshot（MIT）で画像にする。本人の答え（休んだ曜日など）も、見たとおりに入る。
 // 画像はブラウザの中で作るだけで、どこにも送らない。
-// スマホでファイルを渡せるシェア画面があれば、そこから「画像を保存」を選べる。ないとき（主にPC）は、そのままダウンロードする。
+// iPhone・iPad は、シェア画面の「画像を保存」で写真に入れる（ダウンロードだと「ファイル」に入り、写真に出ないため）。
+// Android と PC は、そのままダウンロードする。Android のシェア画面には「画像を保存」がなく、保存できなかった（2026/12/13、実機で確認）。
 import { useState } from "react"
 
 export const RECEIPT_ID = "shindan-receipt"
@@ -12,15 +13,18 @@ export const RECEIPT_ID = "shindan-receipt"
 const PAD = 32
 const BG = "#f4f5f7"
 
+// iPad の Safari は Mac と名乗るので、タッチできるかでも見分ける
+const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
 export function SaveButton({ slug }: { slug: string }) {
   const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [message, setMessage] = useState("")
 
   const save = async () => {
     const node = document.getElementById(RECEIPT_ID)
     if (!node || busy) return
     setBusy(true)
-    setFailed(false)
+    setMessage("")
     try {
       const { domToCanvas } = await import("modern-screenshot")
       const scale = 3
@@ -37,7 +41,7 @@ export function SaveButton({ slug }: { slug: string }) {
       if (!blob) throw new Error("no blob")
       const name = `shift-mall-shindan-${slug}.png`
       const file = new File([blob], name, { type: "image/png" })
-      if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+      if (isIos() && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file] })
           return
@@ -52,9 +56,10 @@ export function SaveButton({ slug }: { slug: string }) {
       document.body.appendChild(a)
       a.click()
       a.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      setTimeout(() => URL.revokeObjectURL(url), 10000)
+      setMessage("画像をダウンロードしました。")
     } catch {
-      setFailed(true)
+      setMessage("保存できませんでした。画面を撮って保存してください。")
     } finally {
       setBusy(false)
     }
@@ -75,7 +80,7 @@ export function SaveButton({ slug }: { slug: string }) {
         {busy ? "画像を作っています…" : "レシートを画像で保存"}
       </button>
       <p role="status" className="text-xs">
-        {failed ? "保存できませんでした。画面を撮って保存してください。" : ""}
+        {message}
       </p>
     </div>
   )

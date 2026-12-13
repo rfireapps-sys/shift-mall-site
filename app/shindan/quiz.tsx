@@ -245,10 +245,10 @@ export function Quiz() {
   // 絵は ICOOON MONO（https://icooon-mono.com/）の素材（ユーザーが利用規約を確認済み）。番号：カート 12332、吹き出し 12513、Tシャツ 13377、砂時計 11612。
   // 色だけ墨（#111418）に変えて public/images/shindan/icons/ に置いた。四角の色は黄とピンクを互い違いにする
   const opts: { forWhom: ForWhom; pick: PickStyle; label: string; tile: string; icon: string }[] = [
-    { forWhom: "self", pick: "quick", label: "欲しかったものを即買い！", tile: "bg-yellow", icon: "cart" },
-    { forWhom: "self", pick: "careful", label: "口コミを読んでから、自分のものを買う", tile: "bg-[#FE6965]", icon: "kuchikomi" },
-    { forWhom: "others", pick: "quick", label: "友だちに似合いそうなものを、見つけたその場で買う", tile: "bg-[#FE6965]", icon: "tshirt" },
-    { forWhom: "others", pick: "careful", label: "大事な人へのプレゼントを、何日もかけて選ぶ", tile: "bg-yellow", icon: "hourglass" },
+    { forWhom: "self", pick: "quick", label: "欲しかった|ものを|即買い！", tile: "bg-yellow", icon: "cart" },
+    { forWhom: "self", pick: "careful", label: "口コミを|読んでから、自分のものを|買う", tile: "bg-[#FE6965]", icon: "kuchikomi" },
+    { forWhom: "others", pick: "quick", label: "友だちに|似合いそうな|ものを、見つけた|その場で買う", tile: "bg-[#FE6965]", icon: "tshirt" },
+    { forWhom: "others", pick: "careful", label: "大事な人への|プレゼントを、何日もかけて|選ぶ", tile: "bg-yellow", icon: "hourglass" },
   ]
   return (
     <div className="mx-auto flex max-w-md flex-col">
@@ -272,11 +272,15 @@ export function Quiz() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/images/shindan/icons/${o.icon}.svg`} width={30} height={30} alt="" />
               </span>
-              {/* 読点のあとで改行できるよう、読点ごとに区切る（「その／場で買う」のように語の途中で折り返さないため） */}
+              {/* 読点のあとで改行できるよう、読点ごとに区切る。幅の狭いスマホでは、その中の「|」の所で折り返す（自動の改行では「その／場で買う」と語の途中で切れた。2026/12/13、実機で確認） */}
               <span className="text-base font-bold leading-[1.55]">
                 {o.label.split(/(?<=、)/).map((part) => (
                   <span key={part} className="inline-block">
-                    {part}
+                    {part.split("|").map((phrase) => (
+                      <span key={phrase} className="inline-block">
+                        {phrase}
+                      </span>
+                    ))}
                   </span>
                 ))}
               </span>
