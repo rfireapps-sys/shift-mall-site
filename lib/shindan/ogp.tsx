@@ -15,7 +15,6 @@ import { MOTIF_VIEWBOX, motifs } from "./motifs"
 const RED = "#B90101"
 const INK = "#111418"
 const BG = "#f4f5f7"
-const YELLOW = "#FFD400"
 
 export const ogpSize = { width: 1200, height: 630 }
 
@@ -44,7 +43,7 @@ export async function shindanOgp({ slug, group, person }: { slug?: string; group
     ? `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MOTIF_VIEWBOX}">${motif.svg}</svg>`).toString("base64")}`
     : null
 
-  const headingText = `休み方でバレるお金の使い方診断3問の${groupLine}${name}タイプ`
+  const headingText = `休み方でバレるお金の使い方診断${groupLine}${name}タイプ`
   const monoText = "シフトモールお金の使い方診断あなたはshift-mall.com/shindan"
   const fonts = [
     { name: "BIZ UDPGothic", data: await loadFont("BIZ UDPGothic", 700, headingText), weight: 700 as const, style: "normal" as const },
@@ -100,9 +99,7 @@ export async function shindanOgp({ slug, group, person }: { slug?: string; group
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <div style={{ display: "flex", alignSelf: "flex-start", backgroundColor: YELLOW, borderRadius: 8, padding: "4px 14px", fontSize: 28, fontWeight: 700 }}>
-              3問の診断
-            </div>
+            {/* 「3問の診断」のバッジは外した（2026/12/12、ユーザー判断。トップのバナーから外したのとそろえる） */}
             <div style={{ display: "flex", flexDirection: "column", fontSize: 48, fontWeight: 700, lineHeight: 1.35 }}>
               <div style={{ display: "flex" }}>休み方でバレる</div>
               <div style={{ display: "flex" }}>
