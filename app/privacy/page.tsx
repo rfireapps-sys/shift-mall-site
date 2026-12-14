@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: `${siteConfig.appName}のプライバシーポリシー`,
 }
 
-// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月2日版）。
+// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月14日版）。
 // 文言を勝手に変えないこと。変更するときは運営者に確認する。
 // 2026/10/5: 運営者の指示で、サイトの用語にそろえて「仮想」を「空想」に統一した。
 const externalServices = [
@@ -43,7 +43,7 @@ const externalServices = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月2日">
+    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月14日">
       <p className="text-muted-foreground">運営者: {siteConfig.tradeName}</p>
 
       <LegalSection heading="1. 運営者">
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="8. データの削除">
         <p>
-          アプリをアンインストールするか、設定画面からデータをリセットすると、端末内のデータを削除できます。端末のバックアップとしてGoogleアカウントまたはiCloudに保存された内容は、それぞれの設定から削除してください。
+          アプリをアンインストールすると、端末内のデータを削除できます。設定画面の「カレンダーデータをリセット」で削除されるのは、カレンダーの記録(勤務の記録とメモなど)だけです。カレンダーの日付の画面で入力した単発の収入と、歩合・契約ごとの受け取った金額は残ります。働き方・収入の設定、財布、購入履歴、お届け先、欲しい物なども残ります。端末のバックアップとしてGoogleアカウントまたはiCloudに保存された内容は、それぞれの設定から削除してください。
         </p>
       </LegalSection>
 
