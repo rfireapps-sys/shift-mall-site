@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: `${siteConfig.appName}のプライバシーポリシー`,
 }
 
-// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月14日版）。
+// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月15日版）。
 // 文言を勝手に変えないこと。変更するときは運営者に確認する。
 // 2026/10/5: 運営者の指示で、サイトの用語にそろえて「仮想」を「空想」に統一した。
 const externalServices = [
@@ -43,7 +43,7 @@ const externalServices = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月14日">
+    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月15日">
       <p className="text-muted-foreground">運営者: {siteConfig.tradeName}</p>
 
       <LegalSection heading="1. 運営者">
