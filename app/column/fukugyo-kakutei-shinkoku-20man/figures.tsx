@@ -54,3 +54,18 @@ export function CountFigure() {
     </Figure>
   )
 }
+
+// 図3：20万円以下の決まりは所得税だけで、住民税にはない（国税庁 No.1900、地方税法、横浜市の案内）
+export function JuminzeiFigure() {
+  return (
+    <Figure caption="図3　副業の所得が20万円以下のとき、申告がいるかは税金ごとに違う">
+      <CompareCards>
+        <CompareCard label="所得税" sub="確定申告は" value="いらない" />
+        <CompareCard label="住民税" sub="住民税の申告は" value="いる" highlight />
+      </CompareCards>
+      <FigureNote>
+        勤め先1か所から給与をもらい、ほかに確定申告をする理由がない人の例です。20万円以下なら確定申告がいらない決まりは、所得税にだけあります。確定申告をした人は、住民税の申告をしなくてよくなります。住民税の申告のしかたは、市区町村によって違います。国税庁 No.1900、地方税法（第317条の2・第317条の3）、横浜市の案内をもとに作りました。
+      </FigureNote>
+    </Figure>
+  )
+}

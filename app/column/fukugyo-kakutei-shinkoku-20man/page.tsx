@@ -18,7 +18,7 @@ import {
 import { SourceList } from "@/app/income-walls/parts"
 import { findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
-import { CountFigure, FukugyoChart } from "./figures"
+import { CountFigure, FukugyoChart, JuminzeiFigure } from "./figures"
 
 const SLUG = "fukugyo-kakutei-shinkoku-20man"
 
@@ -131,6 +131,7 @@ export default function ColumnArticle() {
         <ColumnH2 id="juminzei">20万円以下でも、住民税の申告はいる</ColumnH2>
         <p className="font-bold text-foreground">所得税の確定申告をしない人は、<Em>20万円以下の副業でも、住民税の申告がいります</Em>。</p>
         <p>20万円以下で確定申告をしなくてよいのは、所得税の話です。住民税には、この決まりがありません。20万円以下の副業の所得も住民税の計算に入ります。</p>
+        <JuminzeiFigure />
         <p>横浜市の案内では、給与を1か所からもらっていて、給与以外の所得が20万円以下の人に、住民税の申告を求めています。期限は毎年3月15日です。</p>
         <p>申告のしかたは市区町村によって違うので、2027年1月1日に住んでいる市区町村の案内で確かめてください。</p>
       </section>
