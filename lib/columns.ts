@@ -12,6 +12,14 @@ export type Column = {
 
 export const columns: Column[] = [
   {
+    slug: "fukugyo-kakutei-shinkoku-20man",
+    title: "副業の確定申告は20万円以下ならいらない？ 住民税の申告は別に要る場合",
+    description:
+      "勤め先1か所から給与をもらう人は、副業などの所得が年20万円以下なら、所得税の確定申告は原則いりません。20万円の数え方、副業がバイトの場合、20万円以下でも住民税の申告がいることや、確定申告をするなら副業も書くことを、国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2026-12-18",
+  },
+  {
     slug: "baito-kakutei-shinkoku",
     title: "バイトやパートでも確定申告はいる？ 派遣の場合とやり方",
     description:
