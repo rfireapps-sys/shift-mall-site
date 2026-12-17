@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>レジピタ!! | シフトモール</title>
+<meta name="description" content="流れてくる商品をタップして、合計をちょうど1000円にする60秒のミニゲーム。日替わりのチャレンジと、全員のランキングがあります。">
+<meta property="og:title" content="レジピタ!! | シフトモール">
+<meta property="og:description" content="流れてくる商品をタップして、合計をちょうど1000円にする60秒のミニゲーム。">
+<meta property="og:url" content="https://shift-mall.com/regipita/">
+<meta property="og:image" content="https://shift-mall.com/opengraph-image">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0b1e; --fg:#f2f0e6; --red:#ff4a4a; --yel:#ffd84a; --grn:#5cff7a; --cyan:#4ad8ff; --dim:#6b6890; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family:"DotGothic16",monospace; overscroll-behavior:none; }
+  body { display:flex; justify-content:center; }
+  /* 走査線（ブラウン管っぽさ） */
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  /* 遊んでいる間は、流れる帯を走査線より上に出し、帯の中で値段の箱だけ走査線をかけない（8の真ん中に線が乗って読みにくいため） */
+  body.playing #belt { z-index:51; }
+  #belt::before, .tag::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+  .tag .p, .tag .lk { z-index:1; }
+  #app { width:100%; max-width:440px; height:100%; display:flex; flex-direction:column; user-select:none; padding:10px 12px 0; }
+  .hud { font-family:"Press Start 2P","DotGothic16",monospace; font-size:12px; display:flex; justify-content:space-between; letter-spacing:1px; }
+  .hud .y { color:var(--yel); font-family:"DotGothic16",monospace; font-size:14px; } .hud .c { color:var(--cyan); }
+  .hud .t.low { color:var(--red); animation:blink .5s steps(1) infinite; }
+  /* ドットの枠：box-shadow で角を欠いた枠を描く */
+  .px { position:relative; background:var(--bg);
+    box-shadow: 0 -4px 0 0 var(--fg), 0 4px 0 0 var(--fg), -4px 0 0 0 var(--fg), 4px 0 0 0 var(--fg); }
+  .lcd { margin:14px 4px 0; padding:10px 12px; }
+  .lcd .row { display:flex; justify-content:space-between; align-items:baseline; }
+  .total { font-family:"Press Start 2P",monospace; font-size:34px; color:var(--grn); text-shadow:0 0 8px rgba(92,255,122,.6); line-height:1; }
+  .goal { font-size:14px; color:var(--dim); }
+  .rest { font-size:16px; color:var(--yel); margin-top:6px; }
+  .locks { font-size:14px; color:var(--dim); margin-top:4px; min-height:1.6em; white-space:nowrap; overflow:hidden; }
+  .locks b { color:var(--red); font-weight:normal; }
+  .meter { display:flex; gap:3px; margin-top:6px; }
+  .meter i { flex:1; height:10px; background:#2a2747; }
+  .meter i.on { background:var(--grn); }
+  .meter i.on.hot { background:var(--yel); }
+  .msg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:30px; opacity:0; pointer-events:none; background:var(--bg); }
+  .msg.ok { color:var(--yel); } .msg.ng { color:var(--red); font-size:20px; }
+  .msg.show { animation:msg .7s steps(1); }
+  @keyframes msg { 0%{opacity:1} 15%{opacity:0} 30%{opacity:1} 85%{opacity:1} 100%{opacity:0} }
+  @keyframes blink { 50%{opacity:0} }
+  #belt { position:relative; flex:1; margin-top:16px; overflow:hidden; }
+  .lane { position:absolute; left:0; right:0; height:33.33%; border-top:4px dotted #2a2747; }
+  /* 商品：形はドット絵のSVG（輪郭の色 = currentColor）、値段はその上に重ねる */
+  .tag { position:absolute; top:50%; width:90px; height:70px; margin-top:-35px; cursor:pointer; color:var(--c); }
+  .tag svg { position:absolute; inset:0; display:block; }
+  .tag .p { position:absolute; transform:translate(-50%,-50%); font-family:"Press Start 2P",monospace;
+    font-size:15px; line-height:1; padding:4px 3px 3px 4px; background:#fff; color:#111418; box-shadow:2px 2px 0 var(--bg); white-space:nowrap; pointer-events:none; }
+  .tag .lk { position:absolute; left:50%; top:-14px; transform:translateX(-50%); font-family:"Press Start 2P",monospace; font-size:10px;
+    color:var(--red); display:none; pointer-events:none; }
+  .tag.lock { color:#3a3760; }
+  .tag.lock .p { background:#3a3760; color:#8a87b0; text-decoration:line-through; }
+  .tag.lock .lk { display:block; }
+  .tag.buzz { animation:buzz .2s steps(2); }
+  @keyframes buzz { 50% { margin-left:4px; } }
+  .tag.hit { animation:hit .15s steps(3) forwards; }
+  @keyframes hit { to { margin-top:-55px; opacity:0; } }
+  /* 画面 */
+  .scr { position:fixed; inset:0; background:var(--bg); display:flex; justify-content:center; z-index:10; overflow:auto; }
+  .scr > div { width:100%; max-width:440px; padding:36px 20px; display:flex; flex-direction:column; gap:14px; }
+  .title { font-family:"Press Start 2P",monospace; font-size:30px; line-height:1.3; color:var(--yel); text-shadow:4px 4px 0 var(--red); margin:12px 0 4px; }
+  .logo { position:relative; margin:28px 0 6px; transform:rotate(-6deg); }
+  .logo .l1, .logo .l2 { display:block; font-family:"Dela Gothic One",sans-serif; line-height:1; color:var(--yel);
+    text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--red), 9px 9px 0 #3a1460, -2px -2px 0 var(--bg), 2px -2px 0 var(--bg); }
+  .logo .l1 { font-size:58px; }
+  .logo .l2 { font-size:92px; margin-left:22px; color:var(--cyan); text-shadow: 3px 3px 0 #ff7ad8, 6px 6px 0 #ff7ad8, 9px 9px 0 #3a1460; }
+  .logo .l2 span { display:inline-block; animation:hop 1.2s steps(1) infinite; }
+  .logo .l2 span:nth-child(2){ animation-delay:.15s } .logo .l2 span:nth-child(3){ animation-delay:.3s } .logo .l2 span:nth-child(4){ animation-delay:.45s }
+  @keyframes hop { 0%{transform:translateY(0)} 10%{transform:translateY(-8px)} 20%{transform:translateY(0)} }
+  .logo .star { position:absolute; color:var(--yel); font-size:22px; animation:blink .8s steps(1) infinite; }
+  .tagline { font-family:"Press Start 2P",monospace; font-size:11px; color:var(--grn); letter-spacing:1px; line-height:1.8; }
+  .sub { color:var(--cyan); }
+  p { margin:0; line-height:1.8; font-size:16px; }
+  .blink { animation:blink 1s steps(1) infinite; }
+  .btn { min-height:52px; margin:4px; border:0; background:var(--bg); color:var(--fg); font:inherit; font-size:20px; cursor:pointer;
+    box-shadow: 0 -4px 0 0 var(--fg), 0 4px 0 0 var(--fg), -4px 0 0 0 var(--fg), 4px 0 0 0 var(--fg); }
+  .btn.main { color:var(--yel); box-shadow: 0 -4px 0 0 var(--yel), 0 4px 0 0 var(--yel), -4px 0 0 0 var(--yel), 4px 0 0 0 var(--yel); }
+  .btn:active { background:#2a2747; }
+  /* お店えらび */
+  .shops { display:flex; gap:12px; margin:0 4px; }
+  .shop { flex:1; min-height:84px; border:0; background:var(--bg); color:var(--dim); font:inherit; cursor:pointer; padding:8px 6px;
+    box-shadow: 0 -4px 0 0 #2a2747, 0 4px 0 0 #2a2747, -4px 0 0 0 #2a2747, 4px 0 0 0 #2a2747; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .shop .nm { font-size:20px; } .shop .ds { font-size:13px; }
+  .shop.on { color:var(--yel); box-shadow: 0 -4px 0 0 var(--yel), 0 4px 0 0 var(--yel), -4px 0 0 0 var(--yel), 4px 0 0 0 var(--yel); }
+  .shop.on .ds { color:var(--fg); }
+  .shop.on .nm::before { content:"▶"; }
+  .big { font-family:"Press Start 2P",monospace; font-size:56px; color:var(--grn); line-height:1; text-shadow:0 0 10px rgba(92,255,122,.6); }
+  .tabs { display:flex; gap:8px; }
+  .tabs button { flex:1; min-height:44px; background:none; border:0; color:var(--dim); font:inherit; font-size:16px; cursor:pointer; }
+  .tabs button.on { color:var(--yel); text-decoration:underline; text-underline-offset:6px; }
+  table { width:100%; border-collapse:collapse; font-size:17px; }
+  td { padding:3px 2px; } td.r { text-align:right; } tr.me td { color:var(--yel); }
+  input { font:inherit; font-size:24px; width:100%; background:#1b1836; color:var(--yel); border:0; padding:8px 10px; letter-spacing:4px;
+    box-shadow: 0 -4px 0 0 var(--fg), 0 4px 0 0 var(--fg), -4px 0 0 0 var(--fg), 4px 0 0 0 var(--fg); outline:none; margin:4px; width:calc(100% - 8px); }
+  .share { white-space:pre-wrap; font-size:15px; color:var(--fg); padding:10px; background:#1b1836; }
+  .note { font-size:13px; color:var(--dim); }
+  .mute { position:fixed; right:10px; bottom:10px; z-index:60; background:none; border:0; color:var(--dim); font:inherit; font-size:14px; min-height:44px; min-width:44px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hud"><span class="y" id="hudMode">TODAY</span><span>PITTARI <span class="c" id="score">00</span></span><span class="t" id="timer">60</span></div>
+  <div class="lcd px">
+    <div class="row"><span class="total" id="total">0000</span><span class="goal">GOAL 1000</span></div>
+    <div class="rest" id="rest">あと 1000円</div>
+    <div class="locks" id="locks"></div>
+    <div class="meter" id="meter"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div id="belt"><div class="lane" style="top:0"></div><div class="lane" style="top:33.33%"></div><div class="lane" style="top:66.66%"></div></div>
+</div>
+<button class="mute" id="mute">♪ON</button>
+
+<div class="scr" id="start"><div>
+  <div class="logo">
+    <span class="star" style="left:220px;top:-6px">★</span><span class="star" style="left:8px;top:120px;animation-delay:.4s">✦</span>
+    <span class="l1">レジ</span><span class="l2"><span>ピ</span><span>タ</span><span>!</span><span>!</span></span>
+  </div>
+  <p class="tagline">JUST 1000 YEN CHALLENGE</p>
+  <p>流れてくる商品をタップして、合計をちょうど1000円にしよう。</p>
+  <p>超えたらやり直し。残り時間も3秒減る。</p>
+  <p id="lockRule">激混みの店では、一度タップした金額が5秒間ロックされる。</p>
+  <p class="sub">お店をえらぶ</p>
+  <div class="shops">
+    <button class="shop" data-shop="hima"><span class="nm">ヒマな店</span><span class="ds">ゆっくり流れる</span></button>
+    <button class="shop" data-shop="busy"><span class="nm">激混みの店</span><span class="ds">どんどん流れる<br>同じ金額は5秒ロック</span></button>
+  </div>
+  <button class="btn main" id="btnDaily">▶ スタート</button>
+  <button class="btn" id="btnFree">　 練習モード</button>
+  <p class="note blink" style="text-align:center">PRESS START</p>
+  <p class="note">※ 荒らしを防ぐため、スタートを押すと、IPアドレスを元に戻せない形に変えて、2日間だけ保存します。練習モードでは保存しません。</p>
+  <p class="note" id="hiNote"></p>
+  <p class="note" style="padding-bottom:56px"><a href="/" style="color:var(--dim);display:inline-block;min-height:44px;line-height:44px">← シフトモールのトップへ</a></p>
+</div></div>
+
+<div class="scr hidden" id="over"><div>
+  <p class="sub" id="ovMode"></p>
+  <div class="title" style="font-size:40px">TIME UP!</div>
+  <p>ぴったり回数</p>
+  <div class="big"><span id="ovScore">00</span><span style="font-size:28px"> 回</span></div>
+  <p id="ovSub" class="note"></p>
+  <div id="entry">
+    <p class="sub">NAME ENTRY</p>
+    <input id="name" maxlength="6" placeholder="名前" autocomplete="off">
+    <button class="btn main" id="btnEntry" style="width:calc(100% - 8px)">ランキングに登録</button>
+    <p class="note">※ 登録した名前は、全員のランキングに出ます。</p>
+    <p class="note" id="entryMsg" style="color:var(--red)" role="alert"></p>
+  </div>
+  <div class="tabs"><button class="on" id="tabDay">今日</button><button id="tabAll">累計</button></div>
+  <table id="rank"></table>
+  <div class="share" id="share"></div>
+  <button class="btn main" id="btnX">Xにポスト</button>
+  <button class="btn" id="btnCopy">結果をコピー</button>
+  <button class="btn" id="btnRetry">もう一回</button>
+  <button class="btn" id="btnTitle">タイトルへ</button>
+</div></div>
+
+<script>
+const TARGET=1000, TIME=60, PENALTY=3;
+// お店のモード：違うのは流れる速さだけ（BGMのテンポも合わせる）
+const SHOPS={ hima:{name:"ヒマな店",short:"ヒマ",speed:.6,bpm:120,idx:1,lock:0}, busy:{name:"激混みの店",short:"激混み",speed:1.5,bpm:176,idx:2,lock:5} };
+
+// ---- 商品の形（18×14マスのドット絵。# = 中身、= = 線（輪郭と同じ色）、+ = 差し色、. = 空き）----
+// 輪郭は「# のうち、空きに接するマス」を自動で塗る。p は値段の候補、tx/ty は値段を置く位置（px）
+const SHAPES={
+ onigiri:{p:[120,150],acc:"#000",tx:45,ty:40,g:[
+  "........##........",".......####.......","......######......",".....########.....","....##########....","...############...",
+  "..##############..",".################.",".################.","##################","######======######","######======######",
+  ".#####======#####.","..####======####.."]},
+ ramen:{p:[850],acc:"#f2f0e6",tx:45,ty:43,g:[  // 二郎系：もやしの山がのった丼
+  ".....########.....","...##+##++##+##...","..##++#+##+##+##..",".###+##++##+##+##.",".##+##+##+##++#+#.","##################",
+  "==================","##################","##################","##################",".################.","..##############..",
+  "......######......",".....########....."]},
+ bottle:{p:[100,160],acc:"#000",tx:45,ty:45,g:[
+  ".......####.......",".......####.......","......######......",".....########.....","....##########....","....##########....",
+  "....==========....","....##########....","....##########....","....##########....","....##########....","....==========....",
+  "....##########....",".....########....."]},
+ bread:{p:[180,230],acc:"#000",tx:45,ty:42,g:[
+  "...############...",".################.","##################","##################","##################",".################.",
+  "..##############..","..##############..","..##############..","..##############..","..##############..","..##############..",
+  "..##############..","..##############.."]},
+ softcream:{p:[200,250],acc:"#c98a4a",tx:45,ty:32,g:[
+  "........##........",".......####.......","......######......",".....########.....","....==========....","...############...",
+  "...############...","..##############..","..==============..","...#+#+#+#+#+#+...","....+#+#+#+#+#....",".....#+#+#+#+.....",
+  "......+#+#+#......",".......#+#+......."]},
+ cake:{p:[380,450],acc:"#ff4a4a",tx:45,ty:43,g:[
+  "............++....","...........++++...","...........++++...","........##########",".....#############","..################",
+  "==================","##################","##################","##################","==================","##################",
+  "##################","##################"]},
+ socks:{p:[300],acc:"#000",tx:36,ty:40,g:[
+  "..==========......","..##########......","..##########......","..##########......","..##########......","..==========......",
+  "..##########......","..##########......","..###########.....","..#############...","..###############.","..################",
+  "...###############",".....###########.."]},
+ tshirt:{p:[500],acc:"#000",tx:45,ty:47,g:[
+  "....####..####....","..######==######..",".################.","##################","##################","###.##########.###",
+  "....##########....","....##########....","....##########....","....##########....","....##########....","....##########....",
+  "....##########....","....##########...."]},
+ coffee:{p:[200,300],acc:"#6b6890",tx:35,ty:40,g:[
+  "...+...+...+......","....+...+...+.....","...+...+...+......","..................",".############.....",".============.....",
+  ".############===..",".############..=..",".############..=..",".############===..","..##########......","...########.......",
+  "================..",".===============..."]},
+ candy:{p:[50,80],acc:"#ff7ad8",tx:45,ty:35,g:[
+  "..................","..................","..................","++...########...++","+++.##########.+++","+++############+++",
+  "++++##########++++","++++##########++++","+++############+++","+++.##########.+++","++...########...++","..................",
+  "..................",".................."]},
+ bear:{p:[600],acc:"#ff7ad8",tx:45,ty:50,g:[
+  ".###..........###.","#####.######.#####","##################",".################.",".###.########.###.",".################.",
+  "########++########","##################","##################","##################",".################.","..##############..",
+  "...############...",".....########....."]},
+};
+const CELL=5, GW=18, GH=14;
+// ---- 値段の出し方：合計1000円になる「組」（2個か3個）を作り、3本のレーンに散らして流す ----
+// 値段は10円単位で、50円・100円のきりのいい数はなるべく避ける。組に入らない「ハズレ」も混ぜる。
+// 日替わりで全員同じ並びになるよう、最初に種から全部作っておく。
+const NOISE=.1, LANE_W=[60,85,110];
+// easy（ヒマな店・練習）は50円単位、それ以外は10円単位できりのいい数を避ける
+function makeQueues(rnd,easy){
+  const U=easy?50:10, ri=(a,b)=>a+((rnd()*(b-a+1))|0), q=[[],[],[]], ok=v=>easy||v%50!==0||rnd()<.15;
+  const push=v=>{ let best=0,bs=1e9; for(let l=0;l<3;l++){const sc=(q[l].length+1)/LANE_W[l]; if(sc<bs){bs=sc;best=l}} q[best].push(v); };
+  while(q[0].length<200){
+    if(rnd()<NOISE){ let v; do{v=ri(50/U,900/U)*U}while(!ok(v)); push(v); continue; }
+    let set;
+    if(rnd()<.75){ let a; do{a=ri(100/U,900/U)*U}while(!ok(a)||a===500); set=[a,1000-a]; }
+    else { for(;;){ const a=ri(80/U|0||1,600/U)*U, b=ri(80/U|0||1,(920-a)/U)*U, c=1000-a-b;
+      if(c>=80&&a!==b&&b!==c&&a!==c&&ok(a)&&ok(b)&&ok(c)){set=[a,b,c];break;} } }
+    for(let i=set.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[set[i],set[j]]=[set[j],set[i]];}
+    set.forEach(push);
+  }
+  return q;
+}
+// 値段から商品の形を決める（安いものは小さい物、高いものは大きい物）
+const BANDS=[[100,["candy"]],[200,["onigiri","bottle"]],[300,["bread","softcream","coffee"]],[400,["socks","cake"]],[600,["tshirt","cake"]],[800,["bear"]],[1001,["ramen"]]];
+const shapeFor=(v,r)=>{const b=BANDS.find(([m])=>v<m)[1];return b[(r*b.length)|0];};
+const svgCache={};
+function shapeSVG(k){
+  if(svgCache[k]) return svgCache[k];
+  const s=SHAPES[k], g=s.g.map(r=>r.padEnd(GW,".").slice(0,GW));
+  const at=(x,y)=>(y<0||y>=GH||x<0||x>=GW)?".":g[y][x], body=c=>c==="#"||c==="="||c==="+";
+  let inn="",acc="",out="";
+  for(let y=0;y<GH;y++) for(let x=0;x<GW;x++){ const c=g[y][x]; if(!body(c)) continue;
+    const d=`M${x*CELL} ${y*CELL}h${CELL}v${CELL}h-${CELL}z`;
+    const edge=!body(at(x-1,y))||!body(at(x+1,y))||!body(at(x,y-1))||!body(at(x,y+1));
+    if(c==="="||(c==="#"&&edge)) out+=d; else if(c==="+") acc+=d; else inn+=d; }
+  return svgCache[k]=`<svg viewBox="0 0 ${GW*CELL} ${GH*CELL}" width="${GW*CELL}" height="${GH*CELL}" shape-rendering="crispEdges">`+
+    `<path d="${inn}" fill="#1b1836"/><path d="${acc}" fill="${s.acc==="#000"?"#1b1836":s.acc}"/><path d="${out}" fill="currentColor"/></svg>`;
+}
+
+const COLORS=["#ffd84a","#4ad8ff","#ff7ad8","#5cff7a","#ff9a4a"];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const getJ=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch(e){return d}};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// 日付は端末の時計ではなく日本時間で決める（サーバーのランキングの「今日」と合わせるため）
+function today(){const d=new Date(Date.now()+9*3600e3);return d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()}
+const pad=(n,w)=>String(n).padStart(w,"0");
+
+// ---- 音（Web Audio の矩形波） ----
+let ac=null, muted=false;
+function beep(freq,dur,type="square",when=0,vol=.08){ if(muted||!ac) return; const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(ac.destination);
+  const t=ac.currentTime+when;o.start(t);g.gain.setValueAtTime(vol,t);g.gain.linearRampToValueAtTime(0,t+dur);o.stop(t+dur);}
+const sfx={ tap:(p)=>beep(300+p/2,.06), ok:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.09,"square",i*.07)),
+  ng:()=>{beep(180,.18,"sawtooth");beep(120,.25,"sawtooth",.12)}, end:()=>[784,659,523,392].forEach((f,i)=>beep(f,.14,"square",i*.12)),
+  tick:()=>beep(880,.03,"square",0,.04), lock:()=>beep(90,.08,"square",0,.06) };
+// ---- BGM（自作の短いループ。小さい音で、3秒かけて上げる。テンポはお店で変える） ----
+const BGM_VOL=.035, mtof=n=>440*Math.pow(2,(n-69)/12);
+const MEL=[72,0,76,79,76,0,74,72, 74,0,77,81,79,0,77,74, 76,0,79,84,83,81,79,77, 76,74,72,0,67,0,72,0];
+const BASS=[48,43,48,43, 50,45,50,45, 52,47,53,48, 53,55,43,47];
+let bgm=null;
+function note(dest,type,n,t,dur,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=mtof(n);
+  g.gain.setValueAtTime(vol,t);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.02);}
+function bgmStart(bpm){
+  if(!ac) return; bgmStop(true);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,ac.currentTime); g.gain.linearRampToValueAtTime(muted?0:BGM_VOL,ac.currentTime+3); g.connect(ac.destination);
+  const b={g,step:0,next:ac.currentTime+.1,fast:false};
+  b.timer=setInterval(()=>{ const spb=60/(b.fast?bpm+40:bpm)/2; // 8分音符の長さ
+    while(b.next<ac.currentTime+.15){ const i=b.step%32, m=MEL[i];
+      if(m) note(g,"square",m,b.next,spb*.9,.5);
+      if(i%2===0) note(g,"triangle",BASS[i/2],b.next,spb*1.8,.9);
+      b.next+=spb; b.step++; } },25);
+  bgm=b;
+}
+function bgmStop(now){ if(!bgm) return; const b=bgm; bgm=null; clearInterval(b.timer);
+  const t=ac.currentTime; b.g.gain.cancelScheduledValues(t); b.g.gain.setValueAtTime(b.g.gain.value,t); b.g.gain.linearRampToValueAtTime(0,t+(now?.05:.8));
+  setTimeout(()=>b.g.disconnect(),1000); }
+function audioOn(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(ac&&ac.state!=="running") ac.resume(); }
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"♪OFF":"♪ON"; audioOn();
+  if(bgm){const t=ac.currentTime,g=bgm.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(muted?0:BGM_VOL,t+.3);}
+  if(!muted) sfx.tick();};
+
+// ---- お店えらび ----
+let shop=SHOPS[store.get("rp3_shop")]?store.get("rp3_shop"):"hima";
+function pickShop(k){ shop=k; store.set("rp3_shop",k);
+  document.querySelectorAll(".shop").forEach(b=>b.classList.toggle("on",b.dataset.shop===k)); hi(); }
+document.querySelectorAll(".shop").forEach(b=>b.onclick=()=>pickShop(b.dataset.shop));
+
+// ---- ゲーム ----
+let mode,runDay,arng,rngs,queues,easy,lastAct,tags=[],total,score,overs,timeLeft,last,running,lastTick,gt,lockUntil,locksKey;
+const belt=$("belt"), SPEED=[60,85,110], W_TAG=GW*CELL, GAP=24;
+for(let i=0;i<10;i++) $("meter").appendChild(document.createElement("i"));
+
+function start(m){
+  audioOn();
+  mode=m; runDay=today(); const seed=m==="daily"?runDay*10+SHOPS[shop].idx:(Math.random()*1e9)|0; arng=mulberry32(seed*31+5);
+  rngs=[0,1,2].map(i=>mulberry32(seed*7+i*101)); easy=shop==="hima"; queues=makeQueues(mulberry32(seed*13+7),easy);
+  tags.forEach(t=>t.el.remove()); tags=[];
+  total=0;score=0;overs=0;timeLeft=TIME;running=true;lastTick=11;gt=0;lockUntil={};locksKey="";lastAct=0;
+  $("hudMode").textContent=SHOPS[shop].short+(m==="daily"?" TODAY":" 練習");
+  const W=belt.clientWidth;
+  // 組の商品が同じころに画面へ入るよう、最初の位置をレーンの速さに比例してずらす（いちばん速いレーンは左から2割の位置から）
+  const S0=(W_TAG+GAP+W*0.8)/SPEED[2];
+  for(let l=0;l<3;l++){let x=W+W_TAG+GAP-S0*SPEED[l];while(x<W+120){spawn(l,x);x+=W_TAG+GAP;}}
+  $("start").classList.add("hidden");$("over").classList.add("hidden");
+  document.body.classList.add("playing"); beginRun(); bgmStart(SHOPS[shop].bpm); render(); last=performance.now(); requestAnimationFrame(loop);
+}
+function spawn(l,x){
+  const price=queues[l].shift()??(rngs[l]()*90+5|0)*10, it={price,shape:shapeFor(price,rngs[l]())}, c=COLORS[(rngs[l]()*COLORS.length)|0], s=SHAPES[it.shape];
+  const el=document.createElement("div"); el.className="tag"; el.style.setProperty("--c",c);
+  el.innerHTML=shapeSVG(it.shape)+`<span class="p" style="left:${s.tx}px;top:${s.ty}px">${it.price}</span><span class="lk"></span>`;
+  el.style.top=`${l*33.33+16.66}%`; el.style.transform=`translateX(${Math.round(x/2)*2}px)`;
+  const t={l,x,price:it.price,el,dead:false,lk:false,lkS:0};
+  el.addEventListener("pointerdown",e=>{e.preventDefault();tap(t)});
+  belt.appendChild(el); tags.push(t);
+}
+const isLocked=p=>(lockUntil[p]||0)>gt;
+function tap(t){
+  if(!running||t.dead) return;
+  if(isLocked(t.price)){ sfx.lock(); t.el.classList.remove("buzz"); void t.el.offsetWidth; t.el.classList.add("buzz"); return; }
+  t.dead=true; t.el.classList.add("hit"); setTimeout(()=>t.el.remove(),160); lastAct=gt;
+  if(SHOPS[shop].lock) lockUntil[t.price]=gt+SHOPS[shop].lock;
+  total+=t.price; sfx.tap(t.price);
+  if(total===TARGET){score++;msg("ok","PITTARI!");sfx.ok();total=0;navigator.vibrate&&navigator.vibrate(30);}
+  else if(total>TARGET){overs++;msg("ng",`OVER +${total-TARGET}円　-${PENALTY}秒`);sfx.ng();total=0;timeLeft=Math.max(0,timeLeft-PENALTY);}
+  render();
+}
+function msg(c,txt){const m=$("msg");m.className="msg "+c;m.textContent=txt;void m.offsetWidth;m.classList.add("show");}
+function render(){
+  $("total").textContent=pad(total,4); $("rest").textContent="あと "+(TARGET-total)+"円";
+  $("score").textContent=pad(score,2); $("timer").textContent=Math.ceil(timeLeft);
+  $("timer").classList.toggle("low",timeLeft<=10);
+  const on=Math.floor(total/TARGET*10);
+  [...$("meter").children].forEach((e,i)=>{e.className=i<on?(on>=8?"on hot":"on"):""});
+  // ロック中の金額（残り秒が変わったときだけ書き換える）
+  const ls=Object.entries(lockUntil).filter(([,u])=>u>gt).sort((a,b)=>a[1]-b[1]).map(([p,u])=>[p,Math.ceil(u-gt)]);
+  const key=ls.map(x=>x.join(":")).join(",");
+  if(key!==locksKey){ locksKey=key; $("locks").innerHTML=ls.length?"ロック "+ls.map(([p,s])=>`<b>${p}</b>·${s}`).join("　"):""; }
+}
+function loop(now){
+  if(!running) return;
+  const dt=Math.min(.05,(now-last)/1000); last=now; timeLeft-=dt; gt+=dt;
+  if(bgm&&timeLeft<=10) bgm.fast=true;
+  if(timeLeft<=10 && Math.ceil(timeLeft)<lastTick){lastTick=Math.ceil(timeLeft);sfx.tick();}
+  const mul=(1+(TIME-timeLeft)/TIME*.5)*SHOPS[shop].speed, W=belt.clientWidth;
+  for(const t of tags){ if(t.dead) continue; t.x-=SPEED[t.l]*mul*dt; t.el.style.transform=`translateX(${Math.round(t.x/2)*2}px)`;
+    if(t.x<-110){t.dead=true;t.el.remove();continue;}
+    const lk=isLocked(t.price); if(lk!==t.lk){t.lk=lk;t.el.classList.toggle("lock",lk);}
+    if(lk){const s=Math.ceil(lockUntil[t.price]-gt); if(s!==t.lkS){t.lkS=s;t.el.lastChild.textContent=s;}} }
+  tags=tags.filter(t=>!t.dead||t.el.isConnected);
+  for(let l=0;l<3;l++){const xs=tags.filter(t=>t.l===l&&!t.dead).map(t=>t.x);const mx=xs.length?Math.max(...xs):-999;if(mx<W-GAP)spawn(l,Math.max(W,mx+W_TAG+GAP));}
+  if(gt-lastAct>=ASSIST) assist(mul,W);
+  if(timeLeft<=0){timeLeft=0;render();end();return;}
+  render(); requestAnimationFrame(loop);
+}
+
+// ---- 助けの商品：2秒タップがなかったら、残りの金額にちょうど合う商品を、いちばん早く出せるレーンの先頭に入れる ----
+// 合計0円のときや、その金額がロック中のときは、2個に分けて入れる。全モード共通。
+// 列に割り込むと、そのレーンの後ろの商品が全部遅れて、日替わりの並びが人によって変わる。
+// なので、次に出る商品と入れ替える（ほかの商品の並びとタイミングは全員同じ）。分け方も日替わりの種から決める。
+const ASSIST=2;
+function assist(mul,W){
+  lastAct=gt; const U=easy?50:10, need=TARGET-total;
+  const wait=l=>{const xs=tags.filter(t=>t.l===l&&!t.dead).map(t=>t.x);const mx=xs.length?Math.max(...xs):-999;return Math.max(0,mx+W_TAG+GAP-W)/(SPEED[l]*mul);};
+  const lanes=[0,1,2].sort((a,b)=>wait(a)-wait(b));
+  if(total>0&&!isLocked(need)){ queues[lanes[0]][0]=need; return; }
+  if(need<2*U) return;
+  for(let i=0;i<20;i++){ const a=U*(1+((arng()*(need/U-1))|0)), b=need-a;
+    if(isLocked(a)||isLocked(b)||(a===b&&SHOPS[shop].lock)) continue;
+    queues[lanes[0]][0]=a; queues[lanes[1]][0]=b; return; }
+}
+
+// ---- 結果とランキング（全員のランキング。/api/regipita。お店ごと・今日と累計） ----
+const API="/api/regipita";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAME_MSG={length:"名前は6文字までです",chars:"ひらがな・カタカナ・漢字・英数字だけ使えます",ng:"その名前は使えません",empty:"名前を入れてください"};
+let runP=null, entered=false, rankTab="day", mine=null;
+async function api(path,opt){const r=await fetch(API+path,opt);let j={};try{j=await r.json()}catch(e){}return {status:r.status,j};}
+// 日替わりを始めたら、サーバーにプレイの開始を知らせる（スコアを送るときの札をもらう）
+function beginRun(){ runP=mode==="daily"?api("/start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({shop})}).then(r=>r.status===200?r.j.runId:null).catch(()=>null):null; }
+function end(){
+  running=false; document.body.classList.remove("playing"); bgmStop(); sfx.end(); entered=false; mine=null;
+  const d=new Date(Date.UTC(runDay/10000|0,(runDay/100|0)%100-1,runDay%100)), sn=SHOPS[shop].name;
+  $("ovMode").textContent=(mode==="daily"?`${d.getUTCMonth()+1}/${d.getUTCDate()} のチャレンジ`:"練習モード")+`【${sn}】`;
+  $("ovScore").textContent=pad(score,2);
+  $("ovSub").textContent=`オーバー ${overs}回`;
+  $("entry").classList.toggle("hidden",mode!=="daily");
+  $("entryMsg").textContent=""; $("btnEntry").disabled=false; $("btnEntry").textContent="ランキングに登録";
+  $("name").value=store.get("rp2_name")||"";
+  const label=mode==="daily"?`${d.getUTCMonth()+1}/${d.getUTCDate()}のレジピタ!!【${sn}】`:`レジピタ!!（練習）【${sn}】`;
+  $("share").textContent=`${label}\nPITTARI ${pad(score,2)} ${"■".repeat(Math.min(score,10))}${"□".repeat(Math.max(0,10-score))}\nOVER ${overs}`;
+  showRank("day");
+  $("over").classList.remove("hidden");
+}
+async function showRank(tab){
+  rankTab=tab; $("tabDay").classList.toggle("on",tab==="day"); $("tabAll").classList.toggle("on",tab==="all");
+  $("rank").innerHTML=`<tr><td class="note">読み込み中…</td></tr>`;
+  let rows=null; try{const r=await api(`/ranking?shop=${shop}&period=${tab}`);if(r.status===200)rows=r.j.rows;}catch(e){}
+  if(tab!==rankTab) return;
+  if(!rows){$("rank").innerHTML=`<tr><td class="note">ランキングを読み込めませんでした</td></tr>`;return;}
+  let marked=false;
+  $("rank").innerHTML=rows.length?rows.map((r,i)=>{const me=!marked&&mine&&r.name===mine.name&&r.score===mine.score;if(me)marked=true;
+    return `<tr class="${me?"me":""}"><td>${pad(i+1,2)}</td><td>${esc(r.name)}</td><td class="r">${pad(r.score,2)}</td></tr>`}).join("")
+    :`<tr><td class="note">まだ誰もいない</td></tr>`;
+}
+$("btnEntry").onclick=async()=>{
+  if(entered) return;
+  const n=$("name").value.trim()||"ナナシ";
+  $("btnEntry").disabled=true; $("entryMsg").textContent="";
+  const runId=await runP;
+  if(!runId){$("entryMsg").textContent="いまは登録できません（通信を確かめてください）";$("btnEntry").disabled=false;return;}
+  let r; try{r=await api("/score",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({runId,name:n,score,overs})});}catch(e){r={status:0,j:{}};}
+  if(r.status===200){
+    entered=true; mine={name:r.j.name,score}; store.set("rp2_name",r.j.name);
+    $("btnEntry").textContent=`登録しました（今日 ${r.j.rank}位）`; sfx.ok(); showRank(rankTab); return;
+  }
+  $("btnEntry").disabled=false;
+  $("entryMsg").textContent=r.status===400&&r.j.error==="name"?(NAME_MSG[r.j.reason]||"その名前は使えません")
+    :r.status===409?"この回は登録ずみです":r.status===422?"この回の記録は登録できませんでした":"いまは登録できません";
+};
+$("tabDay").onclick=()=>showRank("day"); $("tabAll").onclick=()=>showRank("all");
+$("btnDaily").onclick=()=>start("daily"); $("btnFree").onclick=()=>start("free");
+$("btnRetry").onclick=()=>start(mode);
+$("btnTitle").onclick=()=>{ $("over").classList.add("hidden"); $("start").classList.remove("hidden"); hi(); };
+$("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("share").textContent);$("btnCopy").textContent="コピーしました";setTimeout(()=>$("btnCopy").textContent="結果をコピー",1500)}catch(e){}};
+$("btnX").onclick=()=>window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent($("share").textContent),"_blank");
+async function hi(){$("hiNote").textContent="";const k=shop;try{const r=await api(`/ranking?shop=${k}&period=day`);const a=r.j.rows;if(r.status===200&&a.length&&k===shop)$("hiNote").textContent=`今日の HI-SCORE【${SHOPS[k].name}】　${a[0].name}　${pad(a[0].score,2)}`;}catch(e){}}
+pickShop(shop);
+</script>
+</body>
+</html>

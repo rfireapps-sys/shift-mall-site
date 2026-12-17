@@ -4,6 +4,7 @@ import { PhilosophySection } from "@/components/philosophy-section"
 import { WhatIsShiftMall } from "@/components/what-is-shift-mall"
 import { WhySection } from "@/components/why-section"
 import { ShindanBanner } from "@/components/shindan-banner"
+import { RegipitaBanner } from "@/components/regipita-banner"
 import { PreregisterSection } from "@/components/preregister-section"
 import { NewsSection } from "@/components/news-section"
 import { HowItWorks } from "@/components/how-it-works"
@@ -22,6 +23,7 @@ export default function HomePage() {
         <PhilosophySection />
         <WhySection />
         <ShindanBanner />
+        <RegipitaBanner />
         <NewsSection />
         <PreregisterSection />
         <GetApp />
