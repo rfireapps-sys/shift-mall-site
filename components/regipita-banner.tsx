@@ -10,7 +10,7 @@ const dotFont = DotGothic16({ weight: "400", subsets: ["latin"], preload: false,
 // ボタンは診断と同じく赤い文字の矢印リンクにする。トップで赤い塗りのボタンが続かないようにするため。
 export function RegipitaBanner() {
   return (
-    <section aria-label="ミニゲーム「レジピタ!!」の案内" className={`${dotFont.variable} px-6 pt-16 md:pt-24`}>
+    <section id="game" aria-label="ミニゲーム「レジピタ!!」の案内" className={`${dotFont.variable} scroll-mt-20 px-6 pt-16 md:pt-24`}>
       <Reveal className="mx-auto max-w-2xl lg:max-w-[69rem]">
         <a
           href="/regipita/"
