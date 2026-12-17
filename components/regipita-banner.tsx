@@ -11,6 +11,7 @@ const BELT = [370, 820, 450, 630, 180, 740, 550, 260]
 // ミニゲーム「レジピタ!!」（/regipita/）への案内のバナー。2026/12/17。ヘッダーの「ゲーム」は、ここ（#game）までスクロールする。
 // 診断のバナー（components/shindan-banner.tsx）と同じく、カード全体を1つのリンクにして、置き場所も診断のすぐ下にする（遊べるものを1か所にまとめるため）。
 // 右（スマホは上）の紺の面は、ゲームの画面の色と、値段の箱（白い箱に黒の数字）をそのまま使う。開いたときの画面と同じだと分かるようにするため。
+// 見出しと最後の赤い一文は、ユーザーの文言（2026/12/17）。
 // 動き（app/globals.css の regipita-*）：値段の箱が帯のように流れ続け、レジの表示が 0000 → 0370 → 1000 と進んで「PITTARI!」が出る。遊び方を、読まずに見て分かるようにするため（2026/12/17、ユーザー指示「もうちょっと遊んでいい」）。
 // ボタンは診断と同じく赤い文字の矢印リンクにする。トップで赤い塗りのボタンが続かないようにするため。
 export function RegipitaBanner() {
@@ -25,12 +26,12 @@ export function RegipitaBanner() {
             <div className="flex flex-col items-start justify-center gap-4 px-6 py-8 md:px-10 md:py-12">
               <p className="text-xs font-bold tracking-[0.2em] text-red">MINI GAME</p>
               <h2 className="text-2xl font-bold leading-snug text-ink md:text-3xl">
-                <span className="inline-block">お会計、</span>
-                <span className="inline-block">ぴったり1000円に</span>
-                <span className="inline-block">できる？</span>
+                <span className="inline-block">1000円ぴったりを</span>
+                <span className="inline-block">目指せ！</span>
+                <span className="inline-block">レジピタ！</span>
               </h2>
               <p className="text-base leading-[1.8] text-ink">
-                流れてくる商品をタップして、合計をちょうど1000円にします。少しでも超えたら、やり直し。1回60秒で、毎日ちがう並びが出てきます。今日の1位をねらえます。
+                流れてくる商品をタップして、合計をちょうど1000円にします。少しでも超えたら、やり直し。1回60秒で、毎日ちがう並びが出てきます。<span className="mt-1 block font-bold text-red">ランキング1位を取るのは誰だ？！</span>
               </p>
               <span className="inline-flex min-h-11 items-center gap-2 text-base font-bold text-red underline decoration-2 underline-offset-4">
                 レジに立ってみる
