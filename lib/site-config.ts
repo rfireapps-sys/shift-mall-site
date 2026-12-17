@@ -74,11 +74,11 @@ export const siteConfig = {
     { label: "サービス", href: "#what" },
     // 理念とストーリーは並んだセクションなので、1つにまとめて理念へ飛ばす（2026/12/10、ユーザー指示）
     { label: "理念", href: "#philosophy" },
+    // ミニゲーム「レジピタ!!」は、いきなり遊ぶ画面へ移らず、トップのバナー（#game）までスクロールする（2026/12/17、ユーザー指示。サイトも見てもらうため）
+    { label: "ゲーム", href: "#game" },
     { label: "お知らせ", href: "#news" },
     // コラムは別のページ。ページ内の項目を上から順に並べたあとに置く
     { label: "コラム", href: "/column" },
-    // ミニゲーム「レジピタ!!」（public/regipita/index.html の静的なページ）
-    { label: "ゲーム", href: "/regipita/" },
     { label: "アプリ入手", href: "#preregister" },
   ],
   // 配信開始後に、お知らせ欄の「予定」の項目と置き換えるお知らせ（isReleased のときに使う）
