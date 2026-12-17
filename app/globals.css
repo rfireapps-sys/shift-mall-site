@@ -366,3 +366,68 @@ html {
     animation: none;
   }
 }
+
+/* ---- ゲーム「レジピタ!!」のバナー（components/regipita-banner.tsx、2026/12/17） ----
+   紺の面で、値段の箱がレジの帯のように流れ続け、下のレジの表示が 0000 → 0370 → 1000 と進んで「PITTARI!」が出る。
+   動きはゲームの画面と同じくカクカクさせる（steps）。見えてから動かし、動きを減らす設定では止める。 */
+@keyframes regipita-belt {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+[data-inview="true"] .regipita-belt {
+  animation: regipita-belt 9s steps(90) infinite;
+}
+
+/* レジの表示：3つの数字を重ねて、順に1つずつ見せる（1周4.5秒） */
+@keyframes regipita-lcd-1 {
+  0%, 33% { opacity: 1; }
+  33.01%, 100% { opacity: 0; }
+}
+@keyframes regipita-lcd-2 {
+  0%, 33% { opacity: 0; }
+  33.01%, 66% { opacity: 1; }
+  66.01%, 100% { opacity: 0; }
+}
+@keyframes regipita-lcd-3 {
+  0%, 66% { opacity: 0; }
+  66.01%, 100% { opacity: 1; }
+}
+@keyframes regipita-pittari {
+  0%, 66% { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  70% { opacity: 1; transform: scale(1.25) rotate(-8deg); }
+  74%, 100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+.regipita-lcd-2,
+.regipita-lcd-3,
+.regipita-pittari {
+  opacity: 0;
+}
+[data-inview="true"] .regipita-lcd-1 { animation: regipita-lcd-1 4.5s steps(1) infinite; }
+[data-inview="true"] .regipita-lcd-2 { animation: regipita-lcd-2 4.5s steps(1) infinite; }
+[data-inview="true"] .regipita-lcd-3 { animation: regipita-lcd-3 4.5s steps(1) infinite; }
+[data-inview="true"] .regipita-pittari { animation: regipita-pittari 4.5s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-inview="true"] .regipita-belt,
+  [data-inview="true"] .regipita-lcd-1,
+  [data-inview="true"] .regipita-lcd-2,
+  [data-inview="true"] .regipita-lcd-3,
+  [data-inview="true"] .regipita-pittari {
+    animation: none;
+  }
+  .regipita-lcd-1,
+  .regipita-lcd-2 {
+    opacity: 0;
+  }
+  .regipita-lcd-3,
+  .regipita-pittari {
+    opacity: 1;
+    transform: rotate(-8deg);
+  }
+}
