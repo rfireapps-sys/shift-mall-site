@@ -198,7 +198,8 @@ export function FlowArrow() {
   return <ArrowDown className="mx-auto my-1 h-5 w-5 text-foreground/70" aria-hidden="true" />
 }
 
-// 比較カード：金額などの差を2つ並べて見せる。highlight＝差が出る（読み手が気をつける）方
+// 比較カード：金額などの差を2つ並べて見せる。highlight＝差が出る（読み手が気をつける）方。
+// 値はカードの下端にそろえる（説明の行数が左右で違っても、値の高さがそろうように）
 export function CompareCards({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-2 gap-3 md:gap-6">{children}</div>
 }
@@ -215,10 +216,10 @@ export function CompareCard({
   highlight?: boolean
 }) {
   return (
-    <div className={`rounded-lg border-2 p-3 md:p-4 ${highlight ? "border-red" : "border-ink"}`}>
+    <div className={`flex flex-col rounded-lg border-2 p-3 md:p-4 ${highlight ? "border-red" : "border-ink"}`}>
       <p className="text-sm font-bold text-foreground">{label}</p>
       {sub && <p className="text-xs text-muted-foreground md:text-sm">{sub}</p>}
-      <p className={`mt-3 whitespace-nowrap font-heading text-2xl font-bold md:text-4xl ${highlight ? "text-red" : "text-foreground"}`}>{value}</p>
+      <p className={`mt-auto pt-3 whitespace-nowrap font-heading text-2xl font-bold md:text-4xl ${highlight ? "text-red" : "text-foreground"}`}>{value}</p>
     </div>
   )
 }
