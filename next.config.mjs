@@ -5,6 +5,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // next dev が AGENTS.md を自動で作る機能と、更新を促す案内を止める
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 }
 
 export default nextConfig
