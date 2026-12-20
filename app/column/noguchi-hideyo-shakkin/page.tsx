@@ -96,7 +96,7 @@ export default function ColumnArticle() {
       </section>
 
       <MidCta>
-        <p>欲しい物を、まず空想のお金で買ってみることもできます。</p>
+        <p>{siteConfig.appName}では欲しい物をまず空想のお金で買ってみることができます。実際のお金は動きません。</p>
       </MidCta>
 
       <section className="space-y-4">

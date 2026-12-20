@@ -4,7 +4,7 @@ import { Figure, FigureNote, FlowArrow, FlowStep } from "@/components/column-par
 // 図1：渡米費がなくなってから出発するまでの流れ（東京歯科大学の資料と同窓会報401号）
 export function TravelMoneyFigure() {
   return (
-    <Figure caption="図1　渡米費は宴で消え、血脇がもう一度お金を用意した">
+    <Figure caption="図1　用意した渡米費が宴で消え、血脇が高利貸しから300円を借りた">
       <FlowStep>血脇のつてで、渡米費の300円を用意する</FlowStep>
       <FlowArrow />
       <FlowStep>送別の宴で、ほとんどを使ってしまう</FlowStep>
