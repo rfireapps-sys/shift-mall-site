@@ -23,7 +23,7 @@ export function MoneyCompareFigure() {
     <Figure caption="図2　300円は、何と比べるかで金額が変わる">
       <CompareCards>
         <CompareCard label="物価で数えると" sub="企業物価指数（約1,950倍）" value="約58万円" />
-        <CompareCard label="初任給で数えると" sub="小学校教員の初任給" value="約500万〜650万円" highlight />
+        <CompareCard label="初任給で数えると" sub="小学校教員の初任給（約500万〜650万円）" value="約500万円" highlight />
       </CompareCards>
       <FigureNote>どちらも本文の計算です。比べるものによって金額が変わります。</FigureNote>
     </Figure>
