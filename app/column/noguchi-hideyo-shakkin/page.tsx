@@ -33,6 +33,8 @@ const sources = [
   { label: "福島民友の連載「血脇守之助（３）」", href: "https://www.minyu-net.com/serial/isei/isei12.html" },
   { label: "福島民友の連載「北里柴三郎（２）」", href: "https://www.minyu-net.com/serial/isei/isei15.html" },
   { label: "福島民友の連載「八子弥寿平」", href: "https://www.minyu-net.com/serial/isei/isei22.html" },
+  { label: "新居浜市立図書館「値段史年表」（1900年ごろの初任給と、令和4年の愛媛県の初任給）", href: "https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf" },
+  { label: "日本銀行 貨幣博物館「江戸時代の1両は今のいくら？」（比べるモノで金額が変わる例）", href: "https://www.imes.boj.or.jp/cm/history/historyfaq/mod/1ryou.pdf" },
   { label: "野口英世記念会の年表", href: "https://www.noguchihideyo.or.jp/sp/person/history.html" },
   { label: "内閣府 野口英世アフリカ賞の年表", href: "https://www.cao.go.jp/noguchisho/about/chronological.html" },
 ]
@@ -55,8 +57,9 @@ export default function ColumnArticle() {
     >
       <p>1900年、アメリカへ向かう船が出る数日前のことです。野口英世は横浜の神風楼で、友人たちと送別の宴を開きました。そして用意していた渡米費を一夜のうちに使ってしまいました。</p>
       <p className="text-lg font-bold text-foreground">
-        野口英世の借金が全部でいくらかは、分かりません。金額が確かな大きな借金は、<Em>恩人の血脇守之助が代わりに高利貸しから借りた300円</Em>です。
+        恩人の血脇守之助が、野口のために高利貸しから借りたお金は300円です。小学校教員の初任給で数えると、<Em>いまの約500万〜650万円</Em>にあたります。
       </p>
+      <p>1900年ごろの小学校教員の初任給は、月10〜13円でした。300円は、その23〜30か月分です。いまの教員の初任給（愛媛県で月約21.5万円）にあてはめると、約500万〜650万円になります。ただし、昔のお金は、何と比べるかで今の金額が大きく変わります。この金額は目安です。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
