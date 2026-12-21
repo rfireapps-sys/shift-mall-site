@@ -153,3 +153,48 @@ export async function columnThumbnail({ category, titleLines, points = [], backg
     { width: 1200, height: 630, fonts: [{ name: "BIZ UDPGothic", data: font, weight: 700, style: "normal" }] },
   )
 }
+
+// 数字が主役の型（2026/12/22、GPTのレビューを受けてユーザーが受け入れた）。
+// 左に「前置き → 大きな数字 → 問い」、右に年と場面の箱を置き、写真と文字は重ねない。
+// 中身と無関係な写真は、当時の写真に見えるので使わない。肖像などを使うときは、右の箱を写真に替える
+export async function columnNumberThumbnail({
+  category,
+  lead,
+  number,
+  question,
+  side,
+}: {
+  category: string
+  lead: string
+  number: string
+  question: string
+  side: [string, string]
+}) {
+  const logo = await readFile(join(process.cwd(), "public", "logo.png"))
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
+  const font = await loadFont(["コラム", category, lead, number, question, ...side].join(""))
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: "#FFFFFF", color: INK, fontFamily: "BIZ UDPGothic" }}>
+        <div style={{ width: 820, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "48px 0 56px 64px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logoSrc} width={106} height={70} alt="" />
+            <div style={{ display: "flex", fontSize: 44 }}>コラム</div>
+            <div style={{ display: "flex", fontSize: 40, backgroundColor: YELLOW, borderRadius: 10, padding: "4px 18px" }}>{category}</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{lead}</div>
+            <div style={{ display: "flex", fontSize: 220, lineHeight: 1.1, color: RED }}>{number}</div>
+            <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{question}</div>
+          </div>
+        </div>
+        <div style={{ width: 380, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 16, backgroundColor: RED, color: "#FFFFFF" }}>
+          <div style={{ display: "flex", fontSize: 80 }}>{side[0]}</div>
+          <div style={{ display: "flex", fontSize: 48 }}>{side[1]}</div>
+        </div>
+      </div>
+    ),
+    { width: 1200, height: 630, fonts: [{ name: "BIZ UDPGothic", data: font, weight: 700, style: "normal" }] },
+  )
+}

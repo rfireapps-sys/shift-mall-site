@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { ArrowDown, ChevronRight } from "lucide-react"
+import { ArrowDown, ChevronDown, ChevronRight } from "lucide-react"
 import { CampaignButton } from "@/components/campaign-button"
 import { siteConfig } from "@/lib/site-config"
 import { type Column, formatDate } from "@/lib/columns"
@@ -52,49 +52,59 @@ export function columnBreadcrumb(column: Column) {
   )
 }
 
-// 記事の頭（タイトルの上）：パンくず → サムネ → カテゴリ。
-// サムネをパンくずの下・タイトルの上に置くのは、cordy.jp の記事ページの置き方（2026/12/5、ユーザー指示）
+// 記事の頭。並びは、パンくず → カテゴリ → タイトル → 公開日 → サムネ → 本文。
+// タイトルを画像より先に文字で読ませる（2026/12/22、GPTのレビューを受けてユーザーが受け入れた。
+// それまでは、サムネをタイトルの上に置いていた）
 export function columnBeforeTitle(column: Column) {
   return (
     <>
       {columnBreadcrumb(column)}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={columnThumbnailSrc(column.slug)}
-        width={1200}
-        height={630}
-        alt=""
-        className="mb-5 h-auto w-full rounded-lg border-2 border-ink"
-      />
       <CategoryBadge>{column.category}</CategoryBadge>
       <div className="h-3" />
     </>
   )
 }
 
-export function PublishedAt({ iso }: { iso: string }) {
+export function columnAfterTitle(column: Column) {
   return (
-    <p className="text-sm text-muted-foreground">
-      公開日: <time dateTime={iso}>{formatDate(iso)}</time>
-    </p>
+    <>
+      <p className="text-sm text-muted-foreground">
+        公開日: <time dateTime={column.publishedAt}>{formatDate(column.publishedAt)}</time>
+      </p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={columnThumbnailSrc(column.slug)}
+        width={1200}
+        height={630}
+        alt=""
+        className="mt-5 h-auto w-full rounded-lg border-2 border-ink"
+      />
+    </>
   )
 }
 
+// 記事の本文の文字組み（2026/12/22、GPTのレビューの推奨値。行間1.9、段落の間はスマホで読みやすい幅にする）
+export const columnArticleClass = "leading-[1.9]"
+
+// 目次は畳んで出す（2026/12/22。スマホで、導入から本文までが遠くなるため）
 export function Toc({ items }: { items: { id: string; label: string }[] }) {
   return (
-    <nav aria-labelledby="toc-heading" className="rounded-lg border border-border bg-white p-6">
-      <p id="toc-heading" className="font-heading text-sm font-bold text-foreground">
-        目次
-      </p>
-      <ol className="mt-2 list-decimal space-y-1 pl-5 text-foreground">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a href={`#${item.id}`} className="inline-block py-1.5 underline decoration-border underline-offset-4 hover:text-red">
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ol>
+    <nav aria-label="目次" className="rounded-lg border border-border bg-white px-5 py-1">
+      <details className="group">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-heading text-sm font-bold text-foreground [&::-webkit-details-marker]:hidden">
+          この記事の目次
+          <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <ol className="list-decimal space-y-1 pb-3 pl-5 text-foreground">
+          {items.map((item) => (
+            <li key={item.id}>
+              <a href={`#${item.id}`} className="inline-block py-1.5 underline decoration-border underline-offset-4 hover:text-red">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
     </nav>
   )
 }
@@ -107,7 +117,7 @@ export function Em({ children }: { children: ReactNode }) {
 
 export function ColumnH2({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="scroll-mt-6 border-l-4 border-red pl-3 font-heading text-xl font-bold text-balance text-foreground md:text-2xl">
+    <h2 id={id} className="scroll-mt-6 border-l-4 border-red pl-3 font-heading text-[1.375rem] leading-snug font-bold text-balance text-foreground md:text-[1.625rem]">
       {children}
     </h2>
   )
@@ -262,5 +272,45 @@ export function Terms({ items }: { items: { term: string; desc: ReactNode }[] })
         </div>
       ))}
     </dl>
+  )
+}
+
+// 当時の人の言葉（原文のまま）。地の文と分けて大きく見せ、下に出典を書く
+export function Quote({ children, source }: { children: ReactNode; source: ReactNode }) {
+  return (
+    <figure className="border-l-4 border-red bg-white px-5 py-5 md:px-7">
+      <blockquote className="font-heading text-xl font-bold leading-relaxed text-foreground md:text-2xl">{children}</blockquote>
+      <figcaption className="mt-3 text-sm text-muted-foreground">{source}</figcaption>
+    </figure>
+  )
+}
+
+// 大きな数字のカードを縦に並べる（数字を大きく、比べ方を小さく）
+export function StatCards({ items }: { items: { label: string; value: string; note: string; highlight?: boolean }[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((s) => (
+        <li key={s.label} className={`rounded-lg border-2 p-4 ${s.highlight ? "border-red" : "border-ink"}`}>
+          <p className="text-sm font-bold text-foreground">{s.label}</p>
+          <p className={`font-heading text-3xl leading-tight font-bold md:text-4xl ${s.highlight ? "text-red" : "text-foreground"}`}>{s.value}</p>
+          <p className="mt-1 text-xs text-muted-foreground md:text-sm">{s.note}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// 年表：出来事を上から時間の順に並べる
+export function Timeline({ items }: { items: { year: string; text: ReactNode }[] }) {
+  return (
+    <ol className="ml-1.5 space-y-6 border-l-2 border-ink pl-5">
+      {items.map((t) => (
+        <li key={t.year} className="relative">
+          <span className="absolute top-2 -left-[1.6875rem] h-3 w-3 rounded-sm bg-red" aria-hidden="true" />
+          <p className="font-heading text-lg font-bold text-foreground">{t.year}</p>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ol>
   )
 }
