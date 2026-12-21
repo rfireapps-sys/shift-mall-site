@@ -13,7 +13,7 @@ export type Column = {
 export const columns: Column[] = [
   {
     slug: "noguchi-hideyo-shakkin",
-    title: "野口英世のために恩人が借りた300円は、いまの約500万円？！",
+    title: "渡米費を一晩で使い果たした野口英世。恩人が借りた300円は、いまならいくら？",
     description:
       "野口英世は1900年の渡米直前、用意した渡米費を送別の宴でほとんど使いました。恩人の血脇守之助が高利貸しから借りた300円が、いまのいくらにあたるかも、大学の資料などからまとめました。",
     category: "お金の話",
