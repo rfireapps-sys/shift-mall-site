@@ -75,7 +75,7 @@ export default function ColumnArticle() {
       articleClassName={columnArticleClass}
     >
       <p className="text-lg font-bold text-foreground">渡米まで、あと数日。野口英世は横浜の神風楼で、友人たちと送別の宴を開きました。</p>
-      <p>ところがその一夜で、用意していた渡米費300円の大半を使ってしまいます。1900年12月のことでした。</p>
+      <p>ところが、その一夜で、用意していた渡米費300円の大半を使ってしまいます。1900年12月のことでした。</p>
       <p>恩人の血脇守之助（歯科医）は、高利貸しから新たに<Em>300円</Em>を借りることになります。</p>
       <p>その300円は、今の金額にするとどれほどでしょうか。実は、何と比べるかで答えが大きく変わります。</p>
       <Toc items={toc} />
@@ -83,15 +83,14 @@ export default function ColumnArticle() {
       <section className="space-y-4">
         <ColumnH2 id="utage">渡米費の大半を使ってしまった</ColumnH2>
         <p>最初の渡米費として用意されたのは、300円でした。<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学の資料</SourceLink>によると、血脇のつてで用立ててもらったお金です。血脇は、野口が上京してから、暮らしと勉強を支えてきた人でした。</p>
-        <p>野口は出発の直前の送別の宴で、渡航費用の大半を一夜で使ってしまいました。</p>
-        <p>ただ、いくら使い、いくら残ったのかまでは、資料から分かっていません。</p>
+        <p>送別の宴でその大半を使ったことは伝わっていますが、いくら使い、いくら残ったのかまでは、資料から分かりません。</p>
         <TravelMoneyFigure />
       </section>
 
       <section className="space-y-4">
         <ColumnH2 id="koriga">血脇が頼ったのは、高利貸しだった</ColumnH2>
         <p>出航が迫るなか、血脇は高利貸しから、新たに300円を借りて渡航費に充てました。高利貸しとは、高い利息でお金を貸す業者のことです。</p>
-        <p>血脇にとっても、軽い借金ではなかったはずです。本人は、このときのことをこう書いています。</p>
+        <p>血脇は後年、このときの借金について、こう振り返っています。</p>
         <Quote source={<>血脇守之助の回想。『血脇守之助傳』からの引用（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>）</>}>
           「生れて始めて高利貸から三百圓の借金をして彼の渡米費にした」
         </Quote>
@@ -122,7 +121,7 @@ export default function ColumnArticle() {
         <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。私たちが買う商品やサービスの値段を、そのまま表す数字ではありません。</p>
         <ColumnH3>初任給の計算</ColumnH3>
         <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。</p>
-        <p>同じ300円が、約58万円にも約800万円にもなります。昔のお金を今の金額に置き換えるのは、意外と難しいのです。</p>
+        <p>企業物価指数で比べると約58万円、初任給で比べると約620万〜800万円です。同じ300円でも、比べる基準で金額は大きく変わります。</p>
         <p>3つは、比べる年も基準もそろっていません。どれか1つが、300円の正しい「今の価値」というわけではありません。</p>
       </section>
 
