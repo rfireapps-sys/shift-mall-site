@@ -20,7 +20,7 @@ export const columns: Column[] = [
     description:
       "野口英世は1900年の渡米直前、用意した渡米費を送別の宴で大半を使いました。恩人の血脇守之助が高利貸しから借りた300円が、今ならいくらにあたるかも、大学の資料などからまとめました。",
     category: "お金の話",
-    publishedAt: "2026-12-22",
+    publishedAt: "2026-12-23",
   },
   {
     slug: "fukugyo-kakutei-shinkoku-20man",
