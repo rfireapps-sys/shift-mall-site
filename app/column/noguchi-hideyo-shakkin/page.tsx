@@ -5,6 +5,7 @@
 // 2026/12/21、GPTのレビュー（58点）を受けて、冒頭・見出しの順番・300円が2回出る図・血脇との関係・実用パートの位置を直した（ユーザー指示で、指摘をそのまま受け入れた）。
 // 2026/12/22、GPTの再レビューを受けて、冒頭・引用・金額のカード・年表・まとめ・出典の分け方を直し、途中のアプリ紹介を外した（ユーザー指示）。
 // 2026/12/22、GPTの3回目のレビューを受けて、題名・冒頭・引用の前の一文・金額の比較の年代・結びを直した（ユーザー指示）。
+// 2026/12/22、GPTの4回目のレビューを受けて、「大半」への言い換え・冒頭・初任給の比較（2026年1月の値）・月給の出典を直した（ユーザー指示）。
 // 神風楼は資料で「料亭」と「貸座敷」が食い違うので、店の種類は書かない。「翌日」も裏が取れないので入れない。
 // 新しい資料が見つかったら見直す。
 import type { Metadata } from "next"
@@ -41,10 +42,11 @@ const sourceGroups = [
   { label: "同じ号の2ページ目", href: "https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/" },
   { label: "野口英世記念会の年表", href: "https://www.noguchihideyo.or.jp/sp/person/history.html" },
   ] },
-  { title: "日本銀行・内閣府・図書館の資料", items: [
-  { label: "新居浜市立図書館「値段史年表」（1900年ごろの初任給と、令和4年の愛媛県の初任給）", href: "https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf" },
+  { title: "日本銀行・内閣府・県・図書館の資料", items: [
+  { label: "新居浜市立図書館「値段史年表」（1900年ごろの初任給）", href: "https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf" },
   { label: "日本銀行 貨幣博物館「江戸時代の1両は今のいくら？」（比べるモノで金額が変わる例）", href: "https://www.imes.boj.or.jp/cm/history/historyfaq/mod/1ryou.pdf" },
   { label: "日本銀行「教えて！にちぎん」の企業物価指数の表（明治34年と2025年の戦前基準指数）", href: "https://www.boj.or.jp/about/education/oshiete/history/j12.htm" },
+  { label: "愛媛県教育委員会「勤務条件/待遇」（令和8年1月1日現在の初任給）", href: "https://ehime-education.jp/conditions/" },
   { label: "内閣府 野口英世アフリカ賞の年表", href: "https://www.cao.go.jp/noguchisho/about/chronological.html" },
   ] },
   { title: "新聞の連載", items: [
@@ -57,9 +59,9 @@ const sourceGroups = [
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "utage", label: "渡米費のほとんどを使い果たした" },
+    { id: "utage", label: "渡米費の大半を使ってしまった" },
     { id: "koriga", label: "血脇が頼ったのは、高利貸しだった" },
-    { id: "shinkoku", label: "実は、清国行きの旅費も使い果たしていた" },
+    { id: "shinkoku", label: "実は、清国行きの旅費も大半を使っていた" },
     { id: "ima", label: "300円は、今ならいくら？" },
     { id: "on", label: "二人のその後" },
     { id: "matome", label: "分かることと、分からないこと" },
@@ -72,15 +74,16 @@ export default function ColumnArticle() {
       afterTitle={columnAfterTitle(c)}
       articleClassName={columnArticleClass}
     >
-      <p className="text-lg font-bold text-foreground">渡米まで、あと数日。野口英世はアメリカへ行くためのお金を失ってしまいます。</p>
-      <p>1900年12月、アメリカへの出航を控えた野口は、横浜の神風楼で友人たちと送別の宴を開きます。そこで、用意していた旅費の大半を使ってしまったのです。</p>
-      <p>恩人の血脇守之助（歯科医）は、高利貸しから新たに<Em>300円</Em>を借りることになります。その300円は、今ならいくらにあたるのでしょうか。実は、何と比べるかで答えが大きく変わります。</p>
+      <p className="text-lg font-bold text-foreground">渡米まで、あと数日。野口英世は横浜の神風楼で、友人たちと送別の宴を開きました。</p>
+      <p>ところがその一夜で、用意していた渡米費300円の大半を使ってしまいます。1900年12月のことでした。</p>
+      <p>恩人の血脇守之助（歯科医）は、高利貸しから新たに<Em>300円</Em>を借りることになります。</p>
+      <p>その300円は、今の金額にするとどれほどでしょうか。実は、何と比べるかで答えが大きく変わります。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
-        <ColumnH2 id="utage">渡米費のほとんどを使い果たした</ColumnH2>
+        <ColumnH2 id="utage">渡米費の大半を使ってしまった</ColumnH2>
         <p>最初の渡米費として用意されたのは、300円でした。<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学の資料</SourceLink>によると、血脇のつてで用立ててもらったお金です。血脇は、野口が上京してから、暮らしと勉強を支えてきた人でした。</p>
-        <p>野口は出発の直前の送別の宴で、渡航費用のほとんどを使い果たしてしまいました。</p>
+        <p>野口は出発の直前の送別の宴で、渡航費用の大半を一夜で使ってしまいました。</p>
         <p>ただ、いくら使い、いくら残ったのかまでは、資料から分かっていません。</p>
         <TravelMoneyFigure />
       </section>
@@ -97,7 +100,7 @@ export default function ColumnArticle() {
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="shinkoku">実は、清国行きの旅費も使い果たしていた</ColumnH2>
+        <ColumnH2 id="shinkoku">実は、清国行きの旅費も大半を使っていた</ColumnH2>
         <p>野口が旅費を使ってしまったのは、このときが初めてではありません。</p>
         <p>ペストの対策のために清国へ行くことになったときも、出発の前に、旅費の大半を使ってしまいました。血脇は、妻の着物を質に入れて、15円を工面します（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/">同窓会報401号</SourceLink>）。野口が持って行ったのは、そのうち5円だけでした。</p>
       </section>
@@ -107,16 +110,19 @@ export default function ColumnArticle() {
         <p>同じ300円でも、何と比べるかで金額がこんなに変わります。</p>
         <StatCards
           items={[
-            { label: "野口の月給とくらべると", value: "7.5か月分", note: "横浜の検疫所で働いていたころの月給40円に対して、300円" },
-            { label: "物価で数えると", value: "約58万円", note: "企業物価指数（明治34年と2025年）で約1,950倍" },
-            { label: "初任給で数えると", value: "約500万〜650万円", note: "小学校教員の初任給を、1900年ごろと令和4年（2022年、愛媛県）で比べた金額", highlight: true },
+            { label: "野口の月給とくらべると", value: "7.5か月分", note: "1899年の横浜海港検疫所での月給40円に対して、300円" },
+            { label: "企業物価指数で比べると", value: "約58万円", note: "明治34年と2025年の指数で約1,950倍" },
+            { label: "初任給で比べると", value: "約620万〜800万円", note: "小学校教員の初任給を、1900年ごろと2026年1月（愛媛県）で比べた金額", highlight: true },
           ]}
         />
-        <ColumnH3>物価の計算</ColumnH3>
-        <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>で数えました。明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
+        <ColumnH3>月給の計算</ColumnH3>
+        <p>月給40円は、野口が横浜海港検疫所で検疫医官補をしていたときの金額です（<SourceLink href="https://www.minyu-net.com/serial/isei/isei15.html">福島民友</SourceLink>）。300円を40円で割ると、7.5になります。</p>
+        <ColumnH3>企業物価指数の計算</ColumnH3>
+        <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>は、明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
+        <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。私たちが買う商品やサービスの値段を、そのまま表す数字ではありません。</p>
         <ColumnH3>初任給の計算</ColumnH3>
-        <p>1900年ごろの小学校教員の初任給は、月10〜13円でした。300円は、その23〜30か月分です。<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">令和4年（2022年）の愛媛県の小学校教員の初任給</SourceLink>（月約21.5万円）にあてはめると、約500万〜650万円になります。</p>
-        <p>同じ300円が、約58万円にも約650万円にもなります。昔のお金を今の金額に置き換えるのは、意外と難しいのです。</p>
+        <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。</p>
+        <p>同じ300円が、約58万円にも約800万円にもなります。昔のお金を今の金額に置き換えるのは、意外と難しいのです。</p>
         <p>3つは、比べる年も基準もそろっていません。どれか1つが、300円の正しい「今の価値」というわけではありません。</p>
       </section>
 
@@ -134,7 +140,7 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="matome">分かることと、分からないこと</ColumnH2>
-        <p>野口が渡米費のほとんどを使い、血脇が高利貸しから300円を借りたことは、大学の資料と血脇の回想から分かります。</p>
+        <p>野口が渡米費の大半を使い、血脇が高利貸しから300円を借りたことは、大学の資料と血脇の回想から分かります。</p>
         <p>一方で、宴で使った金額は分かりません。借りた300円を野口が現金で返したかどうかも、調べた範囲の資料からは分かりませんでした。</p>
         <p>ただ、血脇が野口を送り出した1900年から22年後、二人はアメリカで38日間をともに過ごしていました。</p>
         <p>300円の借金だけでは語れない、二人の長い関係が続いていたのです。</p>
