@@ -4,6 +4,8 @@
 // 2026/12/21、ユーザー指示で、報告書のような書き方を物語の流れに書き直した（お手本はオモコロ・ねとらぼなど。事実は資料にあるものだけで、会話や気持ちは作っていない）。
 // 2026/12/21、GPTのレビュー（58点）を受けて、冒頭・見出しの順番・300円が2回出る図・血脇との関係・実用パートの位置を直した（ユーザー指示で、指摘をそのまま受け入れた）。
 // 2026/12/22、GPTの再レビューを受けて、冒頭・引用・金額のカード・年表・まとめ・出典の分け方を直し、途中のアプリ紹介を外した（ユーザー指示）。
+// 2026/12/22、GPTの3回目のレビューを受けて、題名・冒頭・引用の前の一文・金額の比較の年代・結びを直した（ユーザー指示）。
+// 神風楼は資料で「料亭」と「貸座敷」が食い違うので、店の種類は書かない。「翌日」も裏が取れないので入れない。
 // 新しい資料が見つかったら見直す。
 import type { Metadata } from "next"
 import { LegalLayout } from "@/components/legal-layout"
@@ -55,10 +57,10 @@ const sourceGroups = [
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "utage", label: "渡米費を使い果たした" },
+    { id: "utage", label: "渡米費のほとんどを使い果たした" },
     { id: "koriga", label: "血脇が頼ったのは、高利貸しだった" },
     { id: "shinkoku", label: "実は、清国行きの旅費も使い果たしていた" },
-    { id: "ima", label: "300円は、いまのいくら？" },
+    { id: "ima", label: "300円は、今ならいくら？" },
     { id: "on", label: "二人のその後" },
     { id: "matome", label: "分かることと、分からないこと" },
   ]
@@ -70,15 +72,15 @@ export default function ColumnArticle() {
       afterTitle={columnAfterTitle(c)}
       articleClassName={columnArticleClass}
     >
-      <p className="text-lg font-bold text-foreground">渡米まで、あと数日。野口英世は、旅費のほとんどを使い果たしました。</p>
-      <p>1900年12月、アメリカへの出航を控えた野口は、横浜で友人たちと送別の宴を開きます。そこで、渡米のために用意した300円のほとんどを使ってしまったのです。</p>
-      <p>恩人の血脇守之助（歯科医）は、高利貸しから新たに<Em>300円</Em>を借りました。そこまでして野口を送り出した血脇。その300円は、いまのいくらにあたるのでしょうか。実は、何と比べるかで答えが大きく変わります。</p>
+      <p className="text-lg font-bold text-foreground">渡米まで、あと数日。野口英世はアメリカへ行くためのお金を失ってしまいます。</p>
+      <p>1900年12月、アメリカへの出航を控えた野口は、横浜の神風楼で友人たちと送別の宴を開きます。そこで、用意していた旅費の大半を使ってしまったのです。</p>
+      <p>恩人の血脇守之助（歯科医）は、高利貸しから新たに<Em>300円</Em>を借りることになります。その300円は、今ならいくらにあたるのでしょうか。実は、何と比べるかで答えが大きく変わります。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
-        <ColumnH2 id="utage">渡米費を使い果たした</ColumnH2>
+        <ColumnH2 id="utage">渡米費のほとんどを使い果たした</ColumnH2>
         <p>最初の渡米費として用意されたのは、300円でした。<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学の資料</SourceLink>によると、血脇のつてで用立ててもらったお金です。血脇は、野口が上京してから、暮らしと勉強を支えてきた人でした。</p>
-        <p>野口は出発の直前に、横浜の神風楼で、友人たちと送別の宴を開きます。そこで、渡航費用のほとんどを使い果たしてしまいました。</p>
+        <p>野口は出発の直前の送別の宴で、渡航費用のほとんどを使い果たしてしまいました。</p>
         <p>ただ、いくら使い、いくら残ったのかまでは、資料から分かっていません。</p>
         <TravelMoneyFigure />
       </section>
@@ -86,7 +88,7 @@ export default function ColumnArticle() {
       <section className="space-y-4">
         <ColumnH2 id="koriga">血脇が頼ったのは、高利貸しだった</ColumnH2>
         <p>出航が迫るなか、血脇は高利貸しから、新たに300円を借りて渡航費に充てました。高利貸しとは、高い利息でお金を貸す業者のことです。</p>
-        <p>血脇は、このときのことをこう書いています。</p>
+        <p>血脇にとっても、軽い借金ではなかったはずです。本人は、このときのことをこう書いています。</p>
         <Quote source={<>血脇守之助の回想。『血脇守之助傳』からの引用（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>）</>}>
           「生れて始めて高利貸から三百圓の借金をして彼の渡米費にした」
         </Quote>
@@ -101,20 +103,21 @@ export default function ColumnArticle() {
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="ima">300円は、いまのいくら？</ColumnH2>
+        <ColumnH2 id="ima">300円は、今ならいくら？</ColumnH2>
         <p>同じ300円でも、何と比べるかで金額がこんなに変わります。</p>
         <StatCards
           items={[
             { label: "野口の月給とくらべると", value: "7.5か月分", note: "横浜の検疫所で働いていたころの月給40円に対して、300円" },
             { label: "物価で数えると", value: "約58万円", note: "企業物価指数（明治34年と2025年）で約1,950倍" },
-            { label: "初任給で数えると", value: "約500万〜650万円", note: "小学校教員の当時の初任給と、いまの愛媛県の初任給で比べた金額", highlight: true },
+            { label: "初任給で数えると", value: "約500万〜650万円", note: "小学校教員の初任給を、1900年ごろと令和4年（2022年、愛媛県）で比べた金額", highlight: true },
           ]}
         />
         <ColumnH3>物価の計算</ColumnH3>
         <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>で数えました。明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
         <ColumnH3>初任給の計算</ColumnH3>
-        <p>1900年ごろの小学校教員の初任給は、月10〜13円でした。300円は、その23〜30か月分です。<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">令和4年の愛媛県の初任給</SourceLink>（月約21.5万円）にあてはめると、約500万〜650万円になります。</p>
-        <p>同じ300円が、約58万円にも約650万円にもなります。昔のお金をいまの金額に置き換えるのは、意外と難しいのです。</p>
+        <p>1900年ごろの小学校教員の初任給は、月10〜13円でした。300円は、その23〜30か月分です。<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">令和4年（2022年）の愛媛県の小学校教員の初任給</SourceLink>（月約21.5万円）にあてはめると、約500万〜650万円になります。</p>
+        <p>同じ300円が、約58万円にも約650万円にもなります。昔のお金を今の金額に置き換えるのは、意外と難しいのです。</p>
+        <p>3つは、比べる年も基準もそろっていません。どれか1つが、300円の正しい「今の価値」というわけではありません。</p>
       </section>
 
       <section className="space-y-4">
@@ -132,8 +135,9 @@ export default function ColumnArticle() {
       <section className="space-y-4">
         <ColumnH2 id="matome">分かることと、分からないこと</ColumnH2>
         <p>野口が渡米費のほとんどを使い、血脇が高利貸しから300円を借りたことは、大学の資料と血脇の回想から分かります。</p>
-        <p>一方で、宴で使った金額は分かりません。借りた300円を野口が現金で返したという記述も、調べた範囲では見つかりませんでした。</p>
-        <p>それでも、22年後に38日間付き添ったことから、二人の付き合いが長く続いたことは分かります。</p>
+        <p>一方で、宴で使った金額は分かりません。借りた300円を野口が現金で返したかどうかも、調べた範囲の資料からは分かりませんでした。</p>
+        <p>ただ、血脇が野口を送り出した1900年から22年後、二人はアメリカで38日間をともに過ごしていました。</p>
+        <p>300円の借金だけでは語れない、二人の長い関係が続いていたのです。</p>
       </section>
 
       <section aria-labelledby="refs" className="border-t border-border pt-1">

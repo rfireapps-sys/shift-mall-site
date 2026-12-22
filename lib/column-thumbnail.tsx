@@ -163,16 +163,19 @@ export async function columnNumberThumbnail({
   number,
   question,
   side,
+  label,
 }: {
   category: string
   lead: string
   number: string
   question: string
   side: [string, string]
+  // 画像だけで共有されても誰の話か分かるようにする小さな見出し（2026/12/22）
+  label?: string
 }) {
   const logo = await readFile(join(process.cwd(), "public", "logo.png"))
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
-  const font = await loadFont(["コラム", category, lead, number, question, ...side].join(""))
+  const font = await loadFont(["コラム", category, label ?? "", lead, number, question, ...side].join(""))
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: "#FFFFFF", color: INK, fontFamily: "BIZ UDPGothic" }}>
@@ -184,8 +187,9 @@ export async function columnNumberThumbnail({
             <div style={{ display: "flex", fontSize: 40, backgroundColor: YELLOW, borderRadius: 10, padding: "4px 18px" }}>{category}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
+            {label && <div style={{ display: "flex", fontSize: 44, lineHeight: 1.2 }}>{label}</div>}
             <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{lead}</div>
-            <div style={{ display: "flex", fontSize: 220, lineHeight: 1.1, color: RED }}>{number}</div>
+            <div style={{ display: "flex", fontSize: label ? 200 : 220, lineHeight: 1.1, color: RED }}>{number}</div>
             <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{question}</div>
           </div>
         </div>

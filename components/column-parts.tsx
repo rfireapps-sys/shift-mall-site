@@ -146,7 +146,7 @@ export function EndCta() {
   return (
     <>
     <section aria-labelledby="end-cta" className="space-y-4 border-t border-border pt-10">
-      <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-red md:text-sm">About the app</p>
+      <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-red md:text-sm">シフトモールについて</p>
       <h2 id="end-cta" className="font-heading text-2xl font-bold text-balance text-foreground md:text-3xl">
         複数の仕事の収入を、ひとつにまとめて見たい人へ
       </h2>
@@ -307,7 +307,7 @@ export function Timeline({ items }: { items: { year: string; text: ReactNode }[]
       {items.map((t) => (
         <li key={t.year} className="relative">
           <span className="absolute top-2 -left-[1.6875rem] h-3 w-3 rounded-sm bg-red" aria-hidden="true" />
-          <p className="font-heading text-lg font-bold text-foreground">{t.year}</p>
+          <p className="font-heading text-2xl font-bold text-red">{t.year}</p>
           <p>{t.text}</p>
         </li>
       ))}

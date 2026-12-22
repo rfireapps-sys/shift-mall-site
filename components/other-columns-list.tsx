@@ -15,11 +15,8 @@ export function OtherColumnsList({ columns, popular }: { columns: Column[]; popu
 
   return (
     <section aria-labelledby="other-columns" className="space-y-4 border-t border-border pt-10">
-      <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-red md:text-sm">
-        {popular ? "Popular" : "Latest"}
-      </p>
       <h2 id="other-columns" className="font-heading text-2xl font-bold text-balance text-foreground md:text-3xl">
-        {popular ? "よく読まれているコラム" : "新しいコラム"}
+        {popular ? "よく読まれているコラム" : "新着コラム"}
       </h2>
       {/* 一覧ページ（app/column/page.tsx）と同じ、区切り線のリスト＋左の小さいサムネ（反復） */}
       <ul className="divide-y divide-border border-y border-border">
