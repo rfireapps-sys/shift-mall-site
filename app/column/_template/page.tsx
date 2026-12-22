@@ -14,20 +14,21 @@ import {
   FlowArrow,
   FlowStep,
   MidCta,
-  PublishedAt,
   Terms,
   Toc,
+  columnAfterTitle,
+  columnArticleClass,
   columnBeforeTitle,
   Em,
 } from "@/components/column-parts"
-import { findColumn } from "@/lib/columns"
+import { columnMetadata, findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
 
 const SLUG = "example"
 
 export function generateMetadata(): Metadata {
   const c = findColumn(SLUG)
-  return { title: `${c.title} | ${siteConfig.appName}`, description: c.description }
+  return columnMetadata(c)
 }
 
 export default function ColumnArticle() {
@@ -38,7 +39,8 @@ export default function ColumnArticle() {
     { id: "next", label: "期間や場面を入れた手順（例：年末から3月までにやること）" },
   ]
   return (
-    <LegalLayout title={c.title} brandHeader beforeTitle={columnBeforeTitle(c)} afterTitle={<PublishedAt iso={c.publishedAt} />}>
+    <LegalLayout title={c.title} brandHeader beforeTitle={columnBeforeTitle(c)} afterTitle={columnAfterTitle(c)}
+      articleClassName={columnArticleClass}>
       <p>最初に、検索した人の疑問への答えを書く。</p>
       <Toc items={toc} />
       <section className="space-y-4">

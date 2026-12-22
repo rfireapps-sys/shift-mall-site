@@ -2,6 +2,9 @@
 // 記事の本文は app/column/<slug>/page.tsx に書き、ここには一覧・サイトマップ・記事の頭に出す情報だけを置く。
 // 新しい記事ほど上に足す。publishedAt は本番に出した日（YYYY-MM-DD）。
 
+import type { Metadata } from "next"
+import { siteConfig } from "@/lib/site-config"
+
 export type Column = {
   slug: string
   title: string
@@ -13,7 +16,7 @@ export type Column = {
 export const columns: Column[] = [
   {
     slug: "noguchi-hideyo-shakkin",
-    title: "渡米費を一晩で使い果たした野口英世。恩人が借りた300円は、いまならいくら？",
+    title: "渡米費を使い果たした野口英世。恩人が借りた300円は、いまのいくら？",
     description:
       "野口英世は1900年の渡米直前、用意した渡米費を送別の宴でほとんど使いました。恩人の血脇守之助が高利貸しから借りた300円が、いまのいくらにあたるかも、大学の資料などからまとめました。",
     category: "お金の話",
@@ -49,6 +52,17 @@ export function findColumn(slug: string): Column {
   const column = columns.find((c) => c.slug === slug)
   if (!column) throw new Error(`lib/columns.ts に記事がない: ${slug}`)
   return column
+}
+
+// 記事の <title> と、SNSで共有したときの題名・説明をそろえる（指定しないと、SNSにはサイト全体の題名が出る）。
+// openGraph を書くと親の指定が丸ごと置き換わるので、locale も書く。画像は各記事の opengraph-image.tsx が使われる
+export function columnMetadata(c: Column): Metadata {
+  return {
+    title: `${c.title} | ${siteConfig.appName}`,
+    description: c.description,
+    openGraph: { title: c.title, description: c.description, siteName: siteConfig.appName, locale: "ja_JP", type: "article" },
+    twitter: { card: "summary_large_image", title: c.title, description: c.description },
+  }
 }
 
 // 2026-12-05 → 2026年12月5日

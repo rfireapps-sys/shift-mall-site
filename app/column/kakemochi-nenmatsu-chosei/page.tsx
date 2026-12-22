@@ -8,14 +8,15 @@ import {
   ColumnH3,
   EndCta,
   MidCta,
-  PublishedAt,
   Terms,
   Toc,
+  columnAfterTitle,
+  columnArticleClass,
   columnBeforeTitle,
   Em,
 } from "@/components/column-parts"
 import { SourceList } from "@/app/income-walls/parts"
-import { findColumn } from "@/lib/columns"
+import { columnMetadata, findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
 import { FlowFigure, KakuteiChart, KouOtsuFigure } from "./figures"
 
@@ -23,7 +24,7 @@ const SLUG = "kakemochi-nenmatsu-chosei"
 
 export function generateMetadata(): Metadata {
   const c = findColumn(SLUG)
-  return { title: `${c.title} | ${siteConfig.appName}`, description: c.description }
+  return columnMetadata(c)
 }
 
 const sources = [
@@ -58,7 +59,8 @@ export default function ColumnArticle() {
       title={c.title}
       brandHeader
       beforeTitle={columnBeforeTitle(c)}
-      afterTitle={<PublishedAt iso={c.publishedAt} />}
+      afterTitle={columnAfterTitle(c)}
+      articleClassName={columnArticleClass}
     >
       <p>バイトを2つ掛け持ちしていると、年末調整の書類を2か所から渡されることがあります。どちらに出せばいいのか、迷いますよね。</p>
       <p className="text-lg font-bold text-foreground">答えは1つです。<Em>年末調整を受けるのは、1か所だけです</Em>。</p>

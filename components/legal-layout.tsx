@@ -12,6 +12,7 @@ export function LegalLayout({
   brandHeader = false,
   beforeTitle,
   afterTitle,
+  articleClassName = "leading-relaxed",
   children,
 }: {
   title: string
@@ -23,6 +24,8 @@ export function LegalLayout({
   // タイトルの上と下に出すもの。コラムで、パンくずとカテゴリ（上）、公開日（下）を出すため（2026/12/4）
   beforeTitle?: ReactNode
   afterTitle?: ReactNode
+  // 本文の行間など。コラムは読み物として広めにする（columnArticleClass）
+  articleClassName?: string
   children: ReactNode
 }) {
   return (
@@ -52,7 +55,7 @@ export function LegalLayout({
         {updatedAt && <p className="mt-3 text-sm text-muted-foreground">最終更新日: {updatedAt}</p>}
         {afterTitle && <div className="mt-3">{afterTitle}</div>}
 
-        <article className="mt-12 space-y-10 leading-relaxed text-foreground">
+        <article className={`mt-12 space-y-10 text-foreground ${articleClassName}`}>
           {children}
         </article>
       </main>

@@ -9,14 +9,15 @@ import {
   ColumnH3,
   EndCta,
   MidCta,
-  PublishedAt,
   Terms,
   Toc,
+  columnAfterTitle,
+  columnArticleClass,
   columnBeforeTitle,
   Em,
 } from "@/components/column-parts"
 import { SourceList } from "@/app/income-walls/parts"
-import { findColumn } from "@/lib/columns"
+import { columnMetadata, findColumn } from "@/lib/columns"
 import { siteConfig } from "@/lib/site-config"
 import { CountFigure, KakuteiChart } from "./figures"
 
@@ -24,7 +25,7 @@ const SLUG = "baito-kakutei-shinkoku"
 
 export function generateMetadata(): Metadata {
   const c = findColumn(SLUG)
-  return { title: `${c.title} | ${siteConfig.appName}`, description: c.description }
+  return columnMetadata(c)
 }
 
 const sources = [
@@ -63,7 +64,8 @@ export default function ColumnArticle() {
       title={c.title}
       brandHeader
       beforeTitle={columnBeforeTitle(c)}
-      afterTitle={<PublishedAt iso={c.publishedAt} />}
+      afterTitle={columnAfterTitle(c)}
+      articleClassName={columnArticleClass}
     >
       <p>年が明けると源泉徴収票を渡されて、「バイトやパートでも確定申告はいるの？」と気になる人が多いと思います。</p>
       <p className="text-lg font-bold text-foreground"><Em>1か所で働いて年末調整を受けたなら、確定申告は原則いりません</Em>。</p>
