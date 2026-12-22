@@ -7,6 +7,7 @@
 // 2026/12/22、GPTの3回目のレビューを受けて、題名・冒頭・引用の前の一文・金額の比較の年代・結びを直した（ユーザー指示）。
 // 2026/12/22、GPTの4回目のレビューを受けて、「大半」への言い換え・冒頭・初任給の比較（2026年1月の値）・月給の出典を直した（ユーザー指示）。
 // 神風楼は資料で「料亭」と「貸座敷」が食い違うので、店の種類は書かない。「翌日」も裏が取れないので入れない。
+// 2026/12/23、GPTの6回目のレビューを受けて、引用の出典（同窓会報は『血脇守之助傳』の文として引いていない）・3つの比較の表し方・戦前基準指数・賞金の使い道などを直した（ユーザー指示）。
 // 新しい資料が見つかったら見直す。
 import type { Metadata } from "next"
 import { LegalLayout } from "@/components/legal-layout"
@@ -91,7 +92,7 @@ export default function ColumnArticle() {
         <ColumnH2 id="koriga">血脇が頼ったのは、高利貸しだった</ColumnH2>
         <p>出航が迫るなか、血脇は高利貸しから、新たに300円を借りて渡航費に充てました。高利貸しとは、高い利息でお金を貸す業者のことです。</p>
         <p>血脇は後年、このときの借金について、こう振り返っています。</p>
-        <Quote source={<>血脇守之助の回想。『血脇守之助傳』からの引用（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>）</>}>
+        <Quote source={<>血脇守之助の回想（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>に引用）</>}>
           「生れて始めて高利貸から三百圓の借金をして彼の渡米費にした」
         </Quote>
         <p>いまの言葉にすると、「生まれて初めて高利貸しから300円を借りて、野口の渡米費にした」という意味です。</p>
@@ -101,26 +102,26 @@ export default function ColumnArticle() {
       <section className="space-y-4">
         <ColumnH2 id="shinkoku">実は、清国行きの旅費も大半を使っていた</ColumnH2>
         <p>野口が旅費を使ってしまったのは、このときが初めてではありません。</p>
-        <p>ペストの対策のために清国へ行くことになったときも、出発の前に、旅費の大半を使ってしまいました。血脇は、妻の着物を質に入れて、15円を工面します（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/">同窓会報401号</SourceLink>）。野口が持って行ったのは、そのうち5円だけでした。</p>
+        <p>ペストの対策のために、いまの中国にあたる清国へ行くことになったときも、出発の前に、旅費の大半を使ってしまいました。血脇は、妻の着物を質に入れて、15円を工面します（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/">同窓会報401号</SourceLink>）。野口が持って行ったのは、そのうち5円だけでした。</p>
       </section>
 
       <section className="space-y-4">
         <ColumnH2 id="ima">300円は、今ならいくら？</ColumnH2>
-        <p>同じ300円でも、何と比べるかで金額がこんなに変わります。</p>
+        <p>300円の大きさを、3つのものさしで比べてみます。</p>
         <StatCards
           items={[
-            { label: "野口の月給とくらべると", value: "7.5か月分", note: "1899年の横浜海港検疫所での月給40円に対して、300円" },
-            { label: "企業物価指数で比べると", value: "約58万円", note: "明治34年と2025年の指数で約1,950倍" },
-            { label: "初任給で比べると", value: "約620万〜800万円", note: "小学校教員の初任給を、1900年ごろと2026年1月（愛媛県）で比べた金額", highlight: true },
+            { label: "野口の当時の月給と比べると", value: "7.5か月分", note: "1899年の横浜海港検疫所での月給40円に対して300円。今の円への換算ではありません" },
+            { label: "企業物価指数で換算すると", value: "約58万円", note: "明治34年と2025年の指数で約1,950倍" },
+            { label: "小学校教員の初任給で換算すると", value: "約620万〜800万円", note: "小学校教員の初任給を、1900年ごろと2026年1月（愛媛県）で比べた金額", highlight: true },
           ]}
         />
         <ColumnH3>月給の計算</ColumnH3>
         <p>月給40円は、野口が横浜海港検疫所で検疫医官補をしていたときの金額です（<SourceLink href="https://www.minyu-net.com/serial/isei/isei15.html">福島民友</SourceLink>）。300円を40円で割ると、7.5になります。</p>
         <ColumnH3>企業物価指数の計算</ColumnH3>
-        <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>は、明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
+        <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>の「戦前基準指数」では、明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
         <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。私たちが買う商品やサービスの値段を、そのまま表す数字ではありません。</p>
         <ColumnH3>初任給の計算</ColumnH3>
-        <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。</p>
+        <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。地域や採用条件もそろえていません。</p>
         <p>企業物価指数で比べると約58万円、初任給で比べると約620万〜800万円です。同じ300円でも、比べる基準で金額は大きく変わります。</p>
         <p>3つは、比べる年も基準もそろっていません。どれか1つが、300円の正しい「今の価値」というわけではありません。</p>
       </section>
@@ -131,7 +132,7 @@ export default function ColumnArticle() {
         <Timeline
           items={[
             { year: "1900年", text: "血脇が高利貸しから300円を借り、野口をアメリカへ送り出します。" },
-            { year: "1915年", text: <>帰国した野口は、血脇に金時計を贈ります（<SourceLink href="https://www.minyu-net.com/serial/isei/isei22.html">福島民友</SourceLink>）。同じ年には、恩賜賞の賞金も血脇に預けました（<SourceLink href="https://www.minyu-net.com/serial/isei/isei12.html">福島民友</SourceLink>）。</> },
+            { year: "1915年", text: <>帰国した野口は、血脇に金時計を贈ります（<SourceLink href="https://www.minyu-net.com/serial/isei/isei22.html">福島民友</SourceLink>）。同じ年には、恩賜賞の賞金1,000円も血脇に預けました。血脇は野口の恩師の小林栄と相談し、野口の母や家族のための田畑の購入や、地元の学校と老人会への寄付に使うことにしました（<SourceLink href="https://www.minyu-net.com/serial/isei/isei12.html">福島民友</SourceLink>）。</> },
             { year: "1922年", text: <>アメリカを訪れた血脇に、野口はシカゴで別れるまでの38日間付き添って、世話をしました（<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学</SourceLink>）。</> },
           ]}
         />
