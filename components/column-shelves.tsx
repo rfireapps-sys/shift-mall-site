@@ -55,10 +55,11 @@ function Shelf({ id, heading, columns }: { id: string; heading: string; columns:
     return () => observer.disconnect()
   }, [update, columns.length])
 
-  // 見えている幅の8割を送る（1枚ぶんは前の画面と重なり、続きだと分かる）
+  // 1回でカード1枚ぶん（カードの幅＋間の余白）を送る
   const move = (direction: 1 | -1) => {
     const el = list.current
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" })
+    const card = el?.firstElementChild as HTMLElement | null
+    if (el && card) el.scrollBy({ left: direction * (card.offsetWidth + parseFloat(getComputedStyle(el).columnGap)), behavior: "smooth" })
   }
   const button =
     "flex size-11 items-center justify-center rounded-md border border-ink bg-card text-ink hover:text-red disabled:opacity-30 disabled:hover:text-ink"
