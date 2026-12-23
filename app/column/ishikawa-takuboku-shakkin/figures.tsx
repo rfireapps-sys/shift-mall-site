@@ -9,7 +9,7 @@ export function LenderFigure() {
         <CompareCard label="宮崎郁雨" sub="函館の友人" value="150円" highlight />
         <CompareCard label="金田一京助" sub="盛岡中学の先輩" value="100円" />
       </CompareCards>
-      <FigureNote>池田功の講演録、ダ・ヴィンチWebをもとに作りました。</FigureNote>
+      <FigureNote><NoteLink href="https://meiji.repo.nii.ac.jp/record/14182/files/toshokankiyo_17_199.pdf">池田功の講演録</NoteLink>、<NoteLink href="https://ddnavi.com/article/d729001/a/">ダ・ヴィンチWeb</NoteLink>をもとに作りました。</FigureNote>
     </Figure>
   )
 }
@@ -20,14 +20,22 @@ export function AprilFigure() {
     <Figure caption="図2　1909年4月〜5月の日記">
       <Timeline
         items={[
-          { year: "4月7日", text: "前借の残りは、5円札1枚。" },
-          { year: "4月11日", text: "娘の京子の小遣いが20銭しかないと言われ、社から少し多めに前借。" },
+          { year: "4月7日", text: "手元にあるのは、前借りしたお金の残りの5円札1枚。" },
+          { year: "4月11日", text: "娘の京子の小遣いが20銭しかないと言われ、会社から少し多めに前借り。" },
           { year: "4月20日", text: "肩掛を質に入れて60銭。" },
-          { year: "4月25日", text: "月給日。受け取ったのは現金7円と、18円の前借証。" },
-          { year: "5月1日", text: "25円を前借。" },
+          { year: "4月25日", text: "月給日。受け取ったのは現金7円と、前借り18円分の証書。" },
+          { year: "5月1日", text: "25円を前借り。" },
         ]}
       />
-      <FigureNote>翻刻サイト「啄木日記」のローマ字日記をもとに、短くまとめました。</FigureNote>
+      <FigureNote><NoteLink href="https://takubokudiary.higoyomi.com/m42romaji.htm">翻刻サイト「啄木日記」のローマ字日記</NoteLink>をもとに、短くまとめました。</FigureNote>
     </Figure>
+  )
+}
+
+function NoteLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:text-red">
+      {children}
+    </a>
   )
 }
