@@ -18,10 +18,10 @@ export function ColumnSection() {
           <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">コラム</h2>
         </Reveal>
 
-        {/* スマホは縦に積むと長くなるので横に送る。md以上は3列 */}
-        <ul className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+        {/* 縦に積むと長くなるので横に送る。lg以上は3列（タブレットで3列にすると、題名が切れて日付が折り返す。2026/12/23） */}
+        <ul className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0">
           {columns.slice(0, 3).map((c) => (
-            <li key={c.slug} className="w-[72%] shrink-0 snap-start md:w-auto">
+            <li key={c.slug} className="w-[72%] shrink-0 snap-start sm:w-64 lg:w-auto">
               <ColumnCard column={c} />
             </li>
           ))}
