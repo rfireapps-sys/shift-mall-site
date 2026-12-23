@@ -8,6 +8,8 @@
 // 2026/12/22、GPTの4回目のレビューを受けて、「大半」への言い換え・冒頭・初任給の比較（2026年1月の値）・月給の出典を直した（ユーザー指示）。
 // 神風楼は資料で「料亭」と「貸座敷」が食い違うので、店の種類は書かない。「翌日」も裏が取れないので入れない。
 // 2026/12/23、GPTの6回目のレビューを受けて、引用の出典（同窓会報は『血脇守之助傳』の文として引いていない）・3つの比較の表し方・戦前基準指数・賞金の使い道などを直した（ユーザー指示）。
+// 2026/12/23、GPTの再レビューを受けて、引用の出典を『婦人之友』の寄稿に直した（401号の2ページ目の「再び血脇先生の著によると」の「著」は、1ページ目の寄稿を指す。原誌は未確認なので「再引用」と書く。ユーザー指示）。
+// 賞金を血脇に預けた記述は、GPTは確認できないとしたが、福島民友「血脇守之助（３）」の本文にあることを確かめたので残した。
 // 新しい資料が見つかったら見直す。
 import type { Metadata } from "next"
 import { LegalLayout } from "@/components/legal-layout"
@@ -50,6 +52,9 @@ const sourceGroups = [
   { label: "愛媛県教育委員会「勤務条件/待遇」（令和8年1月1日現在の初任給）", href: "https://ehime-education.jp/conditions/" },
   { label: "内閣府 野口英世アフリカ賞の年表", href: "https://www.cao.go.jp/noguchisho/about/chronological.html" },
   ] },
+  { title: "論文", items: [
+  { label: "中村澄夫「野口英世の横浜海港検疫所赴任の時期を特定」『日本医史学雑誌』52巻3号、2006年（月給40円を記した野口の手紙）", href: "https://noguchihideyo-yokohama.org/wp-content/uploads/2022/07/sumio-nakamura-nippon-ishigaku-zassi-2006-523-465-467.pdf" },
+  ] },
   { title: "新聞の連載", items: [
   { label: "福島民友の連載「血脇守之助（３）」", href: "https://www.minyu-net.com/serial/isei/isei12.html" },
   { label: "福島民友の連載「北里柴三郎（２）」", href: "https://www.minyu-net.com/serial/isei/isei15.html" },
@@ -71,7 +76,12 @@ export default function ColumnArticle() {
     <LegalLayout
       title={c.title}
       brandHeader
-      beforeTitle={columnBeforeTitle(c)}
+      beforeTitle={
+        <>
+          {columnBeforeTitle(c)}
+          <p className="text-sm font-bold text-red">物語から始めるお金の話 #01</p>
+        </>
+      }
       afterTitle={columnAfterTitle(c)}
       articleClassName={columnArticleClass}
     >
@@ -84,7 +94,7 @@ export default function ColumnArticle() {
       <section className="space-y-4">
         <ColumnH2 id="utage">渡米費の大半を使ってしまった</ColumnH2>
         <p>最初の渡米費として用意されたのは、300円でした。<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学の資料</SourceLink>によると、血脇のつてで用立ててもらったお金です。血脇は、野口が上京してから、暮らしと勉強を支えてきた人でした。</p>
-        <p>送別の宴でその大半を使ったことは伝わっていますが、いくら使い、いくら残ったのかまでは、資料から分かりません。</p>
+        <p>宴でいくら使い、いくら残ったのかまでは、資料から分かりません。</p>
         <TravelMoneyFigure />
       </section>
 
@@ -92,8 +102,8 @@ export default function ColumnArticle() {
         <ColumnH2 id="koriga">血脇が頼ったのは、高利貸しだった</ColumnH2>
         <p>出航が迫るなか、血脇は高利貸しから、新たに300円を借りて渡航費に充てました。高利貸しとは、高い利息でお金を貸す業者のことです。</p>
         <p>血脇は後年、このときの借金について、こう振り返っています。</p>
-        <Quote source={<>血脇守之助の回想（<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>に引用）</>}>
-          「生れて始めて高利貸から三百圓の借金をして彼の渡米費にした」
+        <Quote source={<>血脇守之助「子供のための新偉人傳 野口英世」（『婦人之友』1937年9月号）。<SourceLink href="https://tdc-alumni.jp/2015/11/02/academia/tdca_120th_anniversary/401_yokohama_quarantine_station/2/">東京歯科大学同窓会報401号</SourceLink>から再引用</>}>
+          「……生れて始めて高利貸から三百圓の借金をして彼の渡米費にした」
         </Quote>
         <p>いまの言葉にすると、「生まれて初めて高利貸しから300円を借りて、野口の渡米費にした」という意味です。</p>
         <p>1900年12月5日。野口は横浜から、亜米利加丸に乗りました。出航の日、血脇が甲板で切符を手渡したと伝えられています。</p>
@@ -121,7 +131,7 @@ export default function ColumnArticle() {
         <p><SourceLink href="https://www.boj.or.jp/about/education/oshiete/history/j12.htm">日本銀行の企業物価指数</SourceLink>の「戦前基準指数」では、明治34年（1901年）が0.469、2025年が912.9で、約1,950倍です。300円にかけると、約58万円になります。1900年の指数は表にないので、1年あとの値を使いました。</p>
         <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。私たちが買う商品やサービスの値段を、そのまま表す数字ではありません。</p>
         <ColumnH3>初任給の計算</ColumnH3>
-        <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。地域や採用条件もそろえていません。</p>
+        <p>1900年ごろの小学校教員の初任給は、<SourceLink href="https://lib.city.niihama.lg.jp/wp-content/uploads/2024/01/59eeb11f67108dd290d7abbce4b38541.pdf">月10〜13円</SourceLink>でした。300円は、その23〜30か月分です。<SourceLink href="https://ehime-education.jp/conditions/">2026年1月時点の愛媛県の小学校教員の初任給</SourceLink>（大卒で月267,045円、手当は別）にあてはめると、約620万〜800万円になります。初任給の何か月分かをそろえた比較で、買えるモノの量が同じという意味ではありません。地域や学歴などの条件もそろえていません。</p>
         <p>企業物価指数で比べると約58万円、初任給で比べると約620万〜800万円です。同じ300円でも、比べる基準で金額は大きく変わります。</p>
         <p>3つは、比べる年も基準もそろっていません。どれか1つが、300円の正しい「今の価値」というわけではありません。</p>
       </section>
@@ -132,7 +142,7 @@ export default function ColumnArticle() {
         <Timeline
           items={[
             { year: "1900年", text: "血脇が高利貸しから300円を借り、野口をアメリカへ送り出します。" },
-            { year: "1915年", text: <>帰国した野口は、血脇に金時計を贈ります（<SourceLink href="https://www.minyu-net.com/serial/isei/isei22.html">福島民友</SourceLink>）。同じ年には、恩賜賞の賞金1,000円も血脇に預けました。血脇は野口の恩師の小林栄と相談し、野口の母や家族のための田畑の購入や、地元の学校と老人会への寄付に使うことにしました（<SourceLink href="https://www.minyu-net.com/serial/isei/isei12.html">福島民友</SourceLink>）。</> },
+            { year: "1915年", text: <>帰国した野口は、血脇に金時計を贈ります（<SourceLink href="https://www.minyu-net.com/serial/isei/isei22.html">福島民友</SourceLink>）。同じ年、野口は帝国学士院の恩賜賞を受け、賞金1,000円を血脇に預けました。血脇は野口の恩師の小林栄と相談し、野口の母や家族のための田畑の購入や、地元の学校と老人会への寄付に使うことにしました（<SourceLink href="https://www.minyu-net.com/serial/isei/isei12.html">福島民友</SourceLink>）。</> },
             { year: "1922年", text: <>アメリカを訪れた血脇に、野口はシカゴで別れるまでの38日間付き添って、世話をしました（<SourceLink href="https://www.tdc.ac.jp/noguchi/life.html">東京歯科大学</SourceLink>）。</> },
           ]}
         />
