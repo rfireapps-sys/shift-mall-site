@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 }
 
 // 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月15日版）。
+// 2026/12/22: AdSense の導入で、11 の追記と 14 を、運営者の了承を得てサイトで先に入れた。アプリ側の正式版への反映が要る。
 // 文言を勝手に変えないこと。変更するときは運営者に確認する。
 // 2026/10/5: 運営者の指示で、サイトの用語にそろえて「仮想」を「空想」に統一した。
 const externalServices = [
@@ -43,7 +44,7 @@ const externalServices = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月15日">
+    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月22日">
       <p className="text-muted-foreground">運営者: {siteConfig.tradeName}</p>
 
       <LegalSection heading="1. 運営者">
@@ -138,7 +139,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="11. 公式サイトのアクセス解析">
         <p>
-          公式サイト(https://shift-mall.com)では、アクセス状況を把握して改善に役立てるため、Cloudflare, Inc.のWeb Analyticsを利用しています。閲覧したページ、参照元、国や地域、ブラウザや端末の種類などの統計情報が、Cloudflare社で収集・集計されます。Cookieは使用せず、個々の訪問者を追跡・特定する情報は取得しません(Cloudflare社の説明による)。取り扱いの詳細は、Cloudflare社のプライバシーポリシーをご確認ください。
+          公式サイト(https://shift-mall.com)では、アクセス状況を把握して改善に役立てるため、Cloudflare, Inc.のWeb Analyticsを利用しています。閲覧したページ、参照元、国や地域、ブラウザや端末の種類などの統計情報が、Cloudflare社で収集・集計されます。このアクセス解析ではCookieを使用せず、個々の訪問者を追跡・特定する情報は取得しません(Cloudflare社の説明による)。取り扱いの詳細は、Cloudflare社のプライバシーポリシーをご確認ください。
         </p>
       </LegalSection>
 
@@ -161,6 +162,42 @@ export default function PrivacyPage() {
         </p>
         <p>
           リンクを開くと、そのリンクのURLがリンク先のサイトに送られます。それ以外に、アプリに入力した内容がリンク先に送られることはありません。リンク先のサイトでの情報の取り扱いは、各サイトのプライバシーポリシーをご確認ください。
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="14. 公式サイトの広告">
+        <p>
+          公式サイトでは、Google LLCの広告配信サービス「Google AdSense」を利用します。Googleなどの第三者配信事業者は、Cookieを使い、お客様がこのサイトや他のサイトに過去にアクセスした情報をもとに広告を配信します。このとき、閲覧したページのURL、IPアドレス、Cookieの識別子、ブラウザや端末の情報などが、お使いのブラウザからGoogleなどに送信されます。
+        </p>
+        <p>
+          パーソナライズされた広告は、
+          <a
+            href="https://www.google.com/settings/ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Googleの広告設定
+          </a>
+          で無効にできます。第三者配信事業者のCookieは、
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            aboutads.info
+          </a>
+          でも無効にできます。Googleでの情報の取り扱いは、
+          <a
+            href="https://policies.google.com/technologies/partner-sites?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Googleの説明ページ
+          </a>
+          をご確認ください。
         </p>
       </LegalSection>
     </LegalLayout>

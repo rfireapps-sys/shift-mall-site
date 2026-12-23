@@ -74,6 +74,13 @@ export default function RootLayout({
   return (
     <html lang="ja" className={`light bg-background ${bizHeading.variable} ${bizBody.variable}`}>
       <body className="font-sans antialiased">
+        {/* AdSense（2026/12/22）。async の script は React が <head> に移す。
+            広告の出し方は AdSense の管理画面側で決まる。public/ads.txt と同じ発行者ID。 */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3114705064801644"
+          crossOrigin="anonymous"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
