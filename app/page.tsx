@@ -6,6 +6,7 @@ import { WhySection } from "@/components/why-section"
 import { ShindanBanner } from "@/components/shindan-banner"
 import { RegipitaBanner } from "@/components/regipita-banner"
 import { PreregisterSection } from "@/components/preregister-section"
+import { ColumnSection } from "@/components/column-section"
 import { NewsSection } from "@/components/news-section"
 import { HowItWorks } from "@/components/how-it-works"
 import { GetApp } from "@/components/get-app"
@@ -24,6 +25,7 @@ export default function HomePage() {
         <WhySection />
         <ShindanBanner />
         <RegipitaBanner />
+        <ColumnSection />
         <NewsSection />
         <PreregisterSection />
         <GetApp />
