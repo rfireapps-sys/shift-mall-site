@@ -7,6 +7,7 @@ import { type Column, formatDate } from "@/lib/columns"
 import { CategoryBadge, columnThumbnailSrc } from "@/components/column-card-parts"
 import { OtherColumns } from "@/components/other-columns"
 import { ShindanBanner } from "@/components/shindan-banner"
+import { MarkColumnRead } from "@/components/mark-column-read"
 
 // 一覧ページなど、これまでどおり column-parts から読めるようにしておく
 export { CategoryBadge, columnThumbnailSrc }
@@ -68,6 +69,7 @@ export function columnBeforeTitle(column: Column) {
 export function columnAfterTitle(column: Column) {
   return (
     <>
+      <MarkColumnRead slug={column.slug} />
       <p className="text-sm text-muted-foreground">
         公開日: <time dateTime={column.publishedAt}>{formatDate(column.publishedAt)}</time>
       </p>
