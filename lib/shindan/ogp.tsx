@@ -11,22 +11,13 @@ import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { MOTIF_VIEWBOX, motifs } from "./motifs"
+import { loadGoogleFont } from "@/lib/google-font"
 
 const RED = "#B90101"
 const INK = "#111418"
 const BG = "#f4f5f7"
 
 export const ogpSize = { width: 1200, height: 630 }
-
-// 使う文字だけを Google Fonts から読む（lib/column-thumbnail.tsx の loadFont と同じ考え方）
-async function loadFont(family: string, weight: number, text: string) {
-  const css = await (
-    await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`)
-  ).text()
-  const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1]
-  if (!url) throw new Error(`${family} を読み込めなかった`)
-  return (await fetch(url)).arrayBuffer()
-}
 
 function Dashed() {
   return <div style={{ display: "flex", width: "100%", borderTop: `3px dashed ${INK}` }} />
@@ -46,8 +37,8 @@ export async function shindanOgp({ slug, group, person }: { slug?: string; group
   const headingText = `休み方でバレるお金の使い方診断${groupLine}${name}タイプ`
   const monoText = "シフトモールお金の使い方診断あなたはshift-mall.com/shindan"
   const fonts = [
-    { name: "BIZ UDPGothic", data: await loadFont("BIZ UDPGothic", 700, headingText), weight: 700 as const, style: "normal" as const },
-    { name: "BIZ UDGothic", data: await loadFont("BIZ UDGothic", 700, monoText), weight: 700 as const, style: "normal" as const },
+    { name: "BIZ UDPGothic", data: await loadGoogleFont("BIZ UDPGothic", 700, headingText), weight: 700 as const, style: "normal" as const },
+    { name: "BIZ UDGothic", data: await loadGoogleFont("BIZ UDGothic", 700, monoText), weight: 700 as const, style: "normal" as const },
   ]
 
   return new ImageResponse(

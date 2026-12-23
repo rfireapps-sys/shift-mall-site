@@ -19,6 +19,7 @@
 import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
+import { loadGoogleFont } from "@/lib/google-font"
 
 const RED = "#B90101"
 const INK = "#111418"
@@ -35,17 +36,6 @@ export type ColumnThumbnailProps = {
   points?: { text: string; highlight?: boolean }[]
   // 背景の写真（public からのパス。例："images/column/night-street.jpg"）。あれば写真を全面に敷き、文字は白い箱に乗せる
   background?: string
-}
-
-// 日本語の太字が細く出ないよう、サイトの書体（BIZ UDPGothic Bold）を、使う文字だけGoogle Fontsから読み込む
-// （Vercelの next/og の例 loadGoogleFont と同じ考え方）。
-async function loadFont(text: string) {
-  const css = await (
-    await fetch(`https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@700&text=${encodeURIComponent(text)}`)
-  ).text()
-  const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1]
-  if (!url) throw new Error("BIZ UDPGothic を読み込めなかった")
-  return (await fetch(url)).arrayBuffer()
 }
 
 function Point({ text, highlight = false }: { text: string; highlight?: boolean }) {
@@ -72,7 +62,7 @@ function Point({ text, highlight = false }: { text: string; highlight?: boolean 
 export async function columnThumbnail({ category, titleLines, points = [], background }: ColumnThumbnailProps) {
   const logo = await readFile(join(process.cwd(), "public", "logo.png"))
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
-  const font = await loadFont(["コラム", category, ...titleLines, ...points.map((p) => p.text)].join(""))
+  const font = await loadGoogleFont("BIZ UDPGothic", 700, ["コラム", category, ...titleLines, ...points.map((p) => p.text)].join(""))
   const fonts = [{ name: "BIZ UDPGothic", data: font, weight: 700 as const, style: "normal" as const }]
   if (background) {
     const bg = await readFile(join(process.cwd(), "public", background))
@@ -175,7 +165,7 @@ export async function columnNumberThumbnail({
 }) {
   const logo = await readFile(join(process.cwd(), "public", "logo.png"))
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`
-  const font = await loadFont(["コラム", category, label ?? "", lead, number, question, ...side].join(""))
+  const font = await loadGoogleFont("BIZ UDPGothic", 700, ["コラム", category, label ?? "", lead, number, question, ...side].join(""))
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: "#FFFFFF", color: INK, fontFamily: "BIZ UDPGothic" }}>
