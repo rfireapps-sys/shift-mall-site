@@ -15,6 +15,14 @@ export type Column = {
 
 export const columns: Column[] = [
   {
+    slug: "ishikawa-takuboku-shakkin",
+    title: "月給25円で借金1,372円。石川啄木が書き残した借金は、今ならいくら？",
+    description:
+      "石川啄木が自分で書いた「借金メモ」の合計は1,372円で、月給25円の約55か月分にあたります。誰から借りたのか、日記に残る前借や質屋の話、今の金額への換算を、講演録や日記の翻刻などからまとめました。",
+    category: "お金の話",
+    publishedAt: "2026-12-25",
+  },
+  {
     slug: "baito-gensen-choshuhyo",
     title: "バイトの源泉徴収票はいつもらえる？ 掛け持ち・辞めた後・もらえないとき",
     description:
