@@ -28,7 +28,7 @@ export const columns: Column[] = [
     description:
       "バイトの源泉徴収票は翌年の1月31日までに勤め先からもらいます。年の途中で辞めた人は辞めた日から1か月以内です。掛け持ちの場合や、もらえないときの手続きを、国税庁などの資料をもとにまとめました。",
     category: "税金",
-    publishedAt: "2026-12-25",
+    publishedAt: "2026-12-23",
   },
   {
     slug: "noguchi-hideyo-shakkin",
