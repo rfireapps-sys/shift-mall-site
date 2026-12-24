@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 // 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月15日版）。
 // 2026/12/22: AdSense の導入で、11 の追記と 14 を、運営者の了承を得てサイトで先に入れた。アプリ側の正式版への反映が要る。
+// 2026/12/25: 14 に、第三者配信事業者・広告ネットワークの案内とリンクを、運営者の了承を得て足した。これもアプリ側の正式版への反映が要る。
 // 文言を勝手に変えないこと。変更するときは運営者に確認する。
 // 2026/10/5: 運営者の指示で、サイトの用語にそろえて「仮想」を「空想」に統一した。
 const externalServices = [
@@ -44,7 +45,7 @@ const externalServices = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月22日">
+    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月25日">
       <p className="text-muted-foreground">運営者: {siteConfig.tradeName}</p>
 
       <LegalSection heading="1. 運営者">
@@ -198,6 +199,18 @@ export default function PrivacyPage() {
             Googleの説明ページ
           </a>
           をご確認ください。
+        </p>
+        <p>
+          また、Google以外の第三者配信事業者や広告ネットワークの広告が、サイトに表示されることがあります。主な事業者とそのプライバシーポリシーは、
+          <a
+            href="https://support.google.com/adsense/answer/9012903?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Googleの広告技術パートナーの一覧
+          </a>
+          で確認できます。
         </p>
       </LegalSection>
     </LegalLayout>
