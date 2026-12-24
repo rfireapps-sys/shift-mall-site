@@ -3,7 +3,7 @@
 // コラム一覧の棚（2026/12/23、ユーザーが「3段に並べる」を選んだ。イメージはYouTubeのチャンネルのホーム）。
 // 段は「人気」「新着」「あなたにおすすめ」。どの段も横にスクロールする。
 // カードを並べる型は、design-references の web-mihoncho-3 PART4-02（p.122-123「情報の価値の優劣がなく、探しやすい」）。
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FocusEvent } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { type Column } from "@/lib/columns"
 import { ColumnCard } from "@/components/column-card-parts"
@@ -61,6 +61,14 @@ function Shelf({ id, heading, columns }: { id: string; heading: string; columns:
     const card = el?.firstElementChild as HTMLElement | null
     if (el && card) el.scrollBy({ left: direction * (card.offsetWidth + parseFloat(getComputedStyle(el).columnGap)), behavior: "smooth" })
   }
+  // キーボードで端の欠けたカードに移ったときは、そのカードを左端まで送る。
+  // 欠けた分だけ送ると、snap で元の位置に戻る
+  const showWholeCard = (e: FocusEvent<HTMLLIElement>) => {
+    const card = e.currentTarget
+    if (!e.target.matches(":focus-visible") || !list.current) return
+    if (card.getBoundingClientRect().right > list.current.getBoundingClientRect().right)
+      card.scrollIntoView({ block: "nearest", inline: "start" })
+  }
   const button =
     "flex size-11 items-center justify-center rounded-md border border-ink bg-card text-ink hover:text-red disabled:opacity-30 disabled:hover:text-ink"
 
@@ -83,9 +91,9 @@ function Shelf({ id, heading, columns }: { id: string; heading: string; columns:
         )}
       </div>
       {/* 次のカードが少し見える幅にして、横に続くことが分かるようにする。スマホは画面の端まで流す */}
-      <ul ref={list} onScroll={update} className="-mx-6 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-3">
+      <ul ref={list} onScroll={update} className="-mx-6 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pt-1 pb-3">
         {columns.map((c) => (
-          <li key={c.slug} className="w-[72%] shrink-0 snap-start sm:w-64">
+          <li key={c.slug} className="w-[72%] shrink-0 snap-start sm:w-64" onFocus={showWholeCard}>
             <ColumnCard column={c} />
           </li>
         ))}

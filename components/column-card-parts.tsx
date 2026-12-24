@@ -20,7 +20,7 @@ export function CategoryBadge({ children }: { children: ReactNode }) {
 // サムネ・題名・分類・日付のカード。一覧の棚と、トップのコラム欄で使う
 export function ColumnCard({ column }: { column: Column }) {
   return (
-    <Link href={`/column/${column.slug}`} className="group flex h-full flex-col gap-2">
+    <Link href={`/column/${column.slug}`} className="group flex h-full flex-col gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={columnThumbnailSrc(column.slug)}
@@ -29,7 +29,7 @@ export function ColumnCard({ column }: { column: Column }) {
         alt=""
         className="h-auto w-full rounded-md border border-ink"
       />
-      <p className="line-clamp-3 font-heading text-base font-bold text-foreground group-hover:text-red">{column.title}</p>
+      <h3 className="line-clamp-3 font-heading text-base font-bold text-foreground group-hover:text-red">{column.title}</h3>
       <div className="mt-auto flex flex-wrap items-center gap-2">
         <CategoryBadge>{column.category}</CategoryBadge>
         <time dateTime={column.publishedAt} className="text-sm text-muted-foreground">
