@@ -179,7 +179,7 @@ export async function columnNumberThumbnail({
           <div style={{ display: "flex", flexDirection: "column" }}>
             {label && <div style={{ display: "flex", fontSize: 44, lineHeight: 1.2 }}>{label}</div>}
             <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{lead}</div>
-            <div style={{ display: "flex", fontSize: label ? 200 : 220, lineHeight: 1.1, color: RED }}>{number}</div>
+            <div style={{ display: "flex", fontSize: number.length > 4 ? 170 : label ? 200 : 220, lineHeight: 1.1, color: RED }}>{number}</div>
             <div style={{ display: "flex", fontSize: 72, lineHeight: 1.2 }}>{question}</div>
           </div>
         </div>
