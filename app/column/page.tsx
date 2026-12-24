@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 }
 
 export default async function ColumnListPage() {
-  // 閲覧数はビルドのときに取る。取れないときは「人気」の段を出さない
+  // 閲覧数はビルドのときに取る。取れないときは、公開が古い順で「人気」の段を出す（2026/12/25、ユーザー指示）
   const views = await getColumnViews()
-  const popular = views?.size ? [...columns].sort((a, b) => (views.get(b.slug) ?? 0) - (views.get(a.slug) ?? 0)) : null
+  const popular = views?.size ? [...columns].sort((a, b) => (views.get(b.slug) ?? 0) - (views.get(a.slug) ?? 0)) : [...columns].reverse()
 
   return (
     <LegalLayout
