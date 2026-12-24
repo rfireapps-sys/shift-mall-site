@@ -6,7 +6,7 @@
 //   CF_ANALYTICS_API_TOKEN     … 読み取り専用のAPIトークン（Account Analytics: Read）
 //   CF_ACCOUNT_ID              … CloudflareのアカウントID
 //   CF_WEB_ANALYTICS_SITE_TAG  … Web Analytics のサイトのタグ（shift-mall.com）
-// どれかがない、APIが失敗した、項目の名前が違った、のどれでも null を返し、呼ぶ側は新着順にする（ビルドは止めない）。
+// どれかがない、APIが失敗した、項目の名前が違った、のどれでも null を返し、呼ぶ側は公開が古い順にする（ビルドは止めない）。
 //
 // クエリの形（rumPageloadEventsAdaptiveGroups・siteTag・requestPath）は、公式ドキュメントでは確かめられず、
 // 第三者の例（2023年）をもとにしている。トークンを置いた後のビルドのログで、警告が出ていないかを確かめる。
@@ -57,7 +57,7 @@ async function fetchColumnViews(): Promise<Map<string, number> | null> {
     })
     const json = await res.json()
     if (!res.ok || json.errors?.length) {
-      console.warn("[column-views] 閲覧数を取れなかったので、新着順にします:", res.status, JSON.stringify(json.errors ?? json))
+      console.warn("[column-views] 閲覧数を取れなかったので、古い順にします:", res.status, JSON.stringify(json.errors ?? json))
       return null
     }
     const rows: Row[] = json.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups ?? []
@@ -71,7 +71,7 @@ async function fetchColumnViews(): Promise<Map<string, number> | null> {
     console.log(`[column-views] ${views.size}本の閲覧数を取りました（直近${DAYS}日）`)
     return views
   } catch (e) {
-    console.warn("[column-views] 閲覧数を取れなかったので、新着順にします:", e)
+    console.warn("[column-views] 閲覧数を取れなかったので、古い順にします:", e)
     return null
   }
 }

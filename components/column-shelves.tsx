@@ -9,32 +9,28 @@ import { type Column } from "@/lib/columns"
 import { ColumnCard } from "@/components/column-card-parts"
 import { readSlugsSnapshot, subscribeReadSlugs } from "@/lib/column-history"
 
-// 「あなたにおすすめ」を出し始める記事の数（Claudeの判断。根拠はない）
-const RECOMMEND_MIN = 8
-
-export function ColumnShelves({ columns, popular }: { columns: Column[]; popular: Column[] | null }) {
+export function ColumnShelves({ columns, popular }: { columns: Column[]; popular: Column[] }) {
   const read = useSyncExternalStore(subscribeReadSlugs, readSlugsSnapshot, () => "")
   const recommended = useMemo(() => recommend(columns, read.split(",").filter(Boolean)), [columns, read])
 
   return (
     <div className="space-y-12">
-      {popular && <Shelf id="popular" heading="人気のコラム" columns={popular} />}
+      {/* 3段とも、記事が少なくても最初から出す（2026/12/25、ユーザー指示。人が見にくるサイトに見せるため） */}
+      <Shelf id="popular" heading="人気のコラム" columns={popular} />
       <Shelf id="new" heading="新着コラム" columns={columns} />
-      {/* 記事が少ないうちは、新着と同じ記事が二度並ぶので出さない（2026/12/23） */}
-      {columns.length >= RECOMMEND_MIN && recommended.length > 0 && <Shelf id="recommended" heading="あなたにおすすめ" columns={recommended} />}
+      <Shelf id="recommended" heading="あなたにおすすめ" columns={recommended} />
     </div>
   )
 }
 
-// まだ読んでいない記事を、よく読んでいる分類の順に並べる。同じなら新しい順（columns は新しい順）。
-// 何も読んでいない人には出さない（新着と同じ並びになるため）
+// まだ読んでいない記事を先に、よく読んでいる分類の順に並べる。
+// 何も読んでいない人には、新着と先頭がずれるように2本ずらした順で出す
 function recommend(columns: Column[], read: string[]): Column[] {
   const counts = new Map<string, number>()
   for (const c of columns) if (read.includes(c.slug)) counts.set(c.category, (counts.get(c.category) ?? 0) + 1)
-  if (counts.size === 0) return []
-  return columns
-    .filter((c) => !read.includes(c.slug))
-    .sort((a, b) => (counts.get(b.category) ?? 0) - (counts.get(a.category) ?? 0))
+  return [...columns.slice(2), ...columns.slice(0, 2)].sort(
+    (a, b) => Number(read.includes(a.slug)) - Number(read.includes(b.slug)) || (counts.get(b.category) ?? 0) - (counts.get(a.category) ?? 0),
+  )
 }
 
 function Shelf({ id, heading, columns }: { id: string; heading: string; columns: Column[] }) {
