@@ -120,7 +120,7 @@ export default function ColumnArticle() {
         <Quote source={<>石川啄木の日記。<SourceLink href={ROMAJI}>翻刻サイト「啄木日記」</SourceLink>から</>}>
           「前借は首尾よく行って二十五円借りた。今月はこれでもう取る所がない。」
         </Quote>
-        <p>啄木は、このお金を下宿代にあてるか、質に入れた時計を受け戻すかで迷いました。そして、浅草へ出かけています。</p>
+        <p>啄木は、このお金を下宿代にあてるか、友人の並木から借りて質に入れた時計を受け戻すかで迷いました。そして、浅草へ出かけています。</p>
       </section>
 
       <section className="space-y-4">
