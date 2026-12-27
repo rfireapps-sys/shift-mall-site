@@ -8,6 +8,7 @@ import type { Metadata } from "next"
 import { LegalLayout } from "@/components/legal-layout"
 import {
   ColumnH2,
+  ColumnH3,
   EndCta,
   Em,
   Quote,
@@ -38,38 +39,39 @@ const NIKKIN = "https://www.nikkinonline.com/article/361483"
 const DAVINCI = "https://ddnavi.com/article/d729001/a/"
 const WIKI = "https://ja.wikipedia.org/wiki/%E7%9F%B3%E5%B7%9D%E5%95%84%E6%9C%A8"
 const BOJ = "https://www.stat-search.boj.or.jp/"
+const NDL = "https://ndlsearch.ndl.go.jp/books/R100000002-I000000951764"
 const AOZORA = "https://www.aozora.gr.jp/cards/000153/card816.html"
 
 const sourceGroups = [
   { title: "大学・自治体・公的な団体の資料", items: [
-  { label: "池田功「没後100年 啄木の魅力」（明治大学図書館紀要）", href: IKEDA },
-  { label: "『函館市史』通説編4", href: HAKODATE_SHISHI },
-  { label: "函館市文化・スポーツ振興財団 人物伝「石川啄木」", href: ZAIDAN_TAKUBOKU },
-  { label: "同「宮崎郁雨」", href: ZAIDAN_IKUU },
-  { label: "日本銀行 時系列統計データ（企業物価指数の戦前基準指数）", href: BOJ },
+  { label: "池田功「没後100年 啄木の魅力」（明治大学図書館紀要）：合計1,372円、金田一の100円と言葉、親族の分", href: IKEDA },
+  { label: "『函館市史』通説編4：日記の寄贈", href: HAKODATE_SHISHI },
+  { label: "函館市文化・スポーツ振興財団 人物伝「石川啄木」：亡くなった日と病名", href: ZAIDAN_TAKUBOKU },
+  { label: "同「宮崎郁雨」：郁雨の経歴", href: ZAIDAN_IKUU },
+  { label: "日本銀行 時系列統計データ（企業物価指数の戦前基準指数）：今の金額への換算", href: BOJ },
   ] },
   { title: "啄木の日記と歌（翻刻・電子テキスト）", items: [
-  { label: "翻刻サイト「啄木日記」明治42年ローマ字日記", href: ROMAJI },
-  { label: "同 明治42年当用日記", href: TOUYOU },
-  { label: "青空文庫『一握の砂』", href: AOZORA },
+  { label: "翻刻サイト「啄木日記」明治42年ローマ字日記：前借り、質屋、月給日の7円", href: ROMAJI },
+  { label: "同 明治42年当用日記：朝日新聞社の給料の条件", href: TOUYOU },
+  { label: "青空文庫『一握の砂』：引用した一首", href: AOZORA },
+  ] },
+  { title: "借金メモについての文章（本文はこの記事では未確認）", items: [
+  { label: "国立国会図書館サーチ：宮崎郁雨「啄木の借金メモ」を収める本の書誌と目次", href: NDL },
   ] },
   { title: "新聞・雑誌・ウェブの記事", items: [
-  { label: "ニッキン「ニッキン抄」（借り先の人数）", href: NIKKIN },
-  { label: "ダ・ヴィンチWeb（借金メモの件数と時期）", href: DAVINCI },
-  { label: "Wikipedia「石川啄木」（メモの中身と公表の経緯）", href: WIKI },
+  { label: "ニッキン「ニッキン抄」：借り先の人数", href: NIKKIN },
+  { label: "ダ・ヴィンチWeb：借金メモの件数と時期", href: DAVINCI },
+  { label: "Wikipedia「石川啄木」：メモの中身（ツケや支払いの遅れ）、50銭の端数、公表の経緯", href: WIKI },
   ] },
 ]
 
 export default function ColumnArticle() {
   const c = findColumn(SLUG)
   const toc = [
-    { id: "memo", label: "啄木が自分で残した借金メモ" },
-    { id: "ikuu", label: "最も多く貸したのは、宮崎郁雨" },
+    { id: "memo", label: "借金メモの正体" },
     { id: "haru", label: "給料を前借りしても足りなかった春" },
-    { id: "ima", label: "1,372円は、今ならいくら？" },
-    { id: "fumitaoshi", label: "全部遊びに使って、踏み倒したの？" },
-    { id: "sonogo", label: "啄木が亡くなったあと" },
-    { id: "matome", label: "借金の記録も残した歌人" },
+    { id: "aite", label: "借金の相手と使い道" },
+    { id: "sonogo", label: "死後に残った記録" },
   ]
   return (
     <LegalLayout
@@ -85,28 +87,17 @@ export default function ColumnArticle() {
       articleClassName={columnArticleClass}
     >
       <p className="text-lg font-bold text-foreground">1909年4月、石川啄木は肩掛けを質屋に持って行き、60銭を借りました。</p>
-      <p>当時の啄木は新聞社で校正の仕事をしていて、月給は25円です。一方で、自分で書いた「借金メモ」の合計は<Em>1,372円</Em>。<Em>月給の約55か月分</Em>にあたります。</p>
+      <p>当時の啄木は新聞社で校正の仕事をしていて、月給は25円です。ところが4月25日の給料日に、手元に来た現金は<Em>7円</Em>でした。</p>
+      <p>啄木が自分で書いた「借金メモ」の合計は<Em>1,372円</Em>で、<Em>月給の約55か月分</Em>にあたります。このメモには現金で借りたお金だけでなく、<SourceLink href={WIKI}>お店のツケや支払いの遅れ</SourceLink>も含まれるとされます。亡くなった時点で返していなかった額でもありません。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
-        <ColumnH2 id="memo">啄木が自分で残した借金メモ</ColumnH2>
+        <ColumnH2 id="memo">借金メモの正体</ColumnH2>
         <p className="font-bold text-foreground">借りた相手は<Em>約60人</Em>です。</p>
         <p>これは<SourceLink href={NIKKIN}>約60人とする記事</SourceLink>にもとづく人数です。<SourceLink href={DAVINCI}>64件</SourceLink>と紹介する記事もありますが、件数と人数は別の数え方です。</p>
         <p>明治大学の池田功教授は<SourceLink href={IKEDA}>講演</SourceLink>で、実際に啄木が書いたメモとして紹介し、合計を1,372円としています。<SourceLink href={WIKI}>50銭の端数まで書く資料</SourceLink>もあります。</p>
-        <p>借りた時期は、<SourceLink href={DAVINCI}>1904年の暮れから1909年まで</SourceLink>とする記事があります。何年分もの借りを書き並べた数字で、亡くなったときに残っていた借金の額を示すものではありません。</p>
+        <p>借りた時期は、<SourceLink href={DAVINCI}>1904年の暮れから1909年まで</SourceLink>とする記事があります。何年分もの借りを書き並べた数字です。</p>
         <p>メモを書いた時期は、1909年ごろとする資料もあれば、亡くなる2年ほど前とする資料もあります。作った理由は分かっていません。</p>
-      </section>
-
-      <section className="space-y-4">
-        <ColumnH2 id="ikuu">最も多く貸したのは、宮崎郁雨</ColumnH2>
-        <p className="font-bold text-foreground">郁雨が150円、次いで<SourceLink href={IKEDA}>金田一京助が100円</SourceLink>です。</p>
-        <p>郁雨は<SourceLink href={ZAIDAN_IKUU}>函館の友人</SourceLink>で、のちに啄木の妻の妹と結婚しました。金田一は盛岡中学の先輩で、のちに言語学者になりました。</p>
-        <LenderFigure />
-        <p>池田教授によると、合計のうち450円ほど（<Em>約3分の1</Em>）は親族からの借金です。父や郁雨、妻の実家などから借りていました。</p>
-        <p>池田教授の講演録には、金田一の言葉も引かれています。</p>
-        <Quote source={<>金田一京助の言葉。<SourceLink href={IKEDA}>池田功の講演録</SourceLink>から再引用</>}>
-          「彼から返してもらおうなどという気は1回もありませんでした」
-        </Quote>
       </section>
 
       <section className="space-y-4">
@@ -124,32 +115,35 @@ export default function ColumnArticle() {
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="ima">1,372円は、今ならいくら？</ColumnH2>
-        <p className="font-bold text-foreground">企業物価指数で換算すると、<Em>約216万円</Em>です。</p>
+        <ColumnH2 id="aite">借金の相手と使い道</ColumnH2>
+        <ColumnH3>最も多く貸したのは、宮崎郁雨</ColumnH3>
+        <p className="font-bold text-foreground">郁雨が150円、次いで<SourceLink href={IKEDA}>金田一京助が100円</SourceLink>です。</p>
+        <p>郁雨は<SourceLink href={ZAIDAN_IKUU}>函館の友人</SourceLink>で、のちに啄木の妻の妹と結婚しました。金田一は盛岡中学の先輩で、のちに言語学者になりました。</p>
+        <LenderFigure />
+        <p>池田教授によると、合計のうち450円ほど（<Em>約3分の1</Em>）は親族からの借金です。父や郁雨、妻の実家などから借りていました。</p>
+        <p>池田教授の講演録には、金田一の言葉も引かれています。</p>
+        <Quote source={<>金田一京助の言葉。<SourceLink href={IKEDA}>池田功の講演録</SourceLink>から再引用</>}>
+          「彼から返してもらおうなどという気は1回もありませんでした」
+        </Quote>
+        <ColumnH3>借金は遊びに使われたのか？</ColumnH3>
+        <p className="font-bold text-foreground"><Em>遊びに使っていたのは事実ですが、全部がそうだとは言えません。</Em></p>
+        <p>日記には遊びの話のほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={WIKI}>お店のツケや支払いの遅れ</SourceLink>も含まれるとされます。</p>
+        <p>返済の全体を示す資料は見つかりませんでした。1909年6月には、下宿代を<SourceLink href={ROMAJI}>月10円ずつの分割</SourceLink>で払うことにした記録があります。全部返したとも、まったく返さなかったとも言えません。</p>
+        <ColumnH3>1,372円は、今ならいくら？</ColumnH3>
+        <p className="font-bold text-foreground">企業物価指数で換算すると、<Em>約216万円</Em>です。企業物価による参考の換算で、生活費や給料の価値を示すものではありません。</p>
         <StatCards
           items={[
             { label: "企業物価指数で換算すると", value: "約216万円", note: "1909年と2025年の戦前基準指数で約1,571倍", highlight: true },
           ]}
         />
-        <p><SourceLink href={BOJ}>企業物価指数</SourceLink>は、企業どうしで取引される商品の価格をもとにしたものです。給料の水準や、暮らしの感覚をそのまま表す数字ではありません。</p>
+        <p><SourceLink href={BOJ}>企業物価指数</SourceLink>は、企業どうしで取引される商品の価格をもとにしたものです。</p>
         <p>当時の月給とくらべると、25円を全額返済に回しても約4年7か月かかる額です。夜勤の分を足して月30円と考えても、約46か月分になります。</p>
       </section>
 
       <section className="space-y-4">
-        <ColumnH2 id="fumitaoshi">全部遊びに使って、踏み倒したの？</ColumnH2>
-        <p className="font-bold text-foreground"><Em>遊びに使っていたのは事実ですが、全部がそうだとは言えません。</Em></p>
-        <p>日記には遊びの話のほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={WIKI}>お店のツケや支払いの遅れ</SourceLink>も含まれるとされます。</p>
-        <p>返済の全体を示す資料は見つかりませんでした。1909年6月には、下宿代を<SourceLink href={ROMAJI}>月10円ずつの分割</SourceLink>で払うことにした記録があります。全部返したとも、まったく返さなかったとも言えません。</p>
-      </section>
-
-      <section className="space-y-4">
-        <ColumnH2 id="sonogo">啄木が亡くなったあと</ColumnH2>
+        <ColumnH2 id="sonogo">死後に残った記録</ColumnH2>
         <p>啄木は<SourceLink href={ZAIDAN_TAKUBOKU}>1912年4月13日、肺結核で亡くなりました</SourceLink>。満26歳でした。</p>
         <p>啄木の日記は、妻の節子の遺志で<SourceLink href={HAKODATE_SHISHI}>函館の図書館に寄贈されました</SourceLink>。借金メモは、のちに宮崎郁雨が<SourceLink href={WIKI}>世に紹介した</SourceLink>とされます。</p>
-      </section>
-
-      <section className="space-y-4">
-        <ColumnH2 id="matome">借金の記録も残した歌人</ColumnH2>
         <p>メモと日記からは、啄木が多くの人からお金を借り、前借りを重ねていたことが分かります。<Em>いくら返したのかまでは分かりません。</Em></p>
         <p>歌集『一握の砂』には、有名な一首があります。</p>
         <Quote source={<>石川啄木<SourceLink href={AOZORA}>『一握の砂』</SourceLink></>}>
@@ -181,6 +175,8 @@ export default function ColumnArticle() {
           ))}
         </details>
       </section>
+
+      <p>啄木の日記には、月給25円や手元に来た現金7円が書き残されています。今の自分の収入がいくらになりそうかは、アプリで確かめることもできます。</p>
 
       <EndCta />
     </LegalLayout>
