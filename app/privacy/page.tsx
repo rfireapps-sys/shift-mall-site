@@ -7,8 +7,7 @@ export const metadata: Metadata = {
   description: `${siteConfig.appName}のプライバシーポリシー`,
 }
 
-// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月15日版）。
-// 2026/12/22: AdSense の導入で、11 の追記と 14 を、運営者の了承を得てサイトで先に入れた。アプリ側の正式版への反映が要る。
+// 本文は、運営者から受け取った正式な文面（shift-mall-legal.pdf、プライバシーポリシーは2026年12月27日版）。
 // 文言を勝手に変えないこと。変更するときは運営者に確認する。
 // 2026/10/5: 運営者の指示で、サイトの用語にそろえて「仮想」を「空想」に統一した。
 const externalServices = [
@@ -44,7 +43,7 @@ const externalServices = [
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月22日">
+    <LegalLayout title="プライバシーポリシー" updatedAt="2026年12月27日">
       <p className="text-muted-foreground">運営者: {siteConfig.tradeName}</p>
 
       <LegalSection heading="1. 運営者">
@@ -91,7 +90,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="6. 端末のバックアップ">
         <p>
-          お使いの端末でバックアップ機能(Googleの自動バックアップ、iCloudバックアップなど)が有効な場合、アプリに入力した内容(勤務・収入の設定、カレンダーの記録、メモ、お届け先、購入履歴、欲しい物、パスコードのハッシュ値(元のパスコードには戻せない形に変換した値)など)が、お客様ご自身のGoogleアカウントまたはiCloudにバックアップされることがあります。機種変更の際に内容が引き継がれるのはこのためです。運営者がバックアップの内容を受け取ることはありません。バックアップの対象から外したい場合は、端末の設定で本アプリのバックアップをオフにしてください。
+          お使いの端末でバックアップ機能(Googleの自動バックアップ、iCloudバックアップなど)が有効な場合、アプリに入力した内容(勤務・収入の設定、カレンダーの記録、メモ、お届け先、購入履歴、欲しい物、パスコードのハッシュ値(パスコードそのものではありませんが、4桁のため、手に入れた人が元の番号を割り出せる可能性があります。ほかのサービスや端末の暗証番号とは別の番号にしてください)など)が、お客様ご自身のGoogleアカウントまたはiCloudにバックアップされることがあります。機種変更の際に内容が引き継がれるのはこのためです。運営者がバックアップの内容を受け取ることはありません。バックアップの対象から外したい場合は、端末の設定で本アプリのバックアップをオフにしてください。
         </p>
       </LegalSection>
 
@@ -198,6 +197,39 @@ export default function PrivacyPage() {
             Googleの説明ページ
           </a>
           をご確認ください。
+        </p>
+        <p>
+          また、Google以外の第三者配信事業者や広告ネットワークの広告が、サイトに表示されることがあります。主な事業者とそのプライバシーポリシーは、
+          <a
+            href="https://support.google.com/adsense/answer/9012903?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Googleの広告技術パートナーの一覧
+          </a>
+          で確認できます。
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="15. Web版(ブラウザで使う版)">
+        <p>
+          ブラウザで使うWeb版には、次の違いがあります。上の内容と異なる点は、この項の内容になります。
+        </p>
+        <p>
+          ・広告を表示せず、Google AdMob、Firebase Crashlytics、Firebase Remote Configは使いません。広告IDも使いません。
+        </p>
+        <p>
+          ・画面の表示に使う部品を読み込むため、Google LLCのサーバー(gstatic.com)に、IPアドレスなど通信に必要な情報が送られます。アプリを配信するサーバーにも、同様の情報が送られます。
+        </p>
+        <p>
+          ・欲しい物の商品ページは読み取りません。画像のURLを入力した場合は、ブラウザが画像の配信元から読み込みます。
+        </p>
+        <p>
+          ・アプリに入力した内容は、お使いのブラウザの中に保存します。2.の端末の中に保存する場合と同じく、運営者のサーバーには送信しません。6.の端末のバックアップの対象になるとは限りません。
+        </p>
+        <p>
+          ・ブラウザの設定でこのサイトのデータを削除すると、入力した内容は削除されます。長く使わない間に、ブラウザが自動で削除することもあります。削除された内容は元に戻せないため、必要に応じて、アプリのバックアップをご利用ください。
         </p>
       </LegalSection>
     </LegalLayout>
