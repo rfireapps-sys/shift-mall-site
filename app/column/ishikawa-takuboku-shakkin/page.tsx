@@ -38,7 +38,9 @@ const ZAIDAN_IKUU = "https://www.zaidan-hakodate.com/jimbutsu/07_ma/07-miyazaki.
 const NIKKIN = "https://www.nikkinonline.com/article/361483"
 const DAVINCI = "https://ddnavi.com/article/d729001/a/"
 const WIKI = "https://ja.wikipedia.org/wiki/%E7%9F%B3%E5%B7%9D%E5%95%84%E6%9C%A8"
-const BOJ = "https://www.stat-search.boj.or.jp/"
+const BOJ_API = "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=jp&db=PR01&code=PRCG_28Z0000000"
+const BOJ_1909 = `${BOJ_API}&startDate=190901&endDate=190912`
+const BOJ_2025 = `${BOJ_API}&startDate=202501&endDate=202512`
 const NDL = "https://ndlsearch.ndl.go.jp/books/R100000002-I000000951764"
 const AOZORA = "https://www.aozora.gr.jp/cards/000153/card816.html"
 
@@ -48,7 +50,8 @@ const sourceGroups = [
   { label: "『函館市史』通説編4：日記の寄贈", href: HAKODATE_SHISHI },
   { label: "函館市文化・スポーツ振興財団 人物伝「石川啄木」：亡くなった日と病名", href: ZAIDAN_TAKUBOKU },
   { label: "同「宮崎郁雨」：郁雨の経歴", href: ZAIDAN_IKUU },
-  { label: "日本銀行 時系列統計データ（企業物価指数の戦前基準指数）：今の金額への換算", href: BOJ },
+  { label: "日本銀行 企業物価指数の戦前基準指数（総平均）1909年の月次データ（JSON形式）：換算の分母", href: BOJ_1909 },
+  { label: "同 2025年の月次データ（JSON形式）：換算の分子", href: BOJ_2025 },
   ] },
   { title: "啄木の日記と歌（翻刻・電子テキスト）", items: [
   { label: "翻刻サイト「啄木日記」明治42年ローマ字日記：前借り、質屋、月給日の7円", href: ROMAJI },
@@ -60,8 +63,8 @@ const sourceGroups = [
   ] },
   { title: "新聞・雑誌・ウェブの記事", items: [
   { label: "ニッキン「ニッキン抄」：借り先の人数", href: NIKKIN },
-  { label: "ダ・ヴィンチWeb：借金メモの件数と時期", href: DAVINCI },
-  { label: "Wikipedia「石川啄木」：メモの中身（ツケや支払いの遅れ）、50銭の端数、公表の経緯", href: WIKI },
+  { label: "ダ・ヴィンチWeb：借金メモの件数と時期、家賃の未払い", href: DAVINCI },
+  { label: "Wikipedia「石川啄木」：50銭の端数、公表の経緯", href: WIKI },
   ] },
 ]
 
@@ -88,7 +91,7 @@ export default function ColumnArticle() {
     >
       <p className="text-lg font-bold text-foreground">1909年4月、石川啄木は肩掛けを質屋に持って行き、60銭を借りました。</p>
       <p>当時の啄木は新聞社で校正の仕事をしていて、月給は25円です。ところが4月25日の給料日に、手元に来た現金は<Em>7円</Em>でした。</p>
-      <p>啄木が自分で書いた「借金メモ」の合計は<Em>1,372円</Em>で、<Em>月給の約55か月分</Em>にあたります。このメモには現金で借りたお金だけでなく、<SourceLink href={WIKI}>お店のツケや支払いの遅れ</SourceLink>も含まれるとされます。亡くなった時点で返していなかった額でもありません。</p>
+      <p>啄木が自分で書いた「借金メモ」の合計は<Em>1,372円</Em>で、<Em>月給の約55か月分</Em>にあたります。このメモには現金で借りたお金だけでなく、<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。亡くなった時点で返していなかった額でもありません。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
@@ -127,7 +130,7 @@ export default function ColumnArticle() {
         </Quote>
         <ColumnH3>借金は遊びに使われたのか？</ColumnH3>
         <p className="font-bold text-foreground"><Em>遊びに使っていたのは事実ですが、全部がそうだとは言えません。</Em></p>
-        <p>日記には遊びの話のほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={WIKI}>お店のツケや支払いの遅れ</SourceLink>も含まれるとされます。</p>
+        <p>日記には遊びの話のほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。</p>
         <p>返済の全体を示す資料は見つかりませんでした。1909年6月には、下宿代を<SourceLink href={ROMAJI}>月10円ずつの分割</SourceLink>で払うことにした記録があります。全部返したとも、まったく返さなかったとも言えません。</p>
         <ColumnH3>1,372円は、今ならいくら？</ColumnH3>
         <p className="font-bold text-foreground">企業物価指数で換算すると、<Em>約216万円</Em>です。企業物価による参考の換算で、生活費や給料の価値を示すものではありません。</p>
@@ -136,7 +139,7 @@ export default function ColumnArticle() {
             { label: "企業物価指数で換算すると", value: "約216万円", note: "1909年と2025年の戦前基準指数で約1,571倍", highlight: true },
           ]}
         />
-        <p><SourceLink href={BOJ}>企業物価指数</SourceLink>は、企業どうしで取引される商品の価格をもとにしたものです。</p>
+        <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。倍率は、日本銀行が公開する<SourceLink href={BOJ_1909}>1909年</SourceLink>と<SourceLink href={BOJ_2025}>2025年</SourceLink>の月ごとの指数をそれぞれ平均して出しました（約0.581と約912.6）。</p>
         <p>当時の月給とくらべると、25円を全額返済に回しても約4年7か月かかる額です。夜勤の分を足して月30円と考えても、約46か月分になります。</p>
       </section>
 
@@ -176,7 +179,7 @@ export default function ColumnArticle() {
         </details>
       </section>
 
-      <p>啄木の日記には、月給25円や手元に来た現金7円が書き残されています。今の自分の収入がいくらになりそうかは、アプリで確かめることもできます。</p>
+      <p>啄木の日記には、月給25円や手元に来た現金7円が書き残されています。お金の記録は、100年以上たっても当時の暮らしを知る手がかりになります。今の自分の収入がいくらになりそうかは、アプリで確かめることもできます。</p>
 
       <EndCta />
     </LegalLayout>
