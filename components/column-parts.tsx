@@ -66,9 +66,35 @@ export function columnBeforeTitle(column: Column) {
   )
 }
 
+// 記事の構造化データ（Article）。著者と発行者は、app/layout.tsx の Organization と同じ屋号にそろえる。
+// 更新日は記録していないので、dateModified は出さない
+function columnJsonLd(column: Column) {
+  const site = "https://shift-mall.com"
+  const organization = { "@type": "Organization", name: siteConfig.tradeName, url: site }
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: column.title,
+    description: column.description,
+    datePublished: column.publishedAt,
+    image: `${site}${columnThumbnailSrc(column.slug)}`,
+    mainEntityOfPage: `${site}/column/${column.slug}`,
+    inLanguage: "ja",
+    author: organization,
+    publisher: organization,
+  }
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  )
+}
+
 export function columnAfterTitle(column: Column) {
   return (
     <>
+      {columnJsonLd(column)}
       <MarkColumnRead slug={column.slug} />
       <p className="text-sm text-muted-foreground">
         公開日: <time dateTime={column.publishedAt}>{formatDate(column.publishedAt)}</time>
