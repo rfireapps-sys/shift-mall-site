@@ -96,8 +96,8 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="memo">借金メモの正体</ColumnH2>
-        <p className="font-bold text-foreground">借りた相手は<Em>約60人</Em>です。</p>
-        <p>これは<SourceLink href={NIKKIN}>約60人とする記事</SourceLink>にもとづく人数です。<SourceLink href={DAVINCI}>64件</SourceLink>と紹介する記事もありますが、件数と人数は別の数え方です。</p>
+        <p className="font-bold text-foreground">借りた相手は<Em>約60人</Em>とする<SourceLink href={NIKKIN}>記事</SourceLink>があります。</p>
+        <p><SourceLink href={DAVINCI}>64件</SourceLink>と紹介する記事もありますが、件数と人数は別の数え方です。</p>
         <p>明治大学の池田功教授は<SourceLink href={IKEDA}>講演</SourceLink>で、実際に啄木が書いたメモとして紹介し、合計を1,372円としています。<SourceLink href={WIKI}>50銭の端数まで書く資料</SourceLink>もあります。</p>
         <p>借りた時期は、<SourceLink href={DAVINCI}>1904年の暮れから1909年まで</SourceLink>とする記事があります。何年分もの借りを書き並べた数字です。</p>
         <p>メモを書いた時期は、1909年ごろとする資料もあれば、亡くなる2年ほど前とする資料もあります。作った理由は分かっていません。</p>
@@ -140,7 +140,7 @@ export default function ColumnArticle() {
           ]}
         />
         <p>企業物価指数は、企業どうしで取引される商品の価格をもとにしたものです。倍率は、日本銀行が公開する<SourceLink href={BOJ_1909}>1909年</SourceLink>と<SourceLink href={BOJ_2025}>2025年</SourceLink>の月ごとの指数をそれぞれ平均して出しました（約0.581と約912.6）。</p>
-        <p>当時の月給とくらべると、25円を全額返済に回しても約4年7か月かかる額です。夜勤の分を足して月30円と考えても、約46か月分になります。</p>
+        <p>当時の月給とくらべると、25円を全額返済に回しても約4年7か月かかる額です。夜勤の分を足すと合計30円以上という条件でした。月30円として計算しても、約46か月分になります。</p>
       </section>
 
       <section className="space-y-4">
