@@ -76,7 +76,8 @@ function columnJsonLd(column: Column) {
     "@type": "Article",
     headline: column.title,
     description: column.description,
-    datePublished: column.publishedAt,
+    // 日付だけだとリッチリザルトテストで指摘されるので、日本時間の0時にする
+    datePublished: `${column.publishedAt}T00:00:00+09:00`,
     image: `${site}${columnThumbnailSrc(column.slug)}`,
     mainEntityOfPage: `${site}/column/${column.slug}`,
     inLanguage: "ja",
