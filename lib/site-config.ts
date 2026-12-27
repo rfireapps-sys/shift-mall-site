@@ -1,7 +1,7 @@
 // 差し替え用のプレースホルダー。ここを書き換えるだけで全ページに反映されます。
 
 // リリース予定時期（siteConfig.releaseTiming と、検索の説明文で使う）
-const releaseTiming = "2026年12月"
+const releaseTiming = "2027年初め"
 
 export const siteConfig = {
   // 屋号
