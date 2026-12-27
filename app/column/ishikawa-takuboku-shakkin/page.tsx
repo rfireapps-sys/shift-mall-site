@@ -91,7 +91,7 @@ export default function ColumnArticle() {
     >
       <p className="text-lg font-bold text-foreground">1909年4月、石川啄木は肩掛けを質屋に持って行き、60銭を借りました。</p>
       <p>当時の啄木は新聞社で校正の仕事をしていて、月給は25円です。ところが4月25日の給料日に、手元に来た現金は<Em>7円</Em>でした。</p>
-      <p>啄木が自分で書いた「借金メモ」の合計は<Em>1,372円</Em>で、<Em>月給の約55か月分</Em>にあたります。このメモには現金で借りたお金だけでなく、<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。亡くなった時点で返していなかった額でもありません。</p>
+      <p>啄木が自分で書いた「借金メモ」の合計は<Em>1,372円</Em>で、<Em>月給の約55か月分</Em>にあたります。このメモには現金で借りたお金だけでなく、<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。亡くなった時点で残っていた借金の合計を示す数字でもありません。</p>
       <Toc items={toc} />
 
       <section className="space-y-4">
@@ -129,8 +129,8 @@ export default function ColumnArticle() {
           「彼から返してもらおうなどという気は1回もありませんでした」
         </Quote>
         <ColumnH3>借金は遊びに使われたのか？</ColumnH3>
-        <p className="font-bold text-foreground"><Em>遊びに使っていたのは事実ですが、全部がそうだとは言えません。</Em></p>
-        <p>日記には遊びの話のほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。</p>
+        <p className="font-bold text-foreground"><Em>日記には遊びに出かけた記録があります。ただし、借りたお金のどれだけを遊びに使ったのかは分かりません。</Em></p>
+        <p>日記にはほかに、質入れや下宿代、家族に送るお金の話も出てきます。借金メモには<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。</p>
         <p>返済の全体を示す資料は見つかりませんでした。1909年6月には、下宿代を<SourceLink href={ROMAJI}>月10円ずつの分割</SourceLink>で払うことにした記録があります。全部返したとも、まったく返さなかったとも言えません。</p>
         <ColumnH3>1,372円は、今ならいくら？</ColumnH3>
         <p className="font-bold text-foreground">企業物価指数で換算すると、<Em>約216万円</Em>です。企業物価による参考の換算で、生活費や給料の価値を示すものではありません。</p>
