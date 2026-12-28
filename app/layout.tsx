@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteConfig.seoTitle,
     description: seoDescription,
+    siteName: siteConfig.appName,
     locale: 'ja_JP',
     type: 'website',
   },
@@ -55,6 +56,8 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       name: siteConfig.appName,
+      // 検索結果のサイト名がドメインになるため、別名を足す（末尾のドメインは予備）
+      alternateName: ['Shift Mall', 'shift-mall.com'],
       url: 'https://shift-mall.com',
       inLanguage: 'ja',
     },
