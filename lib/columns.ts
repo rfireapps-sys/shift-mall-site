@@ -15,6 +15,14 @@ export type Column = {
 
 export const columns: Column[] = [
   {
+    slug: "gakusei-baito-kakutei-shinkoku",
+    title: "学生のバイトで確定申告をすると戻ってくる？ 勤労学生控除と還付",
+    description:
+      "学生のバイトの所得税は、2026年の収入が給与だけで合計178万円以下なら、引かれた分が確定申告で全額戻ります。勤労学生控除が主に住民税で役立つ理由、申告できる期間、親の扶養への影響を、国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2027-01-01",
+  },
+  {
     slug: "ishikawa-takuboku-shakkin",
     title: "月給25円で借金1,372円。石川啄木が書き残した借金は、今ならいくら？",
     description:
