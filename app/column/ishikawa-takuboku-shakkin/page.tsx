@@ -100,7 +100,7 @@ export default function ColumnArticle() {
         <p>啄木は1909年の3月、東京朝日新聞社で働き始めました。誘いを受けたときの条件は、<SourceLink href={TOUYOU}>月25円に夜勤一夜につき1円</SourceLink>です。</p>
         <p>4月の日記はローマ字で書かれています。ここでは、漢字かな交じりに直した<SourceLink href={ROMAJI}>翻刻</SourceLink>を引きます。</p>
         <AprilFigure />
-        <p>7円を受け取った4月25日の日記には、浅草や吉原へ行った話も出てきます。</p>
+        <p>4月25日の日記には、浅草や吉原へ行った話も出てきます。</p>
         <ColumnH3>時計を取り戻すか、下宿代を払うか</ColumnH3>
         <p>5月1日にはこう書いています。</p>
         <Quote source={<>石川啄木の日記。<SourceLink href={ROMAJI}>翻刻サイト「啄木日記」</SourceLink>から</>}>
@@ -115,7 +115,8 @@ export default function ColumnArticle() {
 
       <section className="space-y-4">
         <ColumnH2 id="memo">借金メモの正体</ColumnH2>
-        <p className="font-bold text-foreground">借りた相手は<Em>約60人</Em>とする<SourceLink href={NIKKIN}>記事</SourceLink>があります。</p>
+        <p className="font-bold text-foreground">この春の日記とは別に、啄木は誰からいくら借りたのかを書き留めたメモも残していました。</p>
+        <p>借りた相手は<Em>約60人</Em>とする<SourceLink href={NIKKIN}>記事</SourceLink>があります。</p>
         <p>明治大学の池田功教授は<SourceLink href={IKEDA}>講演</SourceLink>で、実際に啄木が書いたメモとして紹介し、合計を1,372円としています。</p>
         <p>メモには現金で借りたお金だけでなく、<SourceLink href={DAVINCI}>家賃の未払い</SourceLink>も書かれているとされます。</p>
         <p>借りた時期は、<SourceLink href={DAVINCI}>1904年の暮れから1909年まで</SourceLink>とする記事があります。何年分もの借りを書き並べた数字です。</p>
