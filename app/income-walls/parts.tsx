@@ -52,7 +52,8 @@ export const sources = {
   yokohamaShinkoku: { label: "横浜市「市民税・県民税の申告について」", href: "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shiminzei-shinkoku.html" },
   nta1191: { label: "国税庁 No.1191 配偶者控除", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm" },
   nta1195: { label: "国税庁 No.1195 配偶者特別控除", href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm" },
-  edogawaHikazei: { label: "江戸川区「住民税の非課税」", href: "https://www.city.edogawa.tokyo.jp/e013/kurashi/zeikin/juminzei/zei_gaiyo/hikazei.html" },
+  kobeResident: { label: "神戸市「令和9年度から適用される個人住民税の改正」", href: "https://www.city.kobe.lg.jp/a83576/kurashi/tax/shikenminze/r9kaisei.html" },
+  ntaZeigaku2027: { label: "国税庁「令和9年分 源泉徴収税額表」", href: "https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2027/01.htm" },
   nenkinSpouseJob: { label: "日本年金機構「配偶者が転職・退職したときの手続き」", href: "https://www.nenkin.go.jp/service/kokunen/kanyu/20120712.html" },
   nenkin3go: { label: "日本年金機構「3号不整合期間があると、将来の年金はどうなるのですか」", href: "https://www.nenkin.go.jp/section/faq/kokunen/seido/3go-fuseigou/20121203-02.html" },
   nenkinMenjo: { label: "日本年金機構「国民年金保険料の免除制度・納付猶予制度」", href: "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html" },
@@ -270,7 +271,7 @@ export function TimelineSection({ id, items, children }: { id: string; items: Ti
   return (
     <section aria-labelledby={id} className="space-y-5">
       <SectionHeading id={id} en="Overview">
-        年収の壁の早見図<span className="inline-block">（2026年の収入）</span>
+        年収の壁の早見図<span className="inline-block">（2027年の収入）</span>
       </SectionHeading>
       <p className="text-sm text-foreground/70">項目を押すと、それぞれの説明に移ります。</p>
       <ol className="relative ml-2 border-l-2 border-ink lg:max-w-3xl">
