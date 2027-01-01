@@ -15,6 +15,14 @@ export type Column = {
 
 export const columns: Column[] = [
   {
+    slug: "hataraku-mae-kabe-2027",
+    title: "2027年に働き始める前に確かめたい年収の壁 契約の時間から見る4つの順番",
+    description:
+      "2027年に働き始める人は、年収の壁を「勤め先の社会保険、家族の健康保険の扶養、家族の税金、自分の税金」の順に確かめます。最初に見るのは年収ではなく、契約で決まった週の労働時間です。日本年金機構や国税庁などの資料をもとにまとめました。",
+    category: "税金",
+    publishedAt: "2027-01-08",
+  },
+  {
     slug: "gakusei-baito-kakutei-shinkoku",
     title: "学生のバイトで確定申告をすると戻ってくる？ 勤労学生控除と還付",
     description:
