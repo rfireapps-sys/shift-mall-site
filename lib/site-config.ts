@@ -38,6 +38,7 @@ export const siteConfig = {
   // サポートメール
   supportEmail: "support@shift-mall.com",
   // ストアのURL（未定なら "#"）。URLを入れると、アプリ入手のボタンがLINEからそのストアに切り替わる。
+  // URLを入れるときは、下の releasedNewsItem の date も公開した月に直す（今は仮の値）。
   playUrl: "#",
   // LINE公式アカウント 友だち追加URL
   lineUrl: "https://line.me/R/ti/p/@589mmvmv",
@@ -82,13 +83,13 @@ export const siteConfig = {
     { label: "アプリ入手", href: "#preregister" },
   ],
   // 配信開始後に、お知らせ欄の「予定」の項目と置き換えるお知らせ（isReleased のときに使う）
-  releasedNewsItem: { date: "2026.12", tag: "お知らせ", body: "Android版の検証版の配信を開始しました。" },
+  releasedNewsItem: { date: "2027.01", tag: "お知らせ", body: "Android版の検証版の配信を開始しました。" },
   // お知らせ欄（新しい情報が増えたら先頭に追加する）
   // href を付けると、本文がそのページへのリンクになる
   newsItems: [
     { date: "2026.12", tag: "お知らせ", body: "「休み方でバレる お金の使い方診断」を公開しました。3問に答えると、お金の使い方のタイプが分かります。", href: "/shindan" },
     { date: "2026.12", tag: "お知らせ", body: "iPhone版（App Store）の公開は、当面見合わせます。まずはAndroid版の公開を進めます。楽しみにしてくださっていた方には、申し訳ありません。" },
-    { date: "2026.12", tag: "予定", body: "Android版の検証版を公開する予定です。" },
+    { date: "2026.12", tag: "予定", body: `Android版の検証版は${releaseTiming}に公開する予定です。` },
     { date: "2026.10", tag: "お知らせ", body: "公式LINEアカウントで事前登録の受付を開始しました。" },
     { date: "2026.10", tag: "お知らせ", body: "X（旧Twitter）で発信を始めました。" },
   ],
