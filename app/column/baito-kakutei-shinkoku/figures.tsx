@@ -14,7 +14,7 @@ export function KakuteiChart() {
   return (
     <Figure caption="図1　確定申告はいる？（バイト・パート・派遣の人）">
       <div className="space-y-3">
-        <ChartQuestion>Q1　2026年に給与をもらった勤め先は、やめた所も含めて2か所以上？</ChartQuestion>
+        <ChartQuestion>Q1　2026年に、同じ時期に2か所以上の勤め先から給与をもらった？（転職で時期が重ならない人は「いいえ」）</ChartQuestion>
         <ChartBranch label="いいえ">
           <ChartResult>Q2へ（勤め先が1か所の人）</ChartResult>
         </ChartBranch>
@@ -30,7 +30,7 @@ export function KakuteiChart() {
           </ChartResult>
         </ChartBranch>
         <ChartBranch label="はい">
-          <ChartResult need>確定申告がいります。</ChartResult>
+          <ChartResult need>確定申告が原則いります。</ChartResult>
         </ChartBranch>
       </div>
       <div className="mt-6 space-y-3">

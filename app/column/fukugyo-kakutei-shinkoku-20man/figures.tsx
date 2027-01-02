@@ -31,7 +31,7 @@ export function FukugyoChart() {
         </ChartBranch>
         <ChartBranch label="いいえ">
           <ChartResult>
-            所得税の確定申告は原則いりません。確定申告をしないときは、住民税の申告がいります。
+            所得税の確定申告は原則いりません。確定申告をしないときは、住民税の申告が原則いります。
           </ChartResult>
         </ChartBranch>
       </div>
@@ -50,7 +50,7 @@ export function CountFigure() {
         <CompareCard label="副業の売上" sub="例：1年分の報酬の合計" value="25万円" />
         <CompareCard label="副業の所得" sub="売上25万円−経費8万円" value="17万円" highlight />
       </CompareCards>
-      <FigureNote>この例は、所得が20万円以下なので、所得税の確定申告は原則いりません（住民税の申告はいります）。国税庁 No.1900・No.1500 をもとに作りました。</FigureNote>
+      <FigureNote>この例は、所得が20万円以下なので、所得税の確定申告は原則いりません（住民税の申告は原則いります）。国税庁 No.1900・No.1500 をもとに作りました。</FigureNote>
     </Figure>
   )
 }
@@ -61,7 +61,7 @@ export function JuminzeiFigure() {
     <Figure caption="図3　副業の所得が20万円以下のとき、申告がいるかは税金ごとに違う">
       <CompareCards>
         <CompareCard label="所得税" sub="20万円以下なら、確定申告は" value="いらない" />
-        <CompareCard label="住民税" sub="確定申告をしないなら、住民税の申告は" value="いる" highlight />
+        <CompareCard label="住民税" sub="確定申告をしないなら、住民税の申告は" value="原則いる" highlight />
       </CompareCards>
       <FigureNote>
         勤め先1か所から給与をもらい、ほかに確定申告をする理由がない人の例です。20万円以下なら確定申告がいらない決まりは、所得税にだけあります。確定申告をした人は、住民税の申告をしなくてよくなります。住民税の申告のしかたは、市区町村によって違います。国税庁 No.1900、地方税法（第317条の2・第317条の3）、横浜市の案内をもとに作りました。
